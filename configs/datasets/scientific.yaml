@@ -1,0 +1,6 @@
+name: scientific
+category: Industrial_and_Scientific
+# Đã kiểm tra 2026-11-03: HF trả 200 (datarepo.eng.ucsd.edu trả 404).
+# Kích thước lúc kiểm tra: inter 23,95 MB; meta 1,13 GB (toàn bộ category, lọc theo 5-core khi đọc).
+inter_url: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Industrial_and_Scientific.csv
+meta_url: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Industrial_and_Scientific.jsonl

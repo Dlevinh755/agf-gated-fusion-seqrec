@@ -1,0 +1,6 @@
+name: games
+category: Video_Games
+# Đã kiểm tra 2026-11-03: HF trả 200 (datarepo.eng.ucsd.edu trả 404).
+# Kích thước lúc kiểm tra: inter 47,24 MB; meta 437 MB.
+inter_url: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Video_Games.csv
+meta_url: https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Video_Games.jsonl
