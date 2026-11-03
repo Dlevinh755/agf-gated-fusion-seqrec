@@ -1,0 +1,8 @@
+model: GRU4Rec
+params:
+  hidden_size: 64      # mặc định RecBole là 128; giữ 64 cho cùng kích thước biểu diễn
+  num_layers: 1
+  loss_type: CE
+grid:
+  d0.2: {dropout_prob: 0.2}
+  d0.5: {dropout_prob: 0.5}

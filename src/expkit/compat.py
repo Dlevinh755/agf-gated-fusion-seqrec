@@ -53,12 +53,29 @@ def _patch_numpy_aliases() -> None:
             setattr(np, name, value)
 
 
+def _stub_ray() -> None:
+    """recbole/quick_start/quick_start.py có `from ray import tune` ở đầu file,
+    nhưng chỉ dùng cho tuning bằng ray (không dùng ở đây). Không cài ray thì
+    đăng ký module giả để import qua được."""
+    import importlib.util
+    import sys
+    import types
+
+    if "ray" in sys.modules or importlib.util.find_spec("ray") is not None:
+        return
+    ray = types.ModuleType("ray")
+    ray.tune = types.ModuleType("ray.tune")
+    sys.modules["ray"] = ray
+    sys.modules["ray.tune"] = ray.tune
+
+
 def apply() -> None:
     global _APPLIED
     if _APPLIED:
         return
     _patch_torch_load()
     _patch_numpy_aliases()
+    _stub_ray()
     _APPLIED = True
 
 

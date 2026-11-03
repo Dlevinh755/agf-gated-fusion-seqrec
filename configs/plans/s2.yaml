@@ -1,0 +1,6 @@
+# S2 — sanity: 4 model trên scientific, seed 2023, cấu hình đầu tiên của lưới.
+# Các run này trùng thư mục với run tuning của S3 nên S3 sẽ bỏ qua chúng.
+datasets: [scientific]
+models: [Pop, BPR, GRU4Rec, SASRec]
+configs: first      # first | all | [tên cấu hình]
+seeds: [2023]

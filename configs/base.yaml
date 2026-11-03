@@ -1,0 +1,39 @@
+# Thiết lập RecBole dùng chung cho mọi model (thiết kế mục 5).
+# Thứ tự ghép: base.yaml → models/<Model>.yaml (params) → cấu hình lưới → seed.
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+load_col:
+  inter: [user_id, item_id, timestamp]
+MAX_ITEM_LIST_LENGTH: 50
+
+# Dữ liệu đã lọc 5-core ở S1; không để RecBole lọc thêm.
+user_inter_num_interval: "[0,inf)"
+item_inter_num_interval: "[0,inf)"
+
+embedding_size: 64
+hidden_size: 64
+learner: adam
+learning_rate: 0.001
+weight_decay: 0.0
+train_batch_size: 2048
+eval_batch_size: 4096
+epochs: 200
+stopping_step: 10
+eval_step: 1
+train_neg_sample_args: ~        # CE trên toàn bộ item; BPR ghi đè
+
+eval_args:
+  split: {LS: valid_and_test}   # leave-one-out
+  order: TO
+  group_by: user
+  mode: full
+metrics: [Recall, NDCG]
+topk: [10, 20]
+valid_metric: NDCG@10
+metric_decimal_place: 6         # mặc định 4; cần chính xác hơn để đối chiếu per_user (sai số < 1e-4)
+
+reproducibility: true
+show_progress: false
+save_dataset: false
+save_dataloaders: false

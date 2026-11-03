@@ -1,0 +1,5 @@
+model: Pop
+params:
+  epochs: 1          # Pop chỉ đếm tần suất, 1 epoch là đủ
+grid:
+  default: {}

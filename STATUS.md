@@ -6,7 +6,7 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 |---|---|---|
 | S0 | Khung dự án và môi trường | 🟡 Khung xong; **chưa** cài RecBole, chưa chạy `pytest`, chưa có `requirements.lock.txt` (user cho bỏ qua, làm khi lên Kaggle) |
 | S1 | Dữ liệu và thuộc tính | 🟡 Code + 12 test (dữ liệu giả) pass; **chưa chạy trên dữ liệu thật** (meta Scientific 1,13 GB, text embed cần GPU) → chưa có bảng thống kê |
-| S2 | Sanity và đo thời gian | ⬜ |
+| S2 | Sanity và đo thời gian | 🟡 `train.py`, `run_plan.py`, config base/model/plan `s2` + test (không cần RecBole) pass; **chưa chạy thật** (cần dữ liệu S1 + GPU Kaggle) |
 | S3 | Baseline | ⬜ |
 | S4 | AGF | ⬜ |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
@@ -25,7 +25,14 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 ## Ghi chú kỹ thuật
 - URL dữ liệu: dùng Hugging Face `McAuley-Lab/Amazon-Reviews-2023`
   (`datarepo.eng.ucsd.edu` trả 404 ngày 2026-11-03). Xem `configs/datasets/`.
-- S2 phải kiểm tra RecBole sort ổn định theo timestamp (tương tác cùng
-  timestamp giữ thứ tự dòng trong `.inter`).
+- Đã đọc mã nguồn RecBole 1.2.1 (2026-11-03):
+  - `Interaction.sort` dùng `np.argsort(kind="stable")` → tương tác cùng
+    timestamp giữ thứ tự dòng trong `.inter`.
+  - `recbole/quick_start` import `ray` ở đầu file → `compat.py` đăng ký module
+    `ray` giả khi không cài ray.
+  - `Config` tự đặt `CUDA_VISIBLE_DEVICES = gpu_id` → chọn GPU bằng `--gpu`,
+    không đặt biến môi trường.
+  - `configurator.compatibility_settings` dùng `np.float_` → bắt buộc
+    `numpy<2`.
 
 Câu hỏi còn mở: hội nghị mục tiêu và deadline.
