@@ -1,0 +1,25 @@
+# Cài theo thứ tự:
+#   pip install -r requirements.txt
+#   pip install recbole==1.2.1 --no-deps      # bỏ ray/hyperopt
+#   pip install -e .
+# torch dùng bản có sẵn (Kaggle) hoặc bản CPU khi chạy local.
+torch>=2.0
+numpy<2
+scipy
+pandas
+pyarrow
+pyyaml
+pytest
+matplotlib
+sentence-transformers
+# phụ thuộc mà `import recbole.quick_start` cần
+scikit-learn
+tqdm
+colorlog==4.7.2
+colorama==0.4.4
+tensorboard
+thop
+tabulate
+texttable
+plotly
+psutil

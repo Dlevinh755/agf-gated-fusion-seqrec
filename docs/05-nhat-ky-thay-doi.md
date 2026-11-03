@@ -1,0 +1,5 @@
+# Nhật ký thay đổi thiết kế
+
+| Ngày | Thay đổi | Lý do |
+|---|---|---|
+| 2026-11-03 | Bàn giao sang pipeline là **phương pháp** (code `agf_core.py` + `trainer.py` + `features.py` thuần torch, cấu hình đã chốt), không phải checkpoint. Bỏ gói export trọng số; artifact theo lần train do job train của pipeline sinh. Test S6 đổi thành: train lại không RecBole tái tạo được NDCG@10 validation, và bảng `H` tính trước khớp điểm trực tiếp. Sửa `03-tich-hop-mlops.md`, S6 trong `CLAUDE.md`, `README.md`. | User làm rõ: pipeline MLOps phải tự động train và serve. Pipeline train trên GPU, dataset nhỏ, nên thời gian train chỉ báo cáo, không phải ràng buộc chọn. |

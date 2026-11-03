@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expkit"
+version = "0.1.0"
+description = "Thực nghiệm sequential recommendation + AGF cho paper"
+requires-python = ">=3.10,<3.12"
+# Phụ thuộc nằm ở requirements.txt; recbole cài riêng bằng --no-deps để không
+# kéo theo ray (xem README). Không khai báo ở đây để pip install -e . không đụng
+# tới torch/numpy có sẵn trên Kaggle.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
