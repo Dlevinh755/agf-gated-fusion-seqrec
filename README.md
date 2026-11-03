@@ -14,6 +14,7 @@ và serve.
 | `docs/02-mo-hinh-de-xuat.md` | Đặc tả AGF |
 | `docs/03-tich-hop-mlops.md` | Chọn model và bàn giao sang pipeline |
 | `docs/04-tai-lieu-tham-khao.md` | Tài liệu tham khảo |
+| `notebooks/kaggle_s0_s2.ipynb` | Chạy S0–S2 trên Kaggle (T4 ×2); hướng dẫn upload repo ở ô đầu |
 | `CLAUDE.md` | Hướng dẫn coding theo từng bước S0–S6 |
 | `STATUS.md` | Tiến độ |
 

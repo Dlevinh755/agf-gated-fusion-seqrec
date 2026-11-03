@@ -22,6 +22,10 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
+**Việc kế tiếp:** user chạy `notebooks/kaggle_s0_s2.ipynb` trên Kaggle, gửi lại
+`s0_s2_results.zip` → hoàn tất DoD S0 (lock), S1 (bảng thống kê), S2 (sanity +
+thời gian thật vào mục 7 thiết kế).
+
 ## Ghi chú kỹ thuật
 - URL dữ liệu: dùng Hugging Face `McAuley-Lab/Amazon-Reviews-2023`
   (`datarepo.eng.ucsd.edu` trả 404 ngày 2026-11-03). Xem `configs/datasets/`.
