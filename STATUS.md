@@ -63,7 +63,10 @@ hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chấ
   2.14.1+cu126). Đẩy code: `git push vast main` (server bật
   `receive.denyCurrentBranch updateInstead`). Không để file chưa theo dõi
   trùng tên file trong repo trên server, nếu không push bị từ chối.
-- Kết quả lấy về bằng `scp`; dữ liệu và checkpoint để trên server.
+- Kết quả: **commit trên server** (`git add results && git commit` sau mỗi đợt
+  run; `*.pth` đã bị `.gitignore`), local lấy về bằng `git pull vast main`.
+  Không chép kết quả về local rồi commit (file chưa theo dõi trên server sẽ
+  chặn lần push sau). Dữ liệu và checkpoint chỉ để trên server.
 - Đã ghim theo môi trường thật: `numpy<2` (RecBole dùng `np.float_`),
   `pyarrow<21` (bản mới đòi numpy ≥ 2), `pandas<3` (pandas 3 làm
   `fillna(inplace=True)` trong `Dataset._fill_nan` của RecBole mất tác dụng).
