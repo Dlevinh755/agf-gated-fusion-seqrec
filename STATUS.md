@@ -31,7 +31,7 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 DIF-SR: port xong trong ngày (từ AIM-SE/DIF-SR commit b600052, Apache-2.0);
 `lamdas = [10, 10, 10]` vì cấu hình gốc chỉ có 1 thuộc tính (ghi trong nhật ký).
 
-## Kết quả S2 (scientific, seed 2023, cấu hình đầu của lưới)
+## Kết quả S2 (scientific, seed 2023, cấu hình đầu của lưới — máy cũ RTX 3060, đã lưu ở `results/runs_archive/s2_rtx3060/`, chạy lại trên máy mới trong `s3_tune`)
 
 | Model | valid N@10 | test N@10 | test R@10 | test N@20 | test R@20 | best/chạy | Tổng |
 |---|---|---|---|---|---|---|---|
@@ -63,10 +63,11 @@ hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chấ
 2 cấp mang thông tin; giữ nguyên theo thiết kế "tối đa 3 cấp".
 
 ## Server
-- vast.ai, RTX 3060 Laptop 12 GB, 32 CPU, 30 GB RAM. `ssh vast` (mục `Host vast`
-  trong `~/.ssh/config`, key `id_ed25519_vast`).
+- vast.ai **RTX 5090 32 GB**, i9-12900K 12 nhân, 46 GB RAM (từ 2026-11-04;
+  máy cũ RTX 3060 Laptop đã bỏ). `ssh vast` (mục `Host vast` trong
+  `~/.ssh/config`, key `id_ed25519_vast`).
 - Repo ở `~/experiment`, venv `~/experiment/.venv` (Python 3.11, torch
-  2.14.1+cu126). Đẩy code: `git push vast main` (server bật
+  2.11.0+cu128). Đẩy code: `git push vast main` (server bật
   `receive.denyCurrentBranch updateInstead`). Không để file chưa theo dõi
   trùng tên file trong repo trên server, nếu không push bị từ chối.
 - Kết quả: **commit trên server** (`git add results && git commit` sau mỗi đợt
