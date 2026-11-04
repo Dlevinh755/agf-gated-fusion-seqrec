@@ -4,7 +4,7 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
-| S0 | Khung dự án và môi trường | 🟡 Khung xong; **chưa** cài RecBole, chưa chạy `pytest`, chưa có `requirements.lock.txt` (user cho bỏ qua, làm khi lên Kaggle) |
+| S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
 | S1 | Dữ liệu và thuộc tính | 🟡 Code + 12 test (dữ liệu giả) pass; **chưa chạy trên dữ liệu thật** (meta Scientific 1,13 GB, text embed cần GPU) → chưa có bảng thống kê |
 | S2 | Sanity và đo thời gian | 🟡 `train.py`, `run_plan.py`, config base/model/plan `s2` + test (không cần RecBole) pass; **chưa chạy thật** (cần dữ liệu S1 + GPU Kaggle) |
 | S3 | Baseline | ⬜ |
@@ -22,9 +22,20 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
-**Việc kế tiếp:** user chạy `notebooks/kaggle_s0_s2.ipynb` trên Kaggle, gửi lại
-`s0_s2_results.zip` → hoàn tất DoD S0 (lock), S1 (bảng thống kê), S2 (sanity +
-thời gian thật vào mục 7 thiết kế).
+**Việc kế tiếp:** chạy S1 trên dữ liệu thật ở server vast (bảng thống kê), rồi
+S2 (sanity + thời gian thật vào mục 7 thiết kế). Notebook Kaggle giữ làm dự phòng.
+
+## Server
+- vast.ai, RTX 3060 Laptop 12 GB, 32 CPU, 30 GB RAM. `ssh vast` (mục `Host vast`
+  trong `~/.ssh/config`, key `id_ed25519_vast`).
+- Repo ở `~/experiment`, venv `~/experiment/.venv` (Python 3.11, torch
+  2.14.1+cu126). Đẩy code: `git push vast main` (server bật
+  `receive.denyCurrentBranch updateInstead`). Không để file chưa theo dõi
+  trùng tên file trong repo trên server, nếu không push bị từ chối.
+- Kết quả lấy về bằng `scp`; dữ liệu và checkpoint để trên server.
+- Đã ghim theo môi trường thật: `numpy<2` (RecBole dùng `np.float_`),
+  `pyarrow<21` (bản mới đòi numpy ≥ 2), `pandas<3` (pandas 3 làm
+  `fillna(inplace=True)` trong `Dataset._fill_nan` của RecBole mất tác dụng).
 
 ## Ghi chú kỹ thuật
 - URL dữ liệu: dùng Hugging Face `McAuley-Lab/Amazon-Reviews-2023`
