@@ -1,13 +1,13 @@
 # Trạng thái
 
-Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), đang làm S1.
+Cập nhật: 2026-11-04 — S3 đang chạy tuning trên server RTX 5090.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
-| S3 | Baseline | 🟡 Code xong: config 5 model mới, port DIF-SR (`models/difsr.py`), `select_best.py`, plan `s3_tune`/`s3_seeds`, `analysis/summary.py`; 46 test pass trên server; 5 model mới chạy thử trên dữ liệu giả OK. **Chưa chạy tuning thật** |
+| S3 | Baseline | 🟡 Code xong (47 test pass). **Đang chạy `s3_tune`** (34 run) trên server RTX 5090 từ ~09:40 UTC 2026-11-04, dự kiến 2,5–3 giờ |
 | S4 | AGF | ⬜ |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
@@ -23,10 +23,29 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
 **Việc kế tiếp:** S3 — chạy theo thứ tự:
-1. `run_plan configs/plans/s3_tune.yaml` (30 run còn lại, seed 2023, cả lưới)
+1. `run_plan configs/plans/s3_tune.yaml` (34 run, seed 2023, cả lưới) —
+   **đang chạy**: 2 tiến trình `nohup` trên server, `--gpu 0 --shard 0/2`
+   (chỉ BERT4Rec, 9 run) và `--shard 1/2` (25 run). Log:
+   `~/experiment/logs/s3_tune_shard{0,1}.log`, PID ở `.pid` cùng chỗ.
+   Kiểm tra: `ssh vast 'grep -hE "^\[|→" ~/experiment/logs/s3_tune_shard*.log'`;
+   lỗi nằm ở `results/runs/**/error.json`. Khi xong: commit `results/` trên
+   server, `git pull vast main` ở local.
 2. `python -m expkit.run.select_best` → `results/tables/best_configs.json`
-3. `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025, cấu hình tốt nhất)
+3. `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025, cấu hình
+   tốt nhất), chạy 2 tiến trình như bước 1
 4. `python -m expkit.analysis.summary` → `results/tables/summary.csv` (DoD)
+
+Quan sát lúc khởi chạy trên 5090: BERT4Rec train 14 s/epoch (máy cũ 43 s),
+đánh giá ~8,5 s/epoch (không đổi → phụ thuộc CPU); BPR đánh giá ~39 s/epoch khi
+chạy cùng BERT4Rec (14 s khi chạy một mình trên máy cũ). Pop valid NDCG@10 khớp
+máy cũ từng chữ số.
+
+Việc treo: (a) `per_user.parquet` ~2–4 MB/run → ~250 MB cho ~100 run, cân nhắc
+lưu gọn hơn trước khi commit nhiều; (b) chưa push lên GitHub (chờ user tạo repo
+private); (c) có thể viết script trên server tự nối tune → select_best → seeds
+(user chưa quyết); (d) Modal: đã cân nhắc, để sau — nếu dùng thì chạy toàn bộ
+trên Modal, không trộn phần cứng. Giữ số dư vast ≥ $10 (hết tiền → instance bị
+dừng, run dở bị ngắt).
 
 DIF-SR: port xong trong ngày (từ AIM-SE/DIF-SR commit b600052, Apache-2.0);
 `lamdas = [10, 10, 10]` vì cấu hình gốc chỉ có 1 thuộc tính (ghi trong nhật ký).
