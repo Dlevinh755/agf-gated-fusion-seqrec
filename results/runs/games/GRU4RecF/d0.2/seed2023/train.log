@@ -1,0 +1,116 @@
+games
+The number of users: 94763
+Average actions of users: 8.59612502902007
+The number of items: 25613
+Average actions of items: 31.804857098235203
+The number of inters: 814586
+The sparsity of the dataset: 99.9664387837536%
+Remain Fields: ['user_id', 'item_id', 'timestamp', 'categories', 'store', 'price_bucket']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 10.64s, train loss: 2355.4581]
+epoch 0 evaluating [time: 1.93s, valid_score: 0.021166]
+valid result: 
+recall@10 : 0.04162    recall@20 : 0.065965    ndcg@10 : 0.021166    ndcg@20 : 0.027271
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 1 training [time: 10.36s, train loss: 2163.6799]
+epoch 1 evaluating [time: 1.95s, valid_score: 0.029564]
+valid result: 
+recall@10 : 0.057776    recall@20 : 0.090458    ndcg@10 : 0.029564    ndcg@20 : 0.037765
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 2 training [time: 10.94s, train loss: 2083.2037]
+epoch 2 evaluating [time: 1.11s, valid_score: 0.035158]
+valid result: 
+recall@10 : 0.069585    recall@20 : 0.108957    ndcg@10 : 0.035158    ndcg@20 : 0.045056
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 3 training [time: 9.02s, train loss: 2034.1431]
+epoch 3 evaluating [time: 1.52s, valid_score: 0.039634]
+valid result: 
+recall@10 : 0.076845    recall@20 : 0.119869    ndcg@10 : 0.039634    ndcg@20 : 0.050458
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 4 training [time: 10.31s, train loss: 1996.1322]
+epoch 4 evaluating [time: 1.80s, valid_score: 0.043094]
+valid result: 
+recall@10 : 0.083398    recall@20 : 0.127097    ndcg@10 : 0.043094    ndcg@20 : 0.054076
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 5 training [time: 10.09s, train loss: 1967.0461]
+epoch 5 evaluating [time: 0.92s, valid_score: 0.043914]
+valid result: 
+recall@10 : 0.085667    recall@20 : 0.132638    ndcg@10 : 0.043914    ndcg@20 : 0.055725
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 6 training [time: 9.80s, train loss: 1942.2131]
+epoch 6 evaluating [time: 1.58s, valid_score: 0.044566]
+valid result: 
+recall@10 : 0.08724    recall@20 : 0.135244    ndcg@10 : 0.044566    ndcg@20 : 0.056628
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 7 training [time: 9.53s, train loss: 1919.9543]
+epoch 7 evaluating [time: 1.56s, valid_score: 0.046814]
+valid result: 
+recall@10 : 0.090785    recall@20 : 0.139222    ndcg@10 : 0.046814    ndcg@20 : 0.058978
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 8 training [time: 9.85s, train loss: 1899.7145]
+epoch 8 evaluating [time: 1.68s, valid_score: 0.047159]
+valid result: 
+recall@10 : 0.091587    recall@20 : 0.140858    ndcg@10 : 0.047159    ndcg@20 : 0.059542
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 9 training [time: 9.94s, train loss: 1880.3873]
+epoch 9 evaluating [time: 1.69s, valid_score: 0.047591]
+valid result: 
+recall@10 : 0.092653    recall@20 : 0.141913    ndcg@10 : 0.047591    ndcg@20 : 0.059981
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 10 training [time: 9.68s, train loss: 1861.6816]
+epoch 10 evaluating [time: 1.38s, valid_score: 0.047624]
+valid result: 
+recall@10 : 0.092611    recall@20 : 0.142262    ndcg@10 : 0.047624    ndcg@20 : 0.060127
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 11 training [time: 10.01s, train loss: 1844.1170]
+epoch 11 evaluating [time: 2.26s, valid_score: 0.048266]
+valid result: 
+recall@10 : 0.092843    recall@20 : 0.142304    ndcg@10 : 0.048266    ndcg@20 : 0.060728
+Saving current: /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth
+epoch 12 training [time: 9.67s, train loss: 1827.0810]
+epoch 12 evaluating [time: 1.52s, valid_score: 0.047865]
+valid result: 
+recall@10 : 0.092674    recall@20 : 0.142093    ndcg@10 : 0.047865    ndcg@20 : 0.060288
+epoch 13 training [time: 9.37s, train loss: 1810.6228]
+epoch 13 evaluating [time: 1.37s, valid_score: 0.047618]
+valid result: 
+recall@10 : 0.092073    recall@20 : 0.140605    ndcg@10 : 0.047618    ndcg@20 : 0.059842
+epoch 14 training [time: 9.57s, train loss: 1794.5109]
+epoch 14 evaluating [time: 0.80s, valid_score: 0.047642]
+valid result: 
+recall@10 : 0.091682    recall@20 : 0.1409    ndcg@10 : 0.047642    ndcg@20 : 0.060013
+epoch 15 training [time: 9.90s, train loss: 1779.0354]
+epoch 15 evaluating [time: 1.40s, valid_score: 0.047751]
+valid result: 
+recall@10 : 0.092031    recall@20 : 0.140046    ndcg@10 : 0.047751    ndcg@20 : 0.059821
+epoch 16 training [time: 9.77s, train loss: 1764.0679]
+epoch 16 evaluating [time: 1.90s, valid_score: 0.046641]
+valid result: 
+recall@10 : 0.089952    recall@20 : 0.138368    ndcg@10 : 0.046641    ndcg@20 : 0.05882
+epoch 17 training [time: 9.57s, train loss: 1749.4820]
+epoch 17 evaluating [time: 1.14s, valid_score: 0.046527]
+valid result: 
+recall@10 : 0.090574    recall@20 : 0.137903    ndcg@10 : 0.046527    ndcg@20 : 0.058442
+epoch 18 training [time: 9.79s, train loss: 1735.7916]
+epoch 18 evaluating [time: 1.13s, valid_score: 0.046675]
+valid result: 
+recall@10 : 0.090036    recall@20 : 0.136911    ndcg@10 : 0.046675    ndcg@20 : 0.058446
+epoch 19 training [time: 10.02s, train loss: 1722.1387]
+epoch 19 evaluating [time: 1.66s, valid_score: 0.045419]
+valid result: 
+recall@10 : 0.088084    recall@20 : 0.134738    ndcg@10 : 0.045419    ndcg@20 : 0.057154
+epoch 20 training [time: 10.26s, train loss: 1709.2820]
+epoch 20 evaluating [time: 1.47s, valid_score: 0.044841]
+valid result: 
+recall@10 : 0.087472    recall@20 : 0.135033    ndcg@10 : 0.044841    ndcg@20 : 0.056805
+epoch 21 training [time: 10.33s, train loss: 1696.6040]
+epoch 21 evaluating [time: 1.22s, valid_score: 0.044638]
+valid result: 
+recall@10 : 0.086723    recall@20 : 0.133218    ndcg@10 : 0.044638    ndcg@20 : 0.056334
+epoch 22 training [time: 9.89s, train loss: 1684.7058]
+epoch 22 evaluating [time: 1.90s, valid_score: 0.044308]
+valid result: 
+recall@10 : 0.086269    recall@20 : 0.133186    ndcg@10 : 0.044308    ndcg@20 : 0.056088
+Finished training, best eval result in epoch 11
+Loading model structure and parameters from /root/experiment/results/runs/games/GRU4RecF/d0.2/seed2023/model.pth

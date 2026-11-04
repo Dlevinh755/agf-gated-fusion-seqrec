@@ -1,0 +1,16 @@
+scientific
+The number of users: 50986
+Average actions of users: 8.099382171226832
+The number of items: 25849
+Average actions of items: 15.975974930362117
+The number of inters: 412947
+The sparsity of the dataset: 99.96866716965374%
+Remain Fields: ['user_id', 'item_id', 'timestamp']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 0.24s, train loss: 0.0000]
+epoch 0 evaluating [time: 37.81s, valid_score: 0.009627]
+valid result: 
+recall@10 : 0.017476    recall@20 : 0.027498    ndcg@10 : 0.009627    ndcg@20 : 0.01219
+Saving current: /root/experiment/results/runs/scientific/Pop/default/seed2023/model.pth
+Loading model structure and parameters from /root/experiment/results/runs/scientific/Pop/default/seed2023/model.pth

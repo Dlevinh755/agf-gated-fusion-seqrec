@@ -1,0 +1,96 @@
+games
+The number of users: 94763
+Average actions of users: 8.59612502902007
+The number of items: 25613
+Average actions of items: 31.804857098235203
+The number of inters: 814586
+The sparsity of the dataset: 99.9664387837536%
+Remain Fields: ['user_id', 'item_id', 'timestamp', 'categories', 'store', 'price_bucket']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 18.27s, train loss: 3870.3980]
+epoch 0 evaluating [time: 2.96s, valid_score: 0.012519]
+valid result: 
+recall@10 : 0.023733    recall@20 : 0.041947    ndcg@10 : 0.012519    ndcg@20 : 0.017109
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 1 training [time: 17.82s, train loss: 3393.2534]
+epoch 1 evaluating [time: 2.91s, valid_score: 0.019918]
+valid result: 
+recall@10 : 0.03857    recall@20 : 0.060277    ndcg@10 : 0.019918    ndcg@20 : 0.025368
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 2 training [time: 17.83s, train loss: 3208.5919]
+epoch 2 evaluating [time: 3.13s, valid_score: 0.028748]
+valid result: 
+recall@10 : 0.056225    recall@20 : 0.08992    ndcg@10 : 0.028748    ndcg@20 : 0.037204
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 3 training [time: 18.01s, train loss: 3088.2533]
+epoch 3 evaluating [time: 2.82s, valid_score: 0.037898]
+valid result: 
+recall@10 : 0.073226    recall@20 : 0.113685    ndcg@10 : 0.037898    ndcg@20 : 0.048067
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 4 training [time: 11.67s, train loss: 3007.9665]
+epoch 4 evaluating [time: 1.61s, valid_score: 0.045077]
+valid result: 
+recall@10 : 0.087208    recall@20 : 0.131804    ndcg@10 : 0.045077    ndcg@20 : 0.056299
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 5 training [time: 10.41s, train loss: 2947.6736]
+epoch 5 evaluating [time: 2.21s, valid_score: 0.048706]
+valid result: 
+recall@10 : 0.095893    recall@20 : 0.144393    ndcg@10 : 0.048706    ndcg@20 : 0.060907
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 6 training [time: 10.50s, train loss: 2900.8034]
+epoch 6 evaluating [time: 2.19s, valid_score: 0.050017]
+valid result: 
+recall@10 : 0.099797    recall@20 : 0.150429    ndcg@10 : 0.050017    ndcg@20 : 0.062758
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 7 training [time: 10.51s, train loss: 2863.0932]
+epoch 7 evaluating [time: 2.17s, valid_score: 0.050801]
+valid result: 
+recall@10 : 0.103966    recall@20 : 0.154587    ndcg@10 : 0.050801    ndcg@20 : 0.063527
+Saving current: /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth
+epoch 8 training [time: 10.44s, train loss: 2832.8554]
+epoch 8 evaluating [time: 2.19s, valid_score: 0.050470]
+valid result: 
+recall@10 : 0.104536    recall@20 : 0.157331    ndcg@10 : 0.05047    ndcg@20 : 0.06375
+epoch 9 training [time: 10.46s, train loss: 2808.7052]
+epoch 9 evaluating [time: 2.18s, valid_score: 0.050188]
+valid result: 
+recall@10 : 0.106277    recall@20 : 0.158112    ndcg@10 : 0.050188    ndcg@20 : 0.063225
+epoch 10 training [time: 10.47s, train loss: 2788.5450]
+epoch 10 evaluating [time: 2.19s, valid_score: 0.049422]
+valid result: 
+recall@10 : 0.106013    recall@20 : 0.158587    ndcg@10 : 0.049422    ndcg@20 : 0.062656
+epoch 11 training [time: 10.45s, train loss: 2771.7969]
+epoch 11 evaluating [time: 2.17s, valid_score: 0.049511]
+valid result: 
+recall@10 : 0.106435    recall@20 : 0.159157    ndcg@10 : 0.049511    ndcg@20 : 0.062797
+epoch 12 training [time: 10.57s, train loss: 2758.1661]
+epoch 12 evaluating [time: 2.19s, valid_score: 0.049212]
+valid result: 
+recall@10 : 0.106794    recall@20 : 0.159336    ndcg@10 : 0.049212    ndcg@20 : 0.062446
+epoch 13 training [time: 10.42s, train loss: 2746.3966]
+epoch 13 evaluating [time: 2.19s, valid_score: 0.048756]
+valid result: 
+recall@10 : 0.105971    recall@20 : 0.159304    ndcg@10 : 0.048756    ndcg@20 : 0.062203
+epoch 14 training [time: 10.36s, train loss: 2736.2236]
+epoch 14 evaluating [time: 2.19s, valid_score: 0.048788]
+valid result: 
+recall@10 : 0.106414    recall@20 : 0.158756    ndcg@10 : 0.048788    ndcg@20 : 0.061977
+epoch 15 training [time: 10.44s, train loss: 2727.6329]
+epoch 15 evaluating [time: 2.20s, valid_score: 0.048757]
+valid result: 
+recall@10 : 0.106256    recall@20 : 0.15979    ndcg@10 : 0.048757    ndcg@20 : 0.062252
+epoch 16 training [time: 10.42s, train loss: 2719.6964]
+epoch 16 evaluating [time: 2.19s, valid_score: 0.048625]
+valid result: 
+recall@10 : 0.106256    recall@20 : 0.15923    ndcg@10 : 0.048625    ndcg@20 : 0.06195
+epoch 17 training [time: 10.40s, train loss: 2712.8593]
+epoch 17 evaluating [time: 2.20s, valid_score: 0.048590]
+valid result: 
+recall@10 : 0.106308    recall@20 : 0.159114    ndcg@10 : 0.04859    ndcg@20 : 0.061883
+epoch 18 training [time: 10.46s, train loss: 2706.5095]
+epoch 18 evaluating [time: 2.17s, valid_score: 0.048639]
+valid result: 
+recall@10 : 0.106456    recall@20 : 0.158935    ndcg@10 : 0.048639    ndcg@20 : 0.061853
+Finished training, best eval result in epoch 7
+Loading model structure and parameters from /root/experiment/results/runs/games/DIFSR/d0.2/seed2023/model.pth

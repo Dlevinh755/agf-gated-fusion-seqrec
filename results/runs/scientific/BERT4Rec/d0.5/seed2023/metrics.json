@@ -1,0 +1,38 @@
+{
+  "dataset": "scientific",
+  "model": "BERT4Rec",
+  "cfg": "d0.5",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.031088,
+    "recall@20": 0.0477,
+    "ndcg@10": 0.016121,
+    "ndcg@20": 0.020316
+  },
+  "test": {
+    "recall@10": 0.024046,
+    "recall@20": 0.037462,
+    "ndcg@10": 0.012336,
+    "ndcg@20": 0.015708
+  },
+  "best_epoch": 13,
+  "epochs_run": 35,
+  "n_params": 1787833,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 4.244205713272095,
+    "train": 777.1310956478119,
+    "eval": 16.62028956413269,
+    "total": 797.9955909252167
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 5090",
+    "git_sha": "78ac4a0"
+  }
+}

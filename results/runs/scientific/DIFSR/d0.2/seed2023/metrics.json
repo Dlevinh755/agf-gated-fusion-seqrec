@@ -1,0 +1,38 @@
+{
+  "dataset": "scientific",
+  "model": "DIFSR",
+  "cfg": "d0.2",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.049642,
+    "recall@20": 0.072904,
+    "ndcg@10": 0.024893,
+    "ndcg@20": 0.030753
+  },
+  "test": {
+    "recall@10": 0.040286,
+    "recall@20": 0.060331,
+    "ndcg@10": 0.02007,
+    "ndcg@20": 0.025106
+  },
+  "best_epoch": 11,
+  "epochs_run": 23,
+  "n_params": 2000190,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 5.643099784851074,
+    "train": 172.68345308303833,
+    "eval": 2.9370927810668945,
+    "total": 181.2636456489563
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 5090",
+    "git_sha": "8fe3028"
+  }
+}

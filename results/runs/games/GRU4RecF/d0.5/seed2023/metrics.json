@@ -1,0 +1,38 @@
+{
+  "dataset": "games",
+  "model": "GRU4RecF",
+  "cfg": "d0.5",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.092769,
+    "recall@20": 0.141671,
+    "ndcg@10": 0.047834,
+    "ndcg@20": 0.060134
+  },
+  "test": {
+    "recall@10": 0.080602,
+    "recall@20": 0.122401,
+    "ndcg@10": 0.042169,
+    "ndcg@20": 0.05268
+  },
+  "best_epoch": 12,
+  "epochs_run": 24,
+  "n_params": 1767616,
+  "n_test_users": 94762,
+  "time_s": {
+    "data": 7.669484853744507,
+    "train": 118.618812084198,
+    "eval": 0.8153016567230225,
+    "total": 127.10359859466553
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 5090",
+    "git_sha": "e13766c"
+  }
+}

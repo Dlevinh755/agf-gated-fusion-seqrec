@@ -1,0 +1,16 @@
+games
+The number of users: 94763
+Average actions of users: 8.59612502902007
+The number of items: 25613
+Average actions of items: 31.804857098235203
+The number of inters: 814586
+The sparsity of the dataset: 99.9664387837536%
+Remain Fields: ['user_id', 'item_id', 'timestamp']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 0.73s, train loss: 0.0000]
+epoch 0 evaluating [time: 96.20s, valid_score: 0.011707]
+valid result: 
+recall@10 : 0.025189    recall@20 : 0.041683    ndcg@10 : 0.011707    ndcg@20 : 0.015878
+Saving current: /root/experiment/results/runs/games/Pop/default/seed2023/model.pth
+Loading model structure and parameters from /root/experiment/results/runs/games/Pop/default/seed2023/model.pth

@@ -1,0 +1,38 @@
+{
+  "dataset": "scientific",
+  "model": "GRU4Rec",
+  "cfg": "d0.5",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.04164,
+    "recall@20": 0.064548,
+    "ndcg@10": 0.021452,
+    "ndcg@20": 0.027209
+  },
+  "test": {
+    "recall@10": 0.033343,
+    "recall@20": 0.052192,
+    "ndcg@10": 0.016882,
+    "ndcg@20": 0.021615
+  },
+  "best_epoch": 20,
+  "epochs_run": 32,
+  "n_params": 1683072,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 5.096431016921997,
+    "train": 128.12473273277283,
+    "eval": 1.3835148811340332,
+    "total": 134.60467863082886
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 5090",
+    "git_sha": "8fe3028"
+  }
+}
