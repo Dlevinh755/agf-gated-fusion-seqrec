@@ -120,7 +120,8 @@ def per_user_ranks(trainer, test_data, dataset) -> pd.DataFrame:
         if len(pos_u) != scores.shape[0] or len(torch.unique(pos_u)) != len(pos_u):
             raise AssertionError("leave-one-out: mỗi user phải có đúng 1 item test")
         ranks.append(ranks_from_scores(scores, pos_u, pos_i).cpu().numpy())
-        users.append(interaction[uid_field][pos_u].cpu().numpy())
+        # interaction trả về vẫn ở CPU (RecBole chỉ chuyển bản sao lên GPU)
+        users.append(interaction[uid_field].cpu()[pos_u.cpu()].numpy())
         items.append(pos_i.cpu().numpy())
     users, items, ranks = np.concatenate(users), np.concatenate(items), np.concatenate(ranks)
     return pd.DataFrame({
