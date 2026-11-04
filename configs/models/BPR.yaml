@@ -1,5 +1,9 @@
 model: BPR
 params:
+  # Model không tuần tự: RecBole tính eval_batch_size theo cặp user×item
+  # (số user/batch = eval_batch_size // n_item). 4096 chung cho ra 1 user/batch
+  # → đánh giá chậm ~40 lần. 256×25600 ≈ 253 user/batch; không đổi metric.
+  eval_batch_size: 6553600
   train_neg_sample_args:
     distribution: uniform
     sample_num: 1

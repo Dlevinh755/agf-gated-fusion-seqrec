@@ -157,3 +157,10 @@ def test_compat_ray_stub():
     compat.apply()
     from ray import tune  # noqa: F401
     assert "ray" in sys.modules
+
+
+@pytest.mark.parametrize("model", ["BPR", "Pop"])
+def test_general_models_eval_many_users_per_batch(model):
+    # RecBole: model không tuần tự có số user/batch = eval_batch_size // n_item.
+    for g in train.grid_names(model):
+        assert train.build_config("s", model, g, 1)["eval_batch_size"] // 26_000 >= 128
