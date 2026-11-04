@@ -81,6 +81,8 @@ hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chấ
 2 cấp mang thông tin; giữ nguyên theo thiết kế "tối đa 3 cấp".
 
 ## Server
+**2026-11-04: instance RTX 5090 dưới đây đã/sẽ bị xoá sau S3** (xem nhật ký thay đổi). Khi thuê máy mới cho S4: clone repo từ local (`git push <remote> main`), tạo venv theo `requirements.lock.txt`, chạy `prepare` cho 2 dataset và so SHA-256 với `results/data_stats/`, chạy lại SASRec scientific seed 2023 so với `s3_tune`, rồi sửa mục `Host vast` trong `~/.ssh/config` và mục này.
+
 - vast.ai **RTX 5090 32 GB**, i9-12900K 12 nhân, 46 GB RAM (từ 2026-11-04;
   máy cũ RTX 3060 Laptop đã bỏ). `ssh vast` (mục `Host vast` trong
   `~/.ssh/config`, key `id_ed25519_vast`).
