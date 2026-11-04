@@ -1,0 +1,6 @@
+# S3 bước 2 — thêm 2 seed cho cấu hình tốt nhất (chạy select_best.py trước).
+# Pop tất định nên chỉ 1 run/dataset (đã có ở s3_tune).
+datasets: [scientific, games]
+models: [BPR, GRU4Rec, SASRec, BERT4Rec, GRU4RecF, SASRecF, FDSA, DIFSR]
+configs: best
+seeds: [2024, 2025]

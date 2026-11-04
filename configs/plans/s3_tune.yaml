@@ -1,0 +1,6 @@
+# S3 bước 1 — tuning: mọi cấu hình trong lưới, seed 2023, cả 2 dataset.
+# 4 run của S2 (scientific, cấu hình đầu) đã xong nên được bỏ qua.
+datasets: [scientific, games]
+models: [Pop, BPR, GRU4Rec, SASRec, BERT4Rec, GRU4RecF, SASRecF, FDSA, DIFSR]
+configs: all
+seeds: [2023]

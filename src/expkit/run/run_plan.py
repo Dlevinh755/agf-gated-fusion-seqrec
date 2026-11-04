@@ -2,7 +2,8 @@
 
     python -m expkit.run.run_plan configs/plans/s2.yaml [--max-hours 11] [--gpu 0] [--shard 0/2]
 
-Plan (YAML): datasets, models, seeds, configs (first | all | [tên]). Mỗi run chạy
+Plan (YAML): datasets, models, seeds, configs (first | all | best | [tên]);
+`best` đọc results/tables/best_configs.json do select_best.py sinh. Mỗi run chạy
 trong một tiến trình con (`python -m expkit.run.train`) để cô lập GPU và trạng
 thái toàn cục của RecBole; run lỗi được ghi lại và runner chạy tiếp.
 
@@ -21,24 +22,30 @@ from expkit.run.train import RUNS_DIR, ROOT, grid_names, is_done, load_yaml, run
 Run = tuple[str, str, str, int]  # (dataset, model, cfg, seed)
 
 
-def select_configs(model: str, configs) -> list[str]:
+def select_configs(model: str, configs, dataset: str | None = None, best: dict | None = None) -> list[str]:
     names = grid_names(model)
     if configs in (None, "all"):
         return names
     if configs == "first":
         return names[:1]
+    if configs == "best":  # cấu hình chọn theo validation (select_best.py)
+        if best is None:
+            from expkit.run.select_best import load_best
+
+            best = load_best()["best"]
+        return [best[dataset][model]["cfg"]]
     missing = [c for c in configs if c not in names]
     if missing:
         raise KeyError(f"{model} không có cấu hình {missing}")
     return list(configs)
 
 
-def expand(plan: dict) -> list[Run]:
+def expand(plan: dict, best: dict | None = None) -> list[Run]:
     return [
         (ds, model, cfg, int(seed))
         for ds in plan["datasets"]
         for model in plan["models"]
-        for cfg in select_configs(model, plan.get("configs", "all"))
+        for cfg in select_configs(model, plan.get("configs", "all"), ds, best)
         for seed in plan["seeds"]
     ]
 

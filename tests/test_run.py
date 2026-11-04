@@ -13,7 +13,11 @@ from expkit.run import run_plan, train
 
 
 # ---------------------------------------------------------------- config
-@pytest.mark.parametrize("model", ["Pop", "BPR", "GRU4Rec", "SASRec"])
+SEQUENTIAL = ["GRU4Rec", "SASRec", "BERT4Rec", "GRU4RecF", "SASRecF", "FDSA", "DIFSR"]
+FEATURE_MODELS = ["GRU4RecF", "SASRecF", "FDSA", "DIFSR"]
+
+
+@pytest.mark.parametrize("model", ["Pop", "BPR", *SEQUENTIAL])
 def test_build_config_shared_protocol(model):
     for cfg in train.grid_names(model):
         c = train.build_config("scientific", model, cfg, 2024)
@@ -22,9 +26,29 @@ def test_build_config_shared_protocol(model):
         assert c["MAX_ITEM_LIST_LENGTH"] == 50
         assert c["eval_args"]["mode"] == "full" and c["eval_args"]["split"] == {"LS": "valid_and_test"}
         assert c["valid_metric"] == "NDCG@10" and c["weight_decay"] == 0.0
-        if model in ("GRU4Rec", "SASRec"):
+        assert c["load_col"]["inter"] == ["user_id", "item_id", "timestamp"]
+        if model in SEQUENTIAL:
             assert c["loss_type"] == "CE" and c["train_neg_sample_args"] is None
             assert c["learning_rate"] == 0.001
+            assert c["epochs"] == (300 if model == "BERT4Rec" else 200)
+            assert c["stopping_step"] == (20 if model == "BERT4Rec" else 10)
+        if model in FEATURE_MODELS:  # cùng 3 thuộc tính, không có cột cấm
+            assert c["selected_features"] == ["categories", "store", "price_bucket"]
+            assert c["load_col"]["item"] == ["item_id", "categories", "store", "price_bucket"]
+        else:
+            assert "item" not in c["load_col"]
+
+
+@pytest.mark.parametrize("model", SEQUENTIAL)
+def test_dropout_grid_shared(model):
+    key = "dropout_prob" if model.startswith("GRU4Rec") else "hidden_dropout_prob"
+    assert [train.build_config("s", model, g, 1)[key] for g in train.grid_names(model)] == [0.2, 0.5]
+
+
+def test_custom_model_resolves():
+    pytest.importorskip("recbole")
+    cls = train.resolve_model("DIFSR")
+    assert cls.__name__ == "DIFSR" and train.resolve_model("SASRec") == "SASRec"
 
 
 def test_grid_values():

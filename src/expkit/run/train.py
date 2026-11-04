@@ -35,6 +35,18 @@ DATA_DIR = ROOT / "data" / "processed"
 RUNS_DIR = ROOT / "results" / "runs"
 TOPK = 20  # = max(topk) trong base.yaml; RecBole cũng lấy topk ở mức này
 NDCG_TOL = 1e-4
+# Model không có sẵn trong RecBole: tên → "module:lớp"
+CUSTOM_MODELS = {"DIFSR": "expkit.models.difsr:DIFSR"}
+
+
+def resolve_model(name: str):
+    """Trả về lớp cho model tự viết, hoặc giữ tên để RecBole tự tra."""
+    if name not in CUSTOM_MODELS:
+        return name
+    import importlib
+
+    module, cls = CUSTOM_MODELS[name].split(":")
+    return getattr(importlib.import_module(module), cls)
 
 
 # ---------------------------------------------------------------- config
@@ -195,7 +207,8 @@ def run(dataset: str, model: str, cfg: str, seed: int, gpu: str = "0",
     conf = build_config(dataset, model, cfg, seed, overrides)
     # RecBole tự đặt CUDA_VISIBLE_DEVICES = gpu_id, nên chọn GPU qua tham số này.
     conf.update(gpu_id=str(gpu), checkpoint_dir=str(out))
-    config = Config(model=model, dataset=dataset, config_dict=conf)
+    model_ref = resolve_model(model)
+    config = Config(model=model_ref, dataset=dataset, config_dict=conf)
     init_seed(config["seed"], config["reproducibility"])
     init_logger(config)
     logger = logging.getLogger()
@@ -214,7 +227,8 @@ def run(dataset: str, model: str, cfg: str, seed: int, gpu: str = "0",
         ds = create_dataset(config)
         train_data, valid_data, test_data = data_preparation(config, ds)
         init_seed(config["seed"] + config["local_rank"], config["reproducibility"])  # như quick_start
-        net = get_model(config["model"])(config, train_data._dataset).to(config["device"])
+        model_cls = model_ref if not isinstance(model_ref, str) else get_model(config["model"])
+        net = model_cls(config, train_data._dataset).to(config["device"])
         trainer = get_trainer(config["MODEL_TYPE"], config["model"])(config, net)
         trainer.saved_model_file = str(out / "model.pth")
 
