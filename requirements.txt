@@ -7,7 +7,7 @@
 torch>=2.0
 numpy<2          # RecBole 1.2.1 dùng np.float_
 scipy
-pandas
+pandas<3         # pandas 3 (copy-on-write) làm fillna(inplace=True) trong RecBole _fill_nan mất tác dụng
 pyarrow<21       # pyarrow ≥ 21 đòi numpy ≥ 2
 pyyaml
 pytest
