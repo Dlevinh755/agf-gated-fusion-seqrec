@@ -1,0 +1,193 @@
+games
+The number of users: 94763
+Average actions of users: 8.59612502902007
+The number of items: 25613
+Average actions of items: 31.804857098235203
+The number of inters: 814586
+The sparsity of the dataset: 99.9664387837536%
+Remain Fields: ['user_id', 'item_id', 'timestamp']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 34.46s, train loss: 2372.9668]
+epoch 0 evaluating [time: 6.56s, valid_score: 0.016291]
+valid result: 
+recall@10 : 0.031078    recall@20 : 0.047477    ndcg@10 : 0.016291    ndcg@20 : 0.020418
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 1 training [time: 34.14s, train loss: 2248.7998]
+epoch 1 evaluating [time: 6.62s, valid_score: 0.020734]
+valid result: 
+recall@10 : 0.040871    recall@20 : 0.064836    ndcg@10 : 0.020734    ndcg@20 : 0.026756
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 2 training [time: 34.09s, train loss: 2113.7124]
+epoch 2 evaluating [time: 5.14s, valid_score: 0.026826]
+valid result: 
+recall@10 : 0.053376    recall@20 : 0.084316    ndcg@10 : 0.026826    ndcg@20 : 0.034593
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 3 training [time: 34.90s, train loss: 2033.3852]
+epoch 3 evaluating [time: 6.25s, valid_score: 0.031379]
+valid result: 
+recall@10 : 0.062272    recall@20 : 0.098067    ndcg@10 : 0.031379    ndcg@20 : 0.040378
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 4 training [time: 34.29s, train loss: 1979.4879]
+epoch 4 evaluating [time: 7.82s, valid_score: 0.034142]
+valid result: 
+recall@10 : 0.066968    recall@20 : 0.104968    ndcg@10 : 0.034142    ndcg@20 : 0.043703
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 5 training [time: 35.10s, train loss: 1951.3836]
+epoch 5 evaluating [time: 6.13s, valid_score: 0.036156]
+valid result: 
+recall@10 : 0.071252    recall@20 : 0.111194    ndcg@10 : 0.036156    ndcg@20 : 0.046195
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 6 training [time: 34.99s, train loss: 1906.6688]
+epoch 6 evaluating [time: 7.49s, valid_score: 0.038113]
+valid result: 
+recall@10 : 0.074165    recall@20 : 0.116513    ndcg@10 : 0.038113    ndcg@20 : 0.048762
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 7 training [time: 33.83s, train loss: 1885.9924]
+epoch 7 evaluating [time: 6.51s, valid_score: 0.038968]
+valid result: 
+recall@10 : 0.076085    recall@20 : 0.118233    ndcg@10 : 0.038968    ndcg@20 : 0.049564
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 8 training [time: 34.71s, train loss: 1863.0865]
+epoch 8 evaluating [time: 6.26s, valid_score: 0.040259]
+valid result: 
+recall@10 : 0.07827    recall@20 : 0.120597    ndcg@10 : 0.040259    ndcg@20 : 0.050919
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 9 training [time: 34.57s, train loss: 1832.3162]
+epoch 9 evaluating [time: 5.59s, valid_score: 0.040244]
+valid result: 
+recall@10 : 0.078787    recall@20 : 0.121399    ndcg@10 : 0.040244    ndcg@20 : 0.050967
+epoch 10 training [time: 34.78s, train loss: 1813.1212]
+epoch 10 evaluating [time: 8.26s, valid_score: 0.039475]
+valid result: 
+recall@10 : 0.077742    recall@20 : 0.120428    ndcg@10 : 0.039475    ndcg@20 : 0.05019
+epoch 11 training [time: 35.11s, train loss: 1794.6128]
+epoch 11 evaluating [time: 4.99s, valid_score: 0.040429]
+valid result: 
+recall@10 : 0.079462    recall@20 : 0.122433    ndcg@10 : 0.040429    ndcg@20 : 0.051246
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 12 training [time: 35.06s, train loss: 1792.8824]
+epoch 12 evaluating [time: 7.47s, valid_score: 0.040391]
+valid result: 
+recall@10 : 0.07885    recall@20 : 0.121314    ndcg@10 : 0.040391    ndcg@20 : 0.051074
+epoch 13 training [time: 34.77s, train loss: 1765.3729]
+epoch 13 evaluating [time: 7.75s, valid_score: 0.040373]
+valid result: 
+recall@10 : 0.079283    recall@20 : 0.122729    ndcg@10 : 0.040373    ndcg@20 : 0.051307
+epoch 14 training [time: 34.57s, train loss: 1755.1284]
+epoch 14 evaluating [time: 6.46s, valid_score: 0.039892]
+valid result: 
+recall@10 : 0.078228    recall@20 : 0.121705    ndcg@10 : 0.039892    ndcg@20 : 0.050836
+epoch 15 training [time: 34.87s, train loss: 1745.1300]
+epoch 15 evaluating [time: 8.07s, valid_score: 0.040415]
+valid result: 
+recall@10 : 0.078871    recall@20 : 0.122021    ndcg@10 : 0.040415    ndcg@20 : 0.051284
+epoch 16 training [time: 35.08s, train loss: 1730.1464]
+epoch 16 evaluating [time: 6.93s, valid_score: 0.039957]
+valid result: 
+recall@10 : 0.078945    recall@20 : 0.121114    ndcg@10 : 0.039957    ndcg@20 : 0.050581
+epoch 17 training [time: 34.15s, train loss: 1724.5594]
+epoch 17 evaluating [time: 7.58s, valid_score: 0.040730]
+valid result: 
+recall@10 : 0.079958    recall@20 : 0.122729    ndcg@10 : 0.04073    ndcg@20 : 0.051489
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 18 training [time: 35.77s, train loss: 1713.6913]
+epoch 18 evaluating [time: 5.93s, valid_score: 0.040504]
+valid result: 
+recall@10 : 0.079557    recall@20 : 0.122422    ndcg@10 : 0.040504    ndcg@20 : 0.051293
+epoch 19 training [time: 35.68s, train loss: 1707.1717]
+epoch 19 evaluating [time: 7.46s, valid_score: 0.041105]
+valid result: 
+recall@10 : 0.080813    recall@20 : 0.123815    ndcg@10 : 0.041105    ndcg@20 : 0.051895
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 20 training [time: 35.34s, train loss: 1688.6125]
+epoch 20 evaluating [time: 7.92s, valid_score: 0.041305]
+valid result: 
+recall@10 : 0.080919    recall@20 : 0.124554    ndcg@10 : 0.041305    ndcg@20 : 0.052277
+Saving current: /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth
+epoch 21 training [time: 35.17s, train loss: 1680.5498]
+epoch 21 evaluating [time: 6.65s, valid_score: 0.040139]
+valid result: 
+recall@10 : 0.079114    recall@20 : 0.122106    ndcg@10 : 0.040139    ndcg@20 : 0.05095
+epoch 22 training [time: 35.12s, train loss: 1698.8542]
+epoch 22 evaluating [time: 8.39s, valid_score: 0.041217]
+valid result: 
+recall@10 : 0.080254    recall@20 : 0.123963    ndcg@10 : 0.041217    ndcg@20 : 0.052209
+epoch 23 training [time: 35.31s, train loss: 1671.7739]
+epoch 23 evaluating [time: 6.24s, valid_score: 0.040786]
+valid result: 
+recall@10 : 0.079779    recall@20 : 0.123077    ndcg@10 : 0.040786    ndcg@20 : 0.051685
+epoch 24 training [time: 35.20s, train loss: 1663.4319]
+epoch 24 evaluating [time: 8.06s, valid_score: 0.039609]
+valid result: 
+recall@10 : 0.078154    recall@20 : 0.120544    ndcg@10 : 0.039609    ndcg@20 : 0.050264
+epoch 25 training [time: 36.10s, train loss: 1659.7351]
+epoch 25 evaluating [time: 5.61s, valid_score: 0.041108]
+valid result: 
+recall@10 : 0.080539    recall@20 : 0.124079    ndcg@10 : 0.041108    ndcg@20 : 0.052052
+epoch 26 training [time: 35.15s, train loss: 1664.8154]
+epoch 26 evaluating [time: 8.37s, valid_score: 0.041141]
+valid result: 
+recall@10 : 0.080359    recall@20 : 0.123953    ndcg@10 : 0.041141    ndcg@20 : 0.052105
+epoch 27 training [time: 35.42s, train loss: 1651.5976]
+epoch 27 evaluating [time: 6.51s, valid_score: 0.040783]
+valid result: 
+recall@10 : 0.079652    recall@20 : 0.122243    ndcg@10 : 0.040783    ndcg@20 : 0.051494
+epoch 28 training [time: 34.95s, train loss: 1638.8463]
+epoch 28 evaluating [time: 5.29s, valid_score: 0.040350]
+valid result: 
+recall@10 : 0.079241    recall@20 : 0.122486    ndcg@10 : 0.04035    ndcg@20 : 0.051221
+epoch 29 training [time: 35.07s, train loss: 1632.7464]
+epoch 29 evaluating [time: 6.90s, valid_score: 0.039912]
+valid result: 
+recall@10 : 0.078122    recall@20 : 0.120924    ndcg@10 : 0.039912    ndcg@20 : 0.050668
+epoch 30 training [time: 35.74s, train loss: 1631.9663]
+epoch 30 evaluating [time: 7.27s, valid_score: 0.040195]
+valid result: 
+recall@10 : 0.078565    recall@20 : 0.120333    ndcg@10 : 0.040195    ndcg@20 : 0.050699
+epoch 31 training [time: 34.89s, train loss: 1629.1771]
+epoch 31 evaluating [time: 7.17s, valid_score: 0.040936]
+valid result: 
+recall@10 : 0.079948    recall@20 : 0.122739    ndcg@10 : 0.040936    ndcg@20 : 0.051705
+epoch 32 training [time: 35.78s, train loss: 1638.9176]
+epoch 32 evaluating [time: 7.20s, valid_score: 0.040225]
+valid result: 
+recall@10 : 0.078797    recall@20 : 0.120713    ndcg@10 : 0.040225    ndcg@20 : 0.05075
+epoch 33 training [time: 34.92s, train loss: 1607.6594]
+epoch 33 evaluating [time: 6.02s, valid_score: 0.040309]
+valid result: 
+recall@10 : 0.078766    recall@20 : 0.120935    ndcg@10 : 0.040309    ndcg@20 : 0.050905
+epoch 34 training [time: 35.17s, train loss: 1635.7480]
+epoch 34 evaluating [time: 7.01s, valid_score: 0.040634]
+valid result: 
+recall@10 : 0.079526    recall@20 : 0.121241    ndcg@10 : 0.040634    ndcg@20 : 0.051128
+epoch 35 training [time: 35.65s, train loss: 1612.2811]
+epoch 35 evaluating [time: 6.29s, valid_score: 0.039850]
+valid result: 
+recall@10 : 0.077858    recall@20 : 0.120122    ndcg@10 : 0.03985    ndcg@20 : 0.050508
+epoch 36 training [time: 35.59s, train loss: 1620.3120]
+epoch 36 evaluating [time: 7.11s, valid_score: 0.041163]
+valid result: 
+recall@10 : 0.080275    recall@20 : 0.122138    ndcg@10 : 0.041163    ndcg@20 : 0.051679
+epoch 37 training [time: 35.59s, train loss: 1603.9944]
+epoch 37 evaluating [time: 6.61s, valid_score: 0.039362]
+valid result: 
+recall@10 : 0.077373    recall@20 : 0.118539    ndcg@10 : 0.039362    ndcg@20 : 0.049719
+epoch 38 training [time: 35.43s, train loss: 1586.3248]
+epoch 38 evaluating [time: 6.65s, valid_score: 0.039856]
+valid result: 
+recall@10 : 0.077805    recall@20 : 0.119848    ndcg@10 : 0.039856    ndcg@20 : 0.050427
+epoch 39 training [time: 35.28s, train loss: 1591.1783]
+epoch 39 evaluating [time: 6.98s, valid_score: 0.039406]
+valid result: 
+recall@10 : 0.07693    recall@20 : 0.118761    ndcg@10 : 0.039406    ndcg@20 : 0.049897
+epoch 40 training [time: 35.30s, train loss: 1596.2236]
+epoch 40 evaluating [time: 6.20s, valid_score: 0.040311]
+valid result: 
+recall@10 : 0.078998    recall@20 : 0.121198    ndcg@10 : 0.040311    ndcg@20 : 0.050928
+epoch 41 training [time: 35.22s, train loss: 1617.0394]
+epoch 41 evaluating [time: 8.32s, valid_score: 0.040061]
+valid result: 
+recall@10 : 0.078544    recall@20 : 0.121314    ndcg@10 : 0.040061    ndcg@20 : 0.050804
+Finished training, best eval result in epoch 20
+Loading model structure and parameters from /root/experiment/results/runs/games/BERT4Rec/d0.2/seed2025/model.pth

@@ -1,0 +1,325 @@
+games
+The number of users: 94763
+Average actions of users: 8.59612502902007
+The number of items: 25613
+Average actions of items: 31.804857098235203
+The number of inters: 814586
+The sparsity of the dataset: 99.9664387837536%
+Remain Fields: ['user_id', 'item_id', 'timestamp', 'categories', 'store', 'price_bucket']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 22.22s, train loss: 2405.3289]
+epoch 0 evaluating [time: 1.07s, valid_score: 0.016499]
+valid result: 
+recall@10 : 0.031827    recall@20 : 0.049767    ndcg@10 : 0.016499    ndcg@20 : 0.021019
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 1 training [time: 21.93s, train loss: 2295.8809]
+epoch 1 evaluating [time: 1.88s, valid_score: 0.023288]
+valid result: 
+recall@10 : 0.045335    recall@20 : 0.072096    ndcg@10 : 0.023288    ndcg@20 : 0.03
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 2 training [time: 22.00s, train loss: 2207.2199]
+epoch 2 evaluating [time: 1.28s, valid_score: 0.028022]
+valid result: 
+recall@10 : 0.054874    recall@20 : 0.087757    ndcg@10 : 0.028022    ndcg@20 : 0.036298
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 3 training [time: 21.96s, train loss: 2160.7807]
+epoch 3 evaluating [time: 1.76s, valid_score: 0.031472]
+valid result: 
+recall@10 : 0.061217    recall@20 : 0.097033    ndcg@10 : 0.031472    ndcg@20 : 0.040464
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 4 training [time: 22.13s, train loss: 2130.9811]
+epoch 4 evaluating [time: 1.33s, valid_score: 0.034423]
+valid result: 
+recall@10 : 0.067369    recall@20 : 0.105496    ndcg@10 : 0.034423    ndcg@20 : 0.044015
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 5 training [time: 22.35s, train loss: 2109.8648]
+epoch 5 evaluating [time: 1.63s, valid_score: 0.036735]
+valid result: 
+recall@10 : 0.071622    recall@20 : 0.111923    ndcg@10 : 0.036735    ndcg@20 : 0.046853
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 6 training [time: 22.38s, train loss: 2093.3572]
+epoch 6 evaluating [time: 1.82s, valid_score: 0.038320]
+valid result: 
+recall@10 : 0.074977    recall@20 : 0.11665    ndcg@10 : 0.03832    ndcg@20 : 0.048789
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 7 training [time: 20.37s, train loss: 2079.7243]
+epoch 7 evaluating [time: 2.02s, valid_score: 0.040328]
+valid result: 
+recall@10 : 0.07827    recall@20 : 0.120322    ndcg@10 : 0.040328    ndcg@20 : 0.050907
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 8 training [time: 31.11s, train loss: 2069.0234]
+epoch 8 evaluating [time: 2.58s, valid_score: 0.042676]
+valid result: 
+recall@10 : 0.082005    recall@20 : 0.126063    ndcg@10 : 0.042676    ndcg@20 : 0.053754
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 9 training [time: 30.66s, train loss: 2059.3899]
+epoch 9 evaluating [time: 2.19s, valid_score: 0.043112]
+valid result: 
+recall@10 : 0.083842    recall@20 : 0.128427    ndcg@10 : 0.043112    ndcg@20 : 0.054318
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 10 training [time: 30.59s, train loss: 2051.4527]
+epoch 10 evaluating [time: 2.43s, valid_score: 0.043768]
+valid result: 
+recall@10 : 0.084654    recall@20 : 0.131487    ndcg@10 : 0.043768    ndcg@20 : 0.055533
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 11 training [time: 29.64s, train loss: 2043.3547]
+epoch 11 evaluating [time: 2.81s, valid_score: 0.045679]
+valid result: 
+recall@10 : 0.088084    recall@20 : 0.134115    ndcg@10 : 0.045679    ndcg@20 : 0.05728
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 12 training [time: 29.00s, train loss: 2036.9346]
+epoch 12 evaluating [time: 2.50s, valid_score: 0.045852]
+valid result: 
+recall@10 : 0.08877    recall@20 : 0.13651    ndcg@10 : 0.045852    ndcg@20 : 0.057843
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 13 training [time: 29.74s, train loss: 2030.5861]
+epoch 13 evaluating [time: 2.38s, valid_score: 0.046650]
+valid result: 
+recall@10 : 0.090416    recall@20 : 0.138663    ndcg@10 : 0.04665    ndcg@20 : 0.058779
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 14 training [time: 29.72s, train loss: 2025.7918]
+epoch 14 evaluating [time: 2.53s, valid_score: 0.047370]
+valid result: 
+recall@10 : 0.091503    recall@20 : 0.13975    ndcg@10 : 0.04737    ndcg@20 : 0.059517
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 15 training [time: 29.33s, train loss: 2021.2021]
+epoch 15 evaluating [time: 2.54s, valid_score: 0.048045]
+valid result: 
+recall@10 : 0.092896    recall@20 : 0.141481    ndcg@10 : 0.048045    ndcg@20 : 0.060264
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 16 training [time: 27.25s, train loss: 2017.1324]
+epoch 16 evaluating [time: 2.03s, valid_score: 0.048171]
+valid result: 
+recall@10 : 0.093329    recall@20 : 0.142642    ndcg@10 : 0.048171    ndcg@20 : 0.060592
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 17 training [time: 26.94s, train loss: 2013.5860]
+epoch 17 evaluating [time: 2.29s, valid_score: 0.048587]
+valid result: 
+recall@10 : 0.094331    recall@20 : 0.143908    ndcg@10 : 0.048587    ndcg@20 : 0.061054
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 18 training [time: 29.90s, train loss: 2009.9753]
+epoch 18 evaluating [time: 2.18s, valid_score: 0.048629]
+valid result: 
+recall@10 : 0.094563    recall@20 : 0.144172    ndcg@10 : 0.048629    ndcg@20 : 0.06111
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 19 training [time: 29.96s, train loss: 2006.5731]
+epoch 19 evaluating [time: 2.38s, valid_score: 0.048945]
+valid result: 
+recall@10 : 0.094901    recall@20 : 0.144868    ndcg@10 : 0.048945    ndcg@20 : 0.061517
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 20 training [time: 29.09s, train loss: 2004.0855]
+epoch 20 evaluating [time: 2.43s, valid_score: 0.049040]
+valid result: 
+recall@10 : 0.095566    recall@20 : 0.144731    ndcg@10 : 0.04904    ndcg@20 : 0.061411
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 21 training [time: 29.58s, train loss: 2002.1235]
+epoch 21 evaluating [time: 2.64s, valid_score: 0.049780]
+valid result: 
+recall@10 : 0.0968    recall@20 : 0.147253    ndcg@10 : 0.04978    ndcg@20 : 0.062476
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 22 training [time: 29.91s, train loss: 1999.7463]
+epoch 22 evaluating [time: 2.42s, valid_score: 0.049555]
+valid result: 
+recall@10 : 0.09718    recall@20 : 0.147338    ndcg@10 : 0.049555    ndcg@20 : 0.062186
+epoch 23 training [time: 28.87s, train loss: 1997.9403]
+epoch 23 evaluating [time: 2.41s, valid_score: 0.050161]
+valid result: 
+recall@10 : 0.097349    recall@20 : 0.147232    ndcg@10 : 0.050161    ndcg@20 : 0.06271
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 24 training [time: 29.10s, train loss: 1996.1844]
+epoch 24 evaluating [time: 2.24s, valid_score: 0.050386]
+valid result: 
+recall@10 : 0.097845    recall@20 : 0.148562    ndcg@10 : 0.050386    ndcg@20 : 0.063156
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 25 training [time: 29.34s, train loss: 1994.4171]
+epoch 25 evaluating [time: 2.71s, valid_score: 0.050901]
+valid result: 
+recall@10 : 0.098542    recall@20 : 0.149511    ndcg@10 : 0.050901    ndcg@20 : 0.063733
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 26 training [time: 25.95s, train loss: 1992.6374]
+epoch 26 evaluating [time: 1.97s, valid_score: 0.050369]
+valid result: 
+recall@10 : 0.098109    recall@20 : 0.148942    ndcg@10 : 0.050369    ndcg@20 : 0.063143
+epoch 27 training [time: 28.25s, train loss: 1991.1501]
+epoch 27 evaluating [time: 2.14s, valid_score: 0.050778]
+valid result: 
+recall@10 : 0.098827    recall@20 : 0.149839    ndcg@10 : 0.050778    ndcg@20 : 0.063595
+epoch 28 training [time: 30.40s, train loss: 1989.5444]
+epoch 28 evaluating [time: 1.66s, valid_score: 0.051524]
+valid result: 
+recall@10 : 0.10003    recall@20 : 0.150862    ndcg@10 : 0.051524    ndcg@20 : 0.064301
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 29 training [time: 30.06s, train loss: 1988.0376]
+epoch 29 evaluating [time: 1.90s, valid_score: 0.051162]
+valid result: 
+recall@10 : 0.099027    recall@20 : 0.150693    ndcg@10 : 0.051162    ndcg@20 : 0.064175
+epoch 30 training [time: 30.66s, train loss: 1986.7236]
+epoch 30 evaluating [time: 2.42s, valid_score: 0.050944]
+valid result: 
+recall@10 : 0.099122    recall@20 : 0.150746    ndcg@10 : 0.050944    ndcg@20 : 0.063945
+epoch 31 training [time: 30.54s, train loss: 1985.5383]
+epoch 31 evaluating [time: 1.62s, valid_score: 0.051234]
+valid result: 
+recall@10 : 0.099618    recall@20 : 0.150546    ndcg@10 : 0.051234    ndcg@20 : 0.06404
+epoch 32 training [time: 30.75s, train loss: 1984.5912]
+epoch 32 evaluating [time: 1.77s, valid_score: 0.051595]
+valid result: 
+recall@10 : 0.100177    recall@20 : 0.151822    ndcg@10 : 0.051595    ndcg@20 : 0.064581
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 33 training [time: 30.73s, train loss: 1983.2453]
+epoch 33 evaluating [time: 1.81s, valid_score: 0.051606]
+valid result: 
+recall@10 : 0.099987    recall@20 : 0.15158    ndcg@10 : 0.051606    ndcg@20 : 0.064592
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 34 training [time: 30.27s, train loss: 1982.4256]
+epoch 34 evaluating [time: 1.99s, valid_score: 0.051500]
+valid result: 
+recall@10 : 0.100293    recall@20 : 0.150894    ndcg@10 : 0.0515    ndcg@20 : 0.064229
+epoch 35 training [time: 30.46s, train loss: 1981.3877]
+epoch 35 evaluating [time: 1.47s, valid_score: 0.052046]
+valid result: 
+recall@10 : 0.10081    recall@20 : 0.15235    ndcg@10 : 0.052046    ndcg@20 : 0.064996
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 36 training [time: 30.51s, train loss: 1980.7451]
+epoch 36 evaluating [time: 1.87s, valid_score: 0.051621]
+valid result: 
+recall@10 : 0.100431    recall@20 : 0.152561    ndcg@10 : 0.051621    ndcg@20 : 0.064743
+epoch 37 training [time: 30.50s, train loss: 1979.4294]
+epoch 37 evaluating [time: 1.98s, valid_score: 0.052136]
+valid result: 
+recall@10 : 0.100821    recall@20 : 0.152329    ndcg@10 : 0.052136    ndcg@20 : 0.065116
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 38 training [time: 30.18s, train loss: 1978.3283]
+epoch 38 evaluating [time: 2.21s, valid_score: 0.051609]
+valid result: 
+recall@10 : 0.10023    recall@20 : 0.151094    ndcg@10 : 0.051609    ndcg@20 : 0.06442
+epoch 39 training [time: 25.76s, train loss: 1978.1174]
+epoch 39 evaluating [time: 1.98s, valid_score: 0.051939]
+valid result: 
+recall@10 : 0.101095    recall@20 : 0.152814    ndcg@10 : 0.051939    ndcg@20 : 0.064956
+epoch 40 training [time: 28.48s, train loss: 1977.0674]
+epoch 40 evaluating [time: 1.77s, valid_score: 0.052454]
+valid result: 
+recall@10 : 0.101507    recall@20 : 0.152403    ndcg@10 : 0.052454    ndcg@20 : 0.06524
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 41 training [time: 30.53s, train loss: 1975.8292]
+epoch 41 evaluating [time: 2.15s, valid_score: 0.052099]
+valid result: 
+recall@10 : 0.101412    recall@20 : 0.152477    ndcg@10 : 0.052099    ndcg@20 : 0.064947
+epoch 42 training [time: 29.93s, train loss: 1975.5948]
+epoch 42 evaluating [time: 1.69s, valid_score: 0.052415]
+valid result: 
+recall@10 : 0.10138    recall@20 : 0.154039    ndcg@10 : 0.052415    ndcg@20 : 0.065673
+epoch 43 training [time: 30.41s, train loss: 1974.7494]
+epoch 43 evaluating [time: 1.68s, valid_score: 0.052302]
+valid result: 
+recall@10 : 0.101127    recall@20 : 0.15312    ndcg@10 : 0.052302    ndcg@20 : 0.065407
+epoch 44 training [time: 30.67s, train loss: 1973.5526]
+epoch 44 evaluating [time: 2.14s, valid_score: 0.052543]
+valid result: 
+recall@10 : 0.102193    recall@20 : 0.153891    ndcg@10 : 0.052543    ndcg@20 : 0.06554
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 45 training [time: 30.18s, train loss: 1973.1456]
+epoch 45 evaluating [time: 1.83s, valid_score: 0.052502]
+valid result: 
+recall@10 : 0.101634    recall@20 : 0.154366    ndcg@10 : 0.052502    ndcg@20 : 0.065793
+epoch 46 training [time: 30.58s, train loss: 1972.4223]
+epoch 46 evaluating [time: 1.69s, valid_score: 0.052811]
+valid result: 
+recall@10 : 0.102794    recall@20 : 0.154313    ndcg@10 : 0.052811    ndcg@20 : 0.065775
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 47 training [time: 30.48s, train loss: 1971.1590]
+epoch 47 evaluating [time: 2.30s, valid_score: 0.052396]
+valid result: 
+recall@10 : 0.101444    recall@20 : 0.153543    ndcg@10 : 0.052396    ndcg@20 : 0.065516
+epoch 48 training [time: 30.71s, train loss: 1970.9734]
+epoch 48 evaluating [time: 1.97s, valid_score: 0.052710]
+valid result: 
+recall@10 : 0.102203    recall@20 : 0.153933    ndcg@10 : 0.05271    ndcg@20 : 0.06576
+epoch 49 training [time: 30.58s, train loss: 1969.9889]
+epoch 49 evaluating [time: 1.95s, valid_score: 0.052689]
+valid result: 
+recall@10 : 0.102024    recall@20 : 0.15388    ndcg@10 : 0.052689    ndcg@20 : 0.065751
+epoch 50 training [time: 30.72s, train loss: 1969.3582]
+epoch 50 evaluating [time: 2.50s, valid_score: 0.052868]
+valid result: 
+recall@10 : 0.102573    recall@20 : 0.154651    ndcg@10 : 0.052868    ndcg@20 : 0.065994
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 51 training [time: 30.68s, train loss: 1968.9848]
+epoch 51 evaluating [time: 2.18s, valid_score: 0.052471]
+valid result: 
+recall@10 : 0.101929    recall@20 : 0.154703    ndcg@10 : 0.052471    ndcg@20 : 0.065774
+epoch 52 training [time: 30.55s, train loss: 1968.3345]
+epoch 52 evaluating [time: 1.86s, valid_score: 0.052861]
+valid result: 
+recall@10 : 0.102087    recall@20 : 0.154746    ndcg@10 : 0.052861    ndcg@20 : 0.066131
+epoch 53 training [time: 30.22s, train loss: 1967.8597]
+epoch 53 evaluating [time: 1.95s, valid_score: 0.052704]
+valid result: 
+recall@10 : 0.101623    recall@20 : 0.154271    ndcg@10 : 0.052704    ndcg@20 : 0.065972
+epoch 54 training [time: 22.80s, train loss: 1967.2082]
+epoch 54 evaluating [time: 2.09s, valid_score: 0.052994]
+valid result: 
+recall@10 : 0.102531    recall@20 : 0.154862    ndcg@10 : 0.052994    ndcg@20 : 0.06616
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 55 training [time: 27.44s, train loss: 1966.9512]
+epoch 55 evaluating [time: 2.75s, valid_score: 0.053119]
+valid result: 
+recall@10 : 0.103617    recall@20 : 0.155917    ndcg@10 : 0.053119    ndcg@20 : 0.066276
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 56 training [time: 26.21s, train loss: 1966.7535]
+epoch 56 evaluating [time: 2.22s, valid_score: 0.052776]
+valid result: 
+recall@10 : 0.102815    recall@20 : 0.154387    ndcg@10 : 0.052776    ndcg@20 : 0.065765
+epoch 57 training [time: 26.99s, train loss: 1965.3696]
+epoch 57 evaluating [time: 2.18s, valid_score: 0.053562]
+valid result: 
+recall@10 : 0.103797    recall@20 : 0.155463    ndcg@10 : 0.053562    ndcg@20 : 0.066572
+Saving current: /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
+epoch 58 training [time: 27.05s, train loss: 1965.5616]
+epoch 58 evaluating [time: 2.78s, valid_score: 0.052701]
+valid result: 
+recall@10 : 0.102773    recall@20 : 0.154999    ndcg@10 : 0.052701    ndcg@20 : 0.065865
+epoch 59 training [time: 26.58s, train loss: 1965.2662]
+epoch 59 evaluating [time: 1.21s, valid_score: 0.053122]
+valid result: 
+recall@10 : 0.10366    recall@20 : 0.155558    ndcg@10 : 0.053122    ndcg@20 : 0.066194
+epoch 60 training [time: 28.69s, train loss: 1964.8877]
+epoch 60 evaluating [time: 1.99s, valid_score: 0.053039]
+valid result: 
+recall@10 : 0.103185    recall@20 : 0.155854    ndcg@10 : 0.053039    ndcg@20 : 0.066282
+epoch 61 training [time: 28.01s, train loss: 1964.3697]
+epoch 61 evaluating [time: 2.51s, valid_score: 0.052759]
+valid result: 
+recall@10 : 0.102773    recall@20 : 0.15522    ndcg@10 : 0.052759    ndcg@20 : 0.065962
+epoch 62 training [time: 28.07s, train loss: 1963.0005]
+epoch 62 evaluating [time: 2.72s, valid_score: 0.053472]
+valid result: 
+recall@10 : 0.103428    recall@20 : 0.156191    ndcg@10 : 0.053472    ndcg@20 : 0.066768
+epoch 63 training [time: 28.08s, train loss: 1962.6590]
+epoch 63 evaluating [time: 2.34s, valid_score: 0.053511]
+valid result: 
+recall@10 : 0.103417    recall@20 : 0.156075    ndcg@10 : 0.053511    ndcg@20 : 0.066782
+epoch 64 training [time: 22.51s, train loss: 1962.5035]
+epoch 64 evaluating [time: 1.90s, valid_score: 0.053192]
+valid result: 
+recall@10 : 0.103248    recall@20 : 0.156181    ndcg@10 : 0.053192    ndcg@20 : 0.066527
+epoch 65 training [time: 27.98s, train loss: 1961.9133]
+epoch 65 evaluating [time: 1.90s, valid_score: 0.052784]
+valid result: 
+recall@10 : 0.102847    recall@20 : 0.154302    ndcg@10 : 0.052784    ndcg@20 : 0.065734
+epoch 66 training [time: 28.11s, train loss: 1961.6924]
+epoch 66 evaluating [time: 1.81s, valid_score: 0.053258]
+valid result: 
+recall@10 : 0.103227    recall@20 : 0.156054    ndcg@10 : 0.053258    ndcg@20 : 0.066564
+epoch 67 training [time: 27.45s, train loss: 1961.1299]
+epoch 67 evaluating [time: 1.11s, valid_score: 0.053349]
+valid result: 
+recall@10 : 0.103501    recall@20 : 0.156128    ndcg@10 : 0.053349    ndcg@20 : 0.06659
+epoch 68 training [time: 27.78s, train loss: 1960.6455]
+epoch 68 evaluating [time: 2.08s, valid_score: 0.053513]
+valid result: 
+recall@10 : 0.104008    recall@20 : 0.156761    ndcg@10 : 0.053513    ndcg@20 : 0.066796
+Finished training, best eval result in epoch 57
+Loading model structure and parameters from /root/experiment/results/runs/games/FDSA/d0.5/seed2024/model.pth
