@@ -13,8 +13,8 @@ from expkit.run import run_plan, train
 
 
 # ---------------------------------------------------------------- config
-SEQUENTIAL = ["GRU4Rec", "SASRec", "BERT4Rec", "GRU4RecF", "SASRecF", "FDSA", "DIFSR"]
-FEATURE_MODELS = ["GRU4RecF", "SASRecF", "FDSA", "DIFSR"]
+SEQUENTIAL = ["GRU4Rec", "SASRec", "BERT4Rec", "GRU4RecF", "SASRecF", "FDSA", "DIFSR", "AGF-GRU4Rec", "AGF-SASRec"]
+FEATURE_MODELS = ["GRU4RecF", "SASRecF", "FDSA", "DIFSR", "AGF-GRU4Rec", "AGF-SASRec"]
 
 
 @pytest.mark.parametrize("model", ["Pop", "BPR", *SEQUENTIAL])
@@ -41,7 +41,7 @@ def test_build_config_shared_protocol(model):
 
 @pytest.mark.parametrize("model", SEQUENTIAL)
 def test_dropout_grid_shared(model):
-    key = "dropout_prob" if model.startswith("GRU4Rec") else "hidden_dropout_prob"
+    key = "dropout_prob" if "GRU4Rec" in model else "hidden_dropout_prob"
     assert [train.build_config("s", model, g, 1)[key] for g in train.grid_names(model)] == [0.2, 0.5]
 
 
@@ -49,6 +49,8 @@ def test_custom_model_resolves():
     pytest.importorskip("recbole")
     cls = train.resolve_model("DIFSR")
     assert cls.__name__ == "DIFSR" and train.resolve_model("SASRec") == "SASRec"
+    assert train.resolve_model("AGF-SASRec").__name__ == "AGFSASRec"
+    assert train.resolve_model("AGF-GRU4Rec").__name__ == "AGFGRU4Rec"
 
 
 def test_grid_values():

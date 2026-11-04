@@ -1,0 +1,6 @@
+# S4 bước 2 — thêm 2 seed cho cấu hình tốt nhất theo validation
+# (chạy `python -m expkit.run.select_best --plan configs/plans/s4_tune.yaml` trước).
+datasets: [scientific, games]
+models: [AGF-GRU4Rec, AGF-SASRec]
+configs: best
+seeds: [2024, 2025]

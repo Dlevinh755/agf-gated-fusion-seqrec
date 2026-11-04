@@ -36,7 +36,11 @@ RUNS_DIR = ROOT / "results" / "runs"
 TOPK = 20  # = max(topk) trong base.yaml; RecBole cũng lấy topk ở mức này
 NDCG_TOL = 1e-4
 # Model không có sẵn trong RecBole: tên → "module:lớp"
-CUSTOM_MODELS = {"DIFSR": "expkit.models.difsr:DIFSR"}
+CUSTOM_MODELS = {
+    "DIFSR": "expkit.models.difsr:DIFSR",
+    "AGF-SASRec": "expkit.models.recbole_agf:AGFSASRec",
+    "AGF-GRU4Rec": "expkit.models.recbole_agf:AGFGRU4Rec",
+}
 
 
 def resolve_model(name: str):

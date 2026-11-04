@@ -1,0 +1,5 @@
+# S4 bước 1 — tuning AGF: cùng lưới dropout với baseline, seed 2023, cả 2 dataset.
+datasets: [scientific, games]
+models: [AGF-GRU4Rec, AGF-SASRec]
+configs: all
+seeds: [2023]

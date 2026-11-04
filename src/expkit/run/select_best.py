@@ -47,6 +47,15 @@ def select(datasets: list[str], models: list[str], seed: int = TUNING_SEED,
     return out
 
 
+def merge_best(old: dict, new: dict) -> dict:
+    """Gộp kết quả chọn của plan mới vào file cũ (vd S4 thêm AGF, giữ baseline S3);
+    (dataset, model) trùng thì lấy bản mới."""
+    out = {ds: dict(models) for ds, models in old.items()}
+    for ds, models in new.items():
+        out.setdefault(ds, {}).update(models)
+    return out
+
+
 def load_best(path: Path = BEST_FILE) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -65,8 +74,9 @@ def main(argv: list[str] | None = None) -> None:
     plan = load_yaml(args.plan)
     best = select(plan["datasets"], plan["models"], args.seed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    merged = merge_best(load_best(args.out)["best"] if args.out.exists() else {}, best)
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump({"metric": f"valid {METRIC}", "seed": args.seed, "best": best}, f, indent=2)
+        json.dump({"metric": f"valid {METRIC}", "seed": args.seed, "best": merged}, f, indent=2)
     for ds, models in best.items():
         for model, b in models.items():
             others = ", ".join(f"{c}={v:.4f}" for c, v in b["candidates"].items())

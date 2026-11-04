@@ -1,0 +1,17 @@
+# AGF-GRU4Rec (docs/02-mo-hinh-de-xuat.md): backbone GRU4Rec giống baseline.
+model: AGF-GRU4Rec
+params:
+  load_col:
+    item: [item_id, categories, store, price_bucket]
+  selected_features: [categories, store, price_bucket]
+  hidden_size: 64      # như GRU4Rec (nhật ký 2026-11-03)
+  num_layers: 1
+  loss_type: CE
+  # Cờ AGF (ablation S5 đổi qua --set): fusion ∈ {gate, sum, id_only}
+  fusion: gate
+  output_fusion: true
+  use_popularity: true
+  use_text: true
+grid:
+  d0.2: {dropout_prob: 0.2}
+  d0.5: {dropout_prob: 0.5}

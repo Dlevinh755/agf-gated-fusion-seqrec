@@ -95,3 +95,21 @@ def test_summary_mean_std(tmp_path):
     assert row["test_ndcg@10_mean"] == pytest.approx(0.02)
     assert row["test_ndcg@10_std"] == pytest.approx(np.std([0.01, 0.02, 0.03], ddof=1))
     assert "0.0200 ± 0.0100" in summary.to_markdown(s)
+
+
+def test_s4_plans():
+    tune = run_plan.expand(train.load_yaml(train.CONFIG_DIR / "plans" / "s4_tune.yaml"))
+    assert len(tune) == 2 * 2 * 2 and {r[3] for r in tune} == {2023}
+    plan = train.load_yaml(train.CONFIG_DIR / "plans" / "s4_seeds.yaml")
+    best = {ds: {m: {"cfg": "d0.5"} for m in plan["models"]} for ds in plan["datasets"]}
+    runs = run_plan.expand(plan, best)
+    assert len(runs) == 2 * 2 * 2 and {r[3] for r in runs} == {2024, 2025}
+
+
+def test_merge_best_keeps_baselines():
+    old = {"scientific": {"SASRec": {"cfg": "d0.2"}, "AGF-SASRec": {"cfg": "d0.2"}}}
+    new = {"scientific": {"AGF-SASRec": {"cfg": "d0.5"}}, "games": {"AGF-SASRec": {"cfg": "d0.2"}}}
+    merged = select_best.merge_best(old, new)
+    assert merged["scientific"] == {"SASRec": {"cfg": "d0.2"}, "AGF-SASRec": {"cfg": "d0.5"}}
+    assert merged["games"] == {"AGF-SASRec": {"cfg": "d0.2"}}
+    assert old["scientific"]["AGF-SASRec"]["cfg"] == "d0.2"  # không sửa bản cũ
