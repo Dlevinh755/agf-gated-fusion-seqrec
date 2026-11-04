@@ -1,0 +1,38 @@
+{
+  "dataset": "scientific",
+  "model": "SASRec",
+  "cfg": "d0.2",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.04874,
+    "recall@20": 0.070589,
+    "ndcg@10": 0.024512,
+    "ndcg@20": 0.029995
+  },
+  "test": {
+    "recall@10": 0.038698,
+    "recall@20": 0.05788,
+    "ndcg@10": 0.019523,
+    "ndcg@20": 0.024315
+  },
+  "best_epoch": 5,
+  "epochs_run": 17,
+  "n_params": 1757632,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 6.791427850723267,
+    "train": 266.18143224716187,
+    "eval": 1.8984158039093018,
+    "total": 274.87127590179443
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu126",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "git_sha": "c0d74c9"
+  }
+}

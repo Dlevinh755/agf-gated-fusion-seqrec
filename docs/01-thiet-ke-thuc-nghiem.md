@@ -163,8 +163,23 @@ nhất của AGF-SASRec, 3 seed.
 | Độ dài chuỗi 10: 2 model × 3 seed | 6 |
 | **Tổng** | **~100** |
 
-Ước lượng khoảng 15 phút/run trên T4, tổng khoảng **25 GPU-giờ**. Bước S2 sẽ đo
-thời gian thật rồi cập nhật bảng này. Mọi run phải resume được vì phiên Kaggle
+Ước lượng ban đầu khoảng 15 phút/run trên T4, tổng khoảng **25 GPU-giờ**.
+
+**Thời gian thật đo ở S2** (2026-11-04, vast RTX 3060 Laptop 12 GB, 2 run song
+song trên cùng GPU, `scientific`, seed 2023):
+
+| Model | Epoch (best / chạy) | Train | Tổng |
+|---|---|---|---|
+| Pop | 0 / 1 | 0,9 phút | 3,1 phút |
+| BPR | 27 / 39 | 14,4 phút | 15,1 phút |
+| GRU4Rec | 16 / 28 | 2,0 phút | 2,1 phút |
+| SASRec | 5 / 17 | 4,4 phút | 4,6 phút |
+
+Ước lượng lại: run tuần tự trên `scientific` 2–15 phút (BPR chậm nhất vì đánh
+giá full-ranking của model không tuần tự trong RecBole chậm); `games` gấp
+khoảng 2 lần. Với ~100 run, tổng khoảng **15–20 GPU-giờ**, tức khoảng 8–10 giờ
+thực khi chạy 2 run song song. Số này sẽ đo lại khi có model có thuộc tính và
+BERT4Rec (S3). Mọi run phải resume được vì phiên Kaggle
 tối đa 12 giờ. Nếu thiếu GPU thì bỏ BERT4Rec trước. Không giảm seed hoặc lưới
 tuning.
 

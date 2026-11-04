@@ -1,0 +1,38 @@
+{
+  "dataset": "scientific",
+  "model": "Pop",
+  "cfg": "default",
+  "seed": 2023,
+  "overrides": {},
+  "valid": {
+    "recall@10": 0.017476,
+    "recall@20": 0.027498,
+    "ndcg@10": 0.009627,
+    "ndcg@20": 0.01219
+  },
+  "test": {
+    "recall@10": 0.01522,
+    "recall@20": 0.025086,
+    "ndcg@10": 0.008122,
+    "ndcg@20": 0.01067
+  },
+  "best_epoch": 0,
+  "epochs_run": 1,
+  "n_params": 1,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 3.5117902755737305,
+    "train": 55.5815703868866,
+    "eval": 126.97773241996765,
+    "total": 186.07109308242798
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu126",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "git_sha": "c0d74c9"
+  }
+}

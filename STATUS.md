@@ -6,8 +6,8 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 |---|---|---|
 | S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
-| S2 | Sanity và đo thời gian | 🟡 `train.py`, `run_plan.py`, config base/model/plan `s2` + test (không cần RecBole) pass; **chưa chạy thật** (cần dữ liệu S1 + GPU Kaggle) |
-| S3 | Baseline | ⬜ |
+| S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
+| S3 | Baseline | ⬜ Kế tiếp |
 | S4 | AGF | ⬜ |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
@@ -22,8 +22,21 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
-**Việc kế tiếp:** S2 trên server vast (sanity + thời gian thật vào mục 7 thiết
-kế). Notebook Kaggle giữ làm dự phòng.
+**Việc kế tiếp:** S3 — config cho BERT4Rec, GRU4RecF, SASRecF, FDSA; port
+DIF-SR; `select_best.py`; plan tuning + seed cho 2 dataset.
+
+## Kết quả S2 (scientific, seed 2023, cấu hình đầu của lưới)
+
+| Model | valid N@10 | test N@10 | test R@10 | test N@20 | test R@20 | best/chạy | Tổng |
+|---|---|---|---|---|---|---|---|
+| Pop | 0,0096 | 0,0081 | 0,0152 | 0,0107 | 0,0251 | 0/1 | 3,1 ph |
+| BPR (lr 1e-3) | 0,0188 | 0,0126 | 0,0237 | 0,0157 | 0,0362 | 27/39 | 15,1 ph |
+| GRU4Rec (d 0,2) | 0,0205 | 0,0160 | 0,0312 | 0,0207 | 0,0496 | 16/28 | 2,1 ph |
+| SASRec (d 0,2) | 0,0245 | 0,0195 | 0,0387 | 0,0243 | 0,0579 | 5/17 | 4,6 ph |
+
+Thứ tự SASRec > GRU4Rec > BPR > Pop đúng kỳ vọng. SASRec đạt đỉnh sớm (epoch 5)
+với dropout 0,2, nhiều khả năng dropout 0,5 sẽ tốt hơn — S3 sẽ cho biết (chọn
+theo validation). `per_user.parquet` ~1,9 MB/run (scientific).
 
 ## Kết quả S1 (2026-11-04)
 
