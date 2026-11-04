@@ -1,13 +1,13 @@
 # Trạng thái
 
-Cập nhật: 2026-11-04 — S3 đang chạy tuning trên server RTX 5090.
+Cập nhật: 2026-11-04 — S3: tuning xong, đang chạy `s3_seeds` trên server RTX 5090.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
-| S3 | Baseline | 🟡 Code xong (47 test pass). **Đang chạy `s3_tune`** (34 run) trên server RTX 5090 từ ~09:40 UTC 2026-11-04, dự kiến 2,5–3 giờ |
+| S3 | Baseline | 🟡 `s3_tune` xong (34/34, 09:53–14:56 UTC, commit 1e7b0ec), `best_configs.json` xong (b242f6b). **Đang chạy `s3_seeds`** (32 run) từ 14:58 UTC, dự kiến ~2–2,5 giờ |
 | S4 | AGF | ⬜ |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
@@ -23,16 +23,9 @@ Cập nhật: 2026-11-04 — S3 đang chạy tuning trên server RTX 5090.
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
 **Việc kế tiếp:** S3 — chạy theo thứ tự:
-1. `run_plan configs/plans/s3_tune.yaml` (34 run, seed 2023, cả lưới) —
-   **đang chạy**: 2 tiến trình `nohup` trên server, `--gpu 0 --shard 0/2`
-   (chỉ BERT4Rec, 9 run) và `--shard 1/2` (25 run). Log:
-   `~/experiment/logs/s3_tune_shard{0,1}.log`, PID ở `.pid` cùng chỗ.
-   Kiểm tra: `ssh vast 'grep -hE "^\[|→" ~/experiment/logs/s3_tune_shard*.log'`;
-   lỗi nằm ở `results/runs/**/error.json`. Khi xong: commit `results/` trên
-   server, `git pull vast main` ở local.
-2. `python -m expkit.run.select_best` → `results/tables/best_configs.json`
-3. `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025, cấu hình
-   tốt nhất), chạy 2 tiến trình như bước 1
+1. ✅ `s3_tune` (34 run, seed 2023): xong 14:56 UTC, không lỗi.
+2. ✅ `select_best` → `results/tables/best_configs.json`. Chọn: scientific BPR lr5e-4, GRU4Rec d0.5, SASRec d0.2, BERT4Rec d0.2, GRU4RecF d0.2, SASRecF d0.2, FDSA d0.5, DIFSR d0.5; games giống vậy trừ SASRec d0.5, SASRecF d0.5. Nhiều cặp sát nhau (games DIFSR 0,05080 / 0,05084).
+3. 🟡 `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025) — **đang chạy**: `--shard 0/2` (BERT4Rec + 4 run games, 8 run) và `--shard 1/2` (24 run). Log `~/experiment/logs/s3_seeds_shard{0,1}.log`, PID ở `.pid`. Kiểm tra: `ssh vast 'grep -hE "^\[|→" ~/experiment/logs/s3_seeds_shard*.log'`. Khi xong: commit `results/` trên server, `git pull vast main`.
 4. `python -m expkit.analysis.summary` → `results/tables/summary.csv` (DoD)
 
 Đã sửa (2026-11-04, commit 99a0c50): BPR/Pop đánh giá 1 user/batch do RecBole tính `eval_batch_size` theo user×item → đặt `eval_batch_size: 6553600` cho 2 model này, áp dụng từ `s3_seeds`; đánh giá 38 s → 0,7 s, metric gần như không đổi (xem nhật ký thay đổi). 13:57 UTC: dừng shard 1 giữa run games BPR lr5e-4 (đang epoch 68, eval cũ), chuyển run dở sang `~/aborted_runs/` trên server (không có kết quả), khởi động lại shard 1 → run này chạy với eval mới. Đối chiếu 65 epoch đầu: train loss giống hệt, valid lệch ≤ 4e-6 ở 3 epoch. Vậy trong `s3_tune`, BPR lr1e-3 (2 dataset) và scientific lr5e-4 dùng eval cũ, games lr5e-4 dùng eval mới.
