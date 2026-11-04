@@ -4,3 +4,5 @@ datasets: [scientific, games]
 models: [Pop, BPR, GRU4Rec, SASRec, BERT4Rec, GRU4RecF, SASRecF, FDSA, DIFSR]
 configs: all
 seeds: [2023]
+# Model nặng (~9 GB VRAM): dồn vào tiến trình 0 để không chạy 2 run cùng lúc
+heavy: [BERT4Rec]

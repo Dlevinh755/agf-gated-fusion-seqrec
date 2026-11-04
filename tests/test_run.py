@@ -116,6 +116,18 @@ def test_select_configs_and_shard():
     assert sorted(run_plan.shard(runs, "0/2") + run_plan.shard(runs, "1/2")) == sorted(runs)
 
 
+def test_shard_heavy_models_never_parallel():
+    plan = train.load_yaml(train.CONFIG_DIR / "plans" / "s3_tune.yaml")
+    runs = run_plan.expand(plan)
+    heavy = tuple(plan["heavy"])
+    s0, s1 = run_plan.shard(runs, "0/2", heavy), run_plan.shard(runs, "1/2", heavy)
+    assert sorted(s0 + s1) == sorted(runs)  # đủ, không trùng
+    assert all(r[1] not in heavy for r in s1)
+    assert sum(r[1] in heavy for r in s0) == 4  # 2 dataset × 2 cấu hình
+    cost = lambda s: sum(run_plan.run_cost(r, heavy) for r in s)
+    assert abs(cost(s0) - cost(s1)) <= run_plan.HEAVY_COST * run_plan.GAMES_COST  # cân theo thời gian
+
+
 def test_runner_skips_done(tmp_path, monkeypatch, capsys):
     plan = tmp_path / "p.yaml"
     plan.write_text("datasets: [scientific]\nmodels: [SASRec]\nconfigs: all\nseeds: [2023]\n")

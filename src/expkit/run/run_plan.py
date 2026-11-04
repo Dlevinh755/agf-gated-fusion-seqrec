@@ -50,13 +50,36 @@ def expand(plan: dict, best: dict | None = None) -> list[Run]:
     ]
 
 
-def shard(runs: list[Run], spec: str | None) -> list[Run]:
+HEAVY_COST = 4  # 1 run model nặng ≈ 4 run thường (đo ở S3: BERT4Rec ~1 giờ/run scientific)
+GAMES_COST = 2  # games nhiều tương tác gấp ~2 lần scientific
+
+
+def run_cost(r: Run, heavy: tuple[str, ...]) -> int:
+    return (HEAVY_COST if r[1] in heavy else 1) * (GAMES_COST if r[0] == "games" else 1)
+
+
+def shard(runs: list[Run], spec: str | None, heavy: tuple[str, ...] = ()) -> list[Run]:
+    """Chia run cho tiến trình i/n. Run của model nặng (`heavy` trong plan, vd
+    BERT4Rec ~9 GB VRAM) dồn hết vào tiến trình 0 để hai run nặng không chạy
+    cùng lúc trên một GPU; các run còn lại giao cho tiến trình đang có ước tính
+    thời gian thấp nhất (tất định, mọi tiến trình tính ra cùng một cách chia)."""
     if not spec:
         return runs
     i, n = (int(x) for x in spec.split("/"))
     if not 0 <= i < n:
         raise ValueError(f"shard {spec} không hợp lệ")
-    return runs[i::n]
+    heavy_runs = [r for r in runs if r[1] in heavy] if heavy else []
+    if not heavy_runs or n == 1:
+        return runs[i::n]
+    assign = {r: 0 for r in heavy_runs}
+    load = [sum(run_cost(r, heavy) for r in heavy_runs)] + [0] * (n - 1)
+    for r in runs:
+        if r in assign:
+            continue
+        k = min(range(n), key=lambda s: (load[s], -s))  # hoà → tiến trình chỉ số lớn
+        assign[r] = k
+        load[k] += run_cost(r, heavy)
+    return [r for r in runs if assign[r] == i]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,7 +93,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="chỉ liệt kê run sẽ chạy")
     args = ap.parse_args(argv)
 
-    runs = shard(expand(load_yaml(args.plan)), args.shard)
+    plan = load_yaml(args.plan)
+    runs = shard(expand(plan), args.shard, tuple(plan.get("heavy", ())))
     todo = [r for r in runs if not is_done(run_dir(*r, root=args.out_root))]
     print(f"{len(runs)} run trong plan, {len(runs) - len(todo)} đã xong, {len(todo)} cần chạy")
     if args.dry_run:
