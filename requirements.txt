@@ -2,12 +2,13 @@
 #   pip install -r requirements.txt
 #   pip install recbole==1.2.1 --no-deps      # bỏ ray/hyperopt
 #   pip install -e .
-# torch dùng bản có sẵn (Kaggle) hoặc bản CPU khi chạy local.
+# torch dùng bản có sẵn (Kaggle) hoặc cài trước theo GPU, ví dụ trên vast:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu126
 torch>=2.0
-numpy<2
+numpy<2          # RecBole 1.2.1 dùng np.float_
 scipy
 pandas
-pyarrow
+pyarrow<21       # pyarrow ≥ 21 đòi numpy ≥ 2
 pyyaml
 pytest
 matplotlib

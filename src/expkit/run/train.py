@@ -140,7 +140,7 @@ def environment() -> dict:
                              capture_output=True, text=True, check=True).stdout.strip()
     except Exception:
         sha = None
-    return {
+    env = {
         "python": platform.python_version(),
         "torch": torch.__version__,
         "recbole": recbole.__version__,
@@ -149,6 +149,7 @@ def environment() -> dict:
         "cuda": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         "git_sha": sha,
     }
+    return {k: None if v is None else str(v) for k, v in env.items()}
 
 
 def _plain(value):
@@ -157,8 +158,13 @@ def _plain(value):
         return {str(k): _plain(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [_plain(v) for v in value]
-    if isinstance(value, (str, int, float, bool)) or value is None:
-        return value
+    if isinstance(value, (bool, np.bool_)) or value is None:
+        return None if value is None else bool(value)
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)):
+        return float(value)
+    # str() cả lớp con của str (vd torch.__version__ là TorchVersion) — safe_dump từ chối chúng
     return str(value)
 
 
