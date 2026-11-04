@@ -1,0 +1,37 @@
+{
+  "dataset": "scientific",
+  "n_users": 50985,
+  "n_items": 25848,
+  "n_interactions": 412947,
+  "density": 0.0003133465711554794,
+  "seq_len_mean": 8.099382171226832,
+  "seq_len_median": 6.0,
+  "seq_len_max": 204,
+  "raw_interactions": 412947,
+  "removed_duplicates": 0,
+  "removed_by_kcore": 0,
+  "missing_rate": {
+    "meta": 0.0,
+    "categories": 0.0,
+    "store": 0.0010445682451253482,
+    "price": 0.2530950170225936,
+    "title": 3.8687712782420303e-05
+  },
+  "unk_rate": {
+    "categories_item": 0.007505416279789539,
+    "store": 0.42192819560507583
+  },
+  "vocab_size": {
+    "categories": 217,
+    "store": 1093,
+    "price_bucket": 11
+  },
+  "sha256": {
+    "inter": "c0cb90d6c99f5c13a298565f02743588d590e2cfa4568dfb0bd88fec1a523bb6",
+    "meta": "114fcde36f6205bde5d0ebed24613a35e475aa06b285011ed1e892dc26da3942"
+  },
+  "source": {
+    "inter_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Industrial_and_Scientific.csv",
+    "meta_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Industrial_and_Scientific.jsonl"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": "games",
+  "n_users": 94762,
+  "n_items": 25612,
+  "n_interactions": 814586,
+  "density": 0.0003356288079423736,
+  "seq_len_mean": 8.59612502902007,
+  "seq_len_median": 6.0,
+  "seq_len_max": 473,
+  "raw_interactions": 814586,
+  "removed_duplicates": 0,
+  "removed_by_kcore": 0,
+  "missing_rate": {
+    "meta": 0.0,
+    "categories": 0.0,
+    "store": 0.00468530376386069,
+    "price": 0.3313681086990473,
+    "title": 3.904419803217242e-05
+  },
+  "unk_rate": {
+    "categories_item": 0.0017960331094799312,
+    "store": 0.19276120568483524
+  },
+  "vocab_size": {
+    "categories": 48,
+    "store": 663,
+    "price_bucket": 11
+  },
+  "sha256": {
+    "inter": "2fb8fd6fb8b93a1a555e1aa4d46e3327e2bf345e9fb02a3bea184a9bce2ba4fa",
+    "meta": "3ad94dfaa8dfed23c5f420aa9ddec415d00f2b8ec9f2d796f487b4b2c4d256de"
+  },
+  "source": {
+    "inter_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/rating_only/Video_Games.csv",
+    "meta_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Video_Games.jsonl"
+  }
+}

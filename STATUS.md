@@ -5,7 +5,7 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
-| S1 | Dữ liệu và thuộc tính | 🟡 Code + 12 test (dữ liệu giả) pass; **chưa chạy trên dữ liệu thật** (meta Scientific 1,13 GB, text embed cần GPU) → chưa có bảng thống kê |
+| S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | 🟡 `train.py`, `run_plan.py`, config base/model/plan `s2` + test (không cần RecBole) pass; **chưa chạy thật** (cần dữ liệu S1 + GPU Kaggle) |
 | S3 | Baseline | ⬜ |
 | S4 | AGF | ⬜ |
@@ -22,8 +22,26 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
-**Việc kế tiếp:** chạy S1 trên dữ liệu thật ở server vast (bảng thống kê), rồi
-S2 (sanity + thời gian thật vào mục 7 thiết kế). Notebook Kaggle giữ làm dự phòng.
+**Việc kế tiếp:** S2 trên server vast (sanity + thời gian thật vào mục 7 thiết
+kế). Notebook Kaggle giữ làm dự phòng.
+
+## Kết quả S1 (2026-11-04)
+
+| | scientific | games |
+|---|---|---|
+| #user / #item / #inter | 50.985 / 25.848 / 412.947 | 94.762 / 25.612 / 814.586 |
+| Mật độ | 0,031% | 0,034% |
+| Độ dài chuỗi TB / trung vị / max | 8,10 / 6 / 204 | 8,60 / 6 / 473 |
+| Bỏ trùng / bỏ do 5-core | 0 / 0 | 0 / 0 |
+| Thiếu: meta / categories / store / price / title | 0% / 0% / 0,10% / 25,3% / 0,004% | 0% / 0% / 0,47% / 33,1% / 0,004% |
+| `[UNK]`: store / item có category `[UNK]` | 42,2% / 0,75% | 19,3% / 0,18% |
+| Vocab categories / store / price_bucket | 217 / 1.093 / 11 | 48 / 663 / 11 |
+| Item không xuất hiện trong train | 94 | 85 |
+
+Ghi nhận: số liệu khớp đúng trang dataset; metadata không thưa nên **giữ
+Scientific** (không đổi sang Musical_Instruments). Cấp category đầu gần như
+hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chất chỉ
+2 cấp mang thông tin; giữ nguyên theo thiết kế "tối đa 3 cấp".
 
 ## Server
 - vast.ai, RTX 3060 Laptop 12 GB, 32 CPU, 30 GB RAM. `ssh vast` (mục `Host vast`
