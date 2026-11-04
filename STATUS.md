@@ -35,6 +35,8 @@ Cập nhật: 2026-11-04 — S3 đang chạy tuning trên server RTX 5090.
    tốt nhất), chạy 2 tiến trình như bước 1
 4. `python -m expkit.analysis.summary` → `results/tables/summary.csv` (DoD)
 
+Đã sửa (2026-11-04, commit 99a0c50): BPR/Pop đánh giá 1 user/batch do RecBole tính `eval_batch_size` theo user×item → đặt `eval_batch_size: 6553600` cho 2 model này, áp dụng từ `s3_seeds`; đánh giá 38 s → 0,7 s, metric gần như không đổi (xem nhật ký thay đổi).
+
 Quan sát lúc khởi chạy trên 5090: BERT4Rec train 14 s/epoch (máy cũ 43 s),
 đánh giá ~8,5 s/epoch (không đổi → phụ thuộc CPU); BPR đánh giá ~39 s/epoch khi
 chạy cùng BERT4Rec (14 s khi chạy một mình trên máy cũ). Pop valid NDCG@10 khớp
