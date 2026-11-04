@@ -29,7 +29,8 @@ tiếp hơn.
 - Dropout tune trên lưới chung, lr = 1e-3, các tham số khác cố định.
 - Backbone giống baseline: SASRec 2 lớp, 2 head; GRU4Rec 1 lớp.
 - Cờ dùng cho ablation: `output_fusion` (mặc định True), `fusion ∈ {gate,
-  sum}`, `use_popularity` (mặc định True), `use_text` (mặc định True).
+  sum, id_only}` (`id_only`: `h = e^id`, không dùng `f`; thêm 2026-11-05, xem
+  nhật ký), `use_popularity` (mặc định True), `use_text` (mặc định True).
 
 ## Chi phí
 

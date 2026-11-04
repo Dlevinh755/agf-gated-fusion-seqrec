@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 2026-11-04 — S3 xong; kế tiếp S4 (AGF).
+Cập nhật: 2026-11-05 — S4: code + config + plan AGF xong; chờ thuê máy để chạy test wrapper (cần RecBole) rồi `s4_tune`.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -8,7 +8,7 @@ Cập nhật: 2026-11-04 — S3 xong; kế tiếp S4 (AGF).
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
 | S3 | Baseline | ✅ 66 run (34 tune + 32 seed) trên RTX 5090, 09:53–17:49 UTC 2026-11-04, không lỗi; `results/tables/summary.{csv,md}` có mean ± std (3 seed; Pop 1 run) |
-| S4 | AGF | ⬜ Kế tiếp |
+| S4 | AGF | 🟡 Code xong (`agf_core.py`, `recbole_agf.py`, config, `s4_tune`/`s4_seeds`); local chỉ chạy test thuần torch (75 pass, 23 test cần RecBole bị skip); chưa chạy trên server |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
 
@@ -30,7 +30,14 @@ Cập nhật: 2026-11-04 — S3 xong; kế tiếp S4 (AGF).
 
 Kết quả S3 (test N@10, mean ± std 3 seed): scientific FDSA 0,0238 > SASRecF 0,0227 > DIFSR 0,0206 ≈ GRU4RecF 0,0203 > SASRec 0,0195 > GRU4Rec 0,0169 > BPR 0,0131 > BERT4Rec 0,0123 > Pop 0,0081; games FDSA 0,0472 > SASRecF 0,0459 > DIFSR 0,0446 > SASRec 0,0431 > GRU4RecF 0,0426 > GRU4Rec 0,0408 > BERT4Rec 0,0350 > BPR 0,0260 > Pop 0,0107. Model có thuộc tính đều hơn bản chỉ ID; FDSA là baseline mạnh nhất cả 2 dataset → AGF ở S4 cần so trực tiếp với FDSA. BERT4Rec yếu (dưới cả GRU4Rec), std mọi model ≤ 0,0005.
 
-**Việc kế tiếp:** S4 — cài AGF theo `docs/02-mo-hinh-de-xuat.md`, test trước khi chạy GPU.
+**Việc kế tiếp:** S4 trên máy mới (cần user đồng ý thuê máy):
+1. Dựng server theo mục Server (venv theo lock, `prepare` + so SHA-256, `text_embed`).
+2. `pytest` — toàn bộ, kể cả 23 test wrapper trong `tests/test_agf.py` (căn hàng text 20 item trên dữ liệu giả và thật, id_only khớp SASRec/GRU4Rec khi chép trọng số, overfit 200 user). Chưa từng chạy, có thể phải sửa.
+3. Kiểm tra máy mới: SASRec scientific seed 2023 so với `s3_tune`.
+4. Kiểm tra tương đương bằng GPU (thiết kế 02): `python -m expkit.run.train --dataset scientific --model AGF-SASRec --cfg d0.2 --seed 2023 --set fusion=id_only --out-root results/runs_check/id_only` → valid/test NDCG@10 nằm trong std của SASRec d0.2. Lưu ý: `--set` không đổi tên thư mục run, nên luôn dùng `--out-root` riêng cho biến thể cờ.
+5. `run_plan configs/plans/s4_tune.yaml` (8 run) → `select_best --plan configs/plans/s4_tune.yaml` (gộp vào `best_configs.json`, giữ baseline) → `run_plan configs/plans/s4_seeds.yaml` (8 run) → `summary`. DoD: báo user kết quả **validation**.
+
+Ghi chú S4: AGF tính `H` cho toàn bộ item ở mỗi bước (cả train và eval); thuộc tính, text, π là buffer không lưu vào checkpoint. `gate_table()` trả g của mọi item cho phân tích S5. Item lạnh: e^id = 0, π = 0 (nhật ký 2026-11-05).
 
 Đã sửa (2026-11-04, commit 99a0c50): BPR/Pop đánh giá 1 user/batch do RecBole tính `eval_batch_size` theo user×item → đặt `eval_batch_size: 6553600` cho 2 model này, áp dụng từ `s3_seeds`; đánh giá 38 s → 0,7 s, metric gần như không đổi (xem nhật ký thay đổi). 13:57 UTC: dừng shard 1 giữa run games BPR lr5e-4 (đang epoch 68, eval cũ), chuyển run dở sang `~/aborted_runs/` trên server (không có kết quả), khởi động lại shard 1 → run này chạy với eval mới. Đối chiếu 65 epoch đầu: train loss giống hệt, valid lệch ≤ 4e-6 ở 3 epoch. Vậy trong `s3_tune`, BPR lr1e-3 (2 dataset) và scientific lr5e-4 dùng eval cũ, games lr5e-4 dùng eval mới.
 

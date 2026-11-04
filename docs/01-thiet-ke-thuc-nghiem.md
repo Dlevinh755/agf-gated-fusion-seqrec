@@ -139,6 +139,7 @@ nhất của AGF-SASRec, 3 seed.
 | − gate | `h = e_id + f` |
 | − popularity | Bỏ tín hiệu độ phổ biến khỏi cổng |
 | − text | Bỏ text embedding |
+| − thuộc tính (`fusion=id_only`) | `h = e_id`; tương đương SASRec trong wrapper AGF (thêm 2026-11-05) |
 | SASRecF + text | Thêm text vào SASRecF qua một lớp linear |
 
 **Phân tích (RQ4):** không cần train thêm, tính từ file kết quả theo user.
