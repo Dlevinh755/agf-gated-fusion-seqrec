@@ -35,7 +35,7 @@ Cập nhật: 2026-11-04 — S3 đang chạy tuning trên server RTX 5090.
    tốt nhất), chạy 2 tiến trình như bước 1
 4. `python -m expkit.analysis.summary` → `results/tables/summary.csv` (DoD)
 
-Đã sửa (2026-11-04, commit 99a0c50): BPR/Pop đánh giá 1 user/batch do RecBole tính `eval_batch_size` theo user×item → đặt `eval_batch_size: 6553600` cho 2 model này, áp dụng từ `s3_seeds`; đánh giá 38 s → 0,7 s, metric gần như không đổi (xem nhật ký thay đổi).
+Đã sửa (2026-11-04, commit 99a0c50): BPR/Pop đánh giá 1 user/batch do RecBole tính `eval_batch_size` theo user×item → đặt `eval_batch_size: 6553600` cho 2 model này, áp dụng từ `s3_seeds`; đánh giá 38 s → 0,7 s, metric gần như không đổi (xem nhật ký thay đổi). 13:57 UTC: dừng shard 1 giữa run games BPR lr5e-4 (đang epoch 68, eval cũ), chuyển run dở sang `~/aborted_runs/` trên server (không có kết quả), khởi động lại shard 1 → run này chạy với eval mới. Đối chiếu 65 epoch đầu: train loss giống hệt, valid lệch ≤ 4e-6 ở 3 epoch. Vậy trong `s3_tune`, BPR lr1e-3 (2 dataset) và scientific lr5e-4 dùng eval cũ, games lr5e-4 dùng eval mới.
 
 Quan sát lúc khởi chạy trên 5090: BERT4Rec train 14 s/epoch (máy cũ 43 s),
 đánh giá ~8,5 s/epoch (không đổi → phụ thuộc CPU); BPR đánh giá ~39 s/epoch khi
