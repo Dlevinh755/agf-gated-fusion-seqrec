@@ -7,7 +7,7 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
 | S0 | Khung dự án và môi trường | ✅ Trên server vast: venv Python 3.11, RecBole import được, `pytest` 26/26 pass, có `requirements.lock.txt`; chạy thử Pop/BPR/GRU4Rec/SASRec trên dữ liệu giả qua `train.py` thành công |
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
-| S3 | Baseline | ⬜ Kế tiếp |
+| S3 | Baseline | 🟡 Code xong: config 5 model mới, port DIF-SR (`models/difsr.py`), `select_best.py`, plan `s3_tune`/`s3_seeds`, `analysis/summary.py`; 46 test pass trên server; 5 model mới chạy thử trên dữ liệu giả OK. **Chưa chạy tuning thật** |
 | S4 | AGF | ⬜ |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
@@ -22,8 +22,14 @@ Cập nhật: 2026-11-03 — S0 dựng khung (chưa xác minh môi trường), �
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
-**Việc kế tiếp:** S3 — config cho BERT4Rec, GRU4RecF, SASRecF, FDSA; port
-DIF-SR; `select_best.py`; plan tuning + seed cho 2 dataset.
+**Việc kế tiếp:** S3 — chạy theo thứ tự:
+1. `run_plan configs/plans/s3_tune.yaml` (30 run còn lại, seed 2023, cả lưới)
+2. `python -m expkit.run.select_best` → `results/tables/best_configs.json`
+3. `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025, cấu hình tốt nhất)
+4. `python -m expkit.analysis.summary` → `results/tables/summary.csv` (DoD)
+
+DIF-SR: port xong trong ngày (từ AIM-SE/DIF-SR commit b600052, Apache-2.0);
+`lamdas = [10, 10, 10]` vì cấu hình gốc chỉ có 1 thuộc tính (ghi trong nhật ký).
 
 ## Kết quả S2 (scientific, seed 2023, cấu hình đầu của lưới)
 

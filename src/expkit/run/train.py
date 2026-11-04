@@ -225,6 +225,7 @@ def run(dataset: str, model: str, cfg: str, seed: int, gpu: str = "0",
     try:
         t0 = time.time()
         ds = create_dataset(config)
+        logger.info(ds)  # số user/item/inter và các trường đã nạp — để kiểm tra lại thuộc tính
         train_data, valid_data, test_data = data_preparation(config, ds)
         init_seed(config["seed"] + config["local_rank"], config["reproducibility"])  # như quick_start
         model_cls = model_ref if not isinstance(model_ref, str) else get_model(config["model"])
