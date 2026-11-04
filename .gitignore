@@ -3,14 +3,15 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Dữ liệu tải về và đã xử lý
-data/
+# Dữ liệu tải về và đã xử lý (neo ở gốc repo: không được chặn src/expkit/data/)
+/data/
 
 # RecBole tự sinh
-log/
-log_tensorboard/
-saved/
-dataset/
+/log/
+/log_tensorboard/
+/saved/
+/dataset/
+/logs/
 
 # Checkpoint lớn trong runs (metrics.json, config.yaml, per_user.parquet vẫn commit)
 results/runs/**/*.pth
