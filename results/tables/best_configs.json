@@ -1,0 +1,152 @@
+{
+  "metric": "valid ndcg@10",
+  "seed": 2023,
+  "best": {
+    "scientific": {
+      "Pop": {
+        "cfg": "default",
+        "valid": 0.009627,
+        "candidates": {
+          "default": 0.009627
+        }
+      },
+      "BPR": {
+        "cfg": "lr5e-4",
+        "valid": 0.019262,
+        "candidates": {
+          "lr1e-3": 0.01885,
+          "lr5e-4": 0.019262
+        }
+      },
+      "GRU4Rec": {
+        "cfg": "d0.5",
+        "valid": 0.021452,
+        "candidates": {
+          "d0.2": 0.020334,
+          "d0.5": 0.021452
+        }
+      },
+      "SASRec": {
+        "cfg": "d0.2",
+        "valid": 0.02462,
+        "candidates": {
+          "d0.2": 0.02462,
+          "d0.5": 0.024474
+        }
+      },
+      "BERT4Rec": {
+        "cfg": "d0.2",
+        "valid": 0.016951,
+        "candidates": {
+          "d0.2": 0.016951,
+          "d0.5": 0.016121
+        }
+      },
+      "GRU4RecF": {
+        "cfg": "d0.2",
+        "valid": 0.025342,
+        "candidates": {
+          "d0.2": 0.025342,
+          "d0.5": 0.025124
+        }
+      },
+      "SASRecF": {
+        "cfg": "d0.2",
+        "valid": 0.028425,
+        "candidates": {
+          "d0.2": 0.028425,
+          "d0.5": 0.027038
+        }
+      },
+      "FDSA": {
+        "cfg": "d0.5",
+        "valid": 0.030196,
+        "candidates": {
+          "d0.2": 0.027189,
+          "d0.5": 0.030196
+        }
+      },
+      "DIFSR": {
+        "cfg": "d0.5",
+        "valid": 0.025861,
+        "candidates": {
+          "d0.2": 0.024893,
+          "d0.5": 0.025861
+        }
+      }
+    },
+    "games": {
+      "Pop": {
+        "cfg": "default",
+        "valid": 0.011707,
+        "candidates": {
+          "default": 0.011707
+        }
+      },
+      "BPR": {
+        "cfg": "lr5e-4",
+        "valid": 0.03699,
+        "candidates": {
+          "lr1e-3": 0.035847,
+          "lr5e-4": 0.03699
+        }
+      },
+      "GRU4Rec": {
+        "cfg": "d0.5",
+        "valid": 0.04824,
+        "candidates": {
+          "d0.2": 0.047665,
+          "d0.5": 0.04824
+        }
+      },
+      "SASRec": {
+        "cfg": "d0.5",
+        "valid": 0.049873,
+        "candidates": {
+          "d0.2": 0.049829,
+          "d0.5": 0.049873
+        }
+      },
+      "BERT4Rec": {
+        "cfg": "d0.2",
+        "valid": 0.04144,
+        "candidates": {
+          "d0.2": 0.04144,
+          "d0.5": 0.03725
+        }
+      },
+      "GRU4RecF": {
+        "cfg": "d0.2",
+        "valid": 0.048266,
+        "candidates": {
+          "d0.2": 0.048266,
+          "d0.5": 0.047834
+        }
+      },
+      "SASRecF": {
+        "cfg": "d0.5",
+        "valid": 0.052057,
+        "candidates": {
+          "d0.2": 0.051815,
+          "d0.5": 0.052057
+        }
+      },
+      "FDSA": {
+        "cfg": "d0.5",
+        "valid": 0.053999,
+        "candidates": {
+          "d0.2": 0.05388,
+          "d0.5": 0.053999
+        }
+      },
+      "DIFSR": {
+        "cfg": "d0.5",
+        "valid": 0.050843,
+        "candidates": {
+          "d0.2": 0.050801,
+          "d0.5": 0.050843
+        }
+      }
+    }
+  }
+}
