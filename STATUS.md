@@ -66,6 +66,8 @@ Theo độ phổ biến (Fig. 2): lợi ích tương đối của AGF lớn ở 
 - Test: bản thuần torch nạp được state_dict của wrapper RecBole, cho cùng điểm, loss và metric valid; tạo mẫu train trùng RecBole; features.py tái tạo đúng `.item`, `item_popularity.json` và chuỗi text của S1 trên dữ liệu thật.
 - **Dừng tại đây** (CLAUDE.md S6): phần pipeline (ADR 0008, chép vào `libs/`, gold.item_features, độ dài chuỗi) chỉ làm khi user yêu cầu.
 
+**Viết paper:** đọc `docs/06-ban-giao-paper.md` trước (phạm vi phần deep learning, nguồn số liệu, thiết lập, kết luận được phép viết, điểm phải nêu, hạn chế).
+
 Việc treo: viết paper; Fig. 1 (kiến trúc AGF) vẽ tay; latency SASRec/GRU4Rec L = 50 đo trên model khởi tạo mới vì checkpoint S3 đã mất (ghi trong caption Table 4).
 
 Ghi chú S4: AGF tính `H` cho toàn bộ item ở mỗi bước (cả train và eval); thuộc tính, text, π là buffer không lưu vào checkpoint. `gate_table()` trả g của mọi item cho phân tích S5. Item lạnh: e^id = 0, π = 0 (nhật ký 2026-11-05).
