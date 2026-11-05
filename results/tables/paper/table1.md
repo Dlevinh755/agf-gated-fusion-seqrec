@@ -11,4 +11,4 @@
 | Missing store | 0.10% | 0.47% |
 | Missing price | 25.3% | 33.1% |
 | Missing title | 0.004% | 0.004% |
-| |categories| / |store| / |price bucket| | 217 / 1093 / 11 | 48 / 663 / 11 |
+| Vocab size (categories / store / price bucket) | 217 / 1093 / 11 | 48 / 663 / 11 |

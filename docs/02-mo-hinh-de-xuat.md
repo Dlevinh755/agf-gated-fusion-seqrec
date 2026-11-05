@@ -34,7 +34,9 @@ tiếp hơn.
 
 ## Chi phí
 
-- Tham số thêm khoảng 1–2M, cùng bậc với bảng ID (25K × 64).
+- Tham số thêm khoảng 1–2M, cùng bậc với bảng ID (25K × 64). *Đo thực tế: chỉ
+  +0,13M (SASRec 1,76M → AGF-SASRec 1,89M; GRU4Rec 1,68M → AGF-GRU4Rec 1,82M,
+  Scientific), vì AGF thay chứ không thêm bảng ID.*
 - Lúc phục vụ, `H = [h_1..h_N]` chỉ phụ thuộc item nên **tính trước một lần**.
   Chi phí online khi đó bằng backbone.
 - Item mới (chưa có trong train): đặt `e^id = 0`, `π = 0` rồi tính `h` từ
@@ -49,3 +51,29 @@ tiếp hơn.
   `dataset.field2id_token['item_id']` (hàng 0 là `[PAD]`).
 - Kiểm tra tương đương: với `fusion=id_only`, AGF-SASRec phải cho NDCG@10
   khớp SASRec của RecBole, sai lệch nằm trong std.
+
+## Bản đã cài (2026-11-05)
+
+Phần trên là thiết kế; các điểm dưới đây ghi lại cách cài thực tế (lý do ở
+`05-nhat-ky-thay-doi.md`). Code: `src/expkit/models/agf_core.py`,
+`src/expkit/models/recbole_agf.py`.
+
+- Item lạnh (`n_i = 0` trong train) dùng `e^id = 0`, `π = 0` **cả lúc train lẫn
+  đánh giá** (với `fusion ∈ {gate, sum}`, và cho bảng ID khi
+  `output_fusion = False`). `fusion = id_only` giữ nguyên bảng ID như SASRec.
+- Hàng `[PAD]` của `H` luôn bằng 0 (bảng ID của SASRec trong RecBole để hàng này
+  học được qua lớp đầu ra).
+- `π` cũng bị ép về 0 với item có `known = False`, kể cả khi truyền giá trị khác.
+- `f_i` mean-pool categories chỉ trên token khác padding; LayerNorm eps 1e-12.
+- Khởi tạo: Embedding/Linear ~ N(0; 0,02), bias = 0 (nên `b_g = 0`), LayerNorm
+  (1, 0). AGF-GRU4Rec khởi tạo bảng ID bằng xavier_normal như GRU4Rec gốc.
+- `H` tính lại cho toàn bộ item ở mỗi bước train và mỗi lần đánh giá; thuộc
+  tính, text và `π` là buffer, không lưu vào checkpoint.
+- Wrapper kế thừa trực tiếp `SASRec` / `GRU4Rec` của RecBole, chỉ thay
+  `item_embedding(item_seq)` bằng `H[item_seq]` và bảng chấm điểm bằng `H`.
+- Kiểm tra tương đương đã chạy: chép trọng số SASRec/GRU4Rec vào AGF `id_only`
+  cho cùng điểm và loss (unit test); 3 seed GPU cho NDCG@10 khớp SASRec trong
+  khoảng 1 std.
+- Bản thuần PyTorch đầy đủ (backbone + AGF) là `AGFSequentialModel` trong
+  `agf_core.py`, cùng tên tham số với wrapper; dùng cho gói bàn giao S6.
+

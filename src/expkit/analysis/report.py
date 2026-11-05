@@ -96,7 +96,7 @@ def table1(stats_dir: Path = RESULTS / "data_stats") -> pd.DataFrame:
             "Density": f"{100 * s['density']:.3f}%", "Avg. seq. length": f"{s['seq_len_mean']:.2f}",
             "Missing categories": f"{100 * miss['categories']:.2f}%", "Missing store": f"{100 * miss['store']:.2f}%",
             "Missing price": f"{100 * miss['price']:.1f}%", "Missing title": f"{100 * miss['title']:.3f}%",
-            "|categories| / |store| / |price bucket|":
+            "Vocab size (categories / store / price bucket)":
                 f"{vocab['categories']} / {vocab['store']} / {vocab['price_bucket']}",
         }
     df = pd.DataFrame(rows)
