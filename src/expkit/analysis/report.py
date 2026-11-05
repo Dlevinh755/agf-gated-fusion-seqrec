@@ -169,7 +169,7 @@ def table3(best: dict, stats_abl: pd.DataFrame | None, ds: str = "scientific",
         if s is None:
             print(f"[cảnh báo] Table 3: chưa có run {ds}/{model}/{c}")
             continue
-        row = {"Variant": label, "seeds": int(s["n_seeds"])}
+        row = {"Variant": label, "seeds": str(int(s["n_seeds"]))}
         for m in METRICS:
             row[METRIC_NAMES[m]] = pm(s[f"test_{m}_mean"], s[f"test_{m}_std"])
         ref = full if model == "AGF-SASRec" else run_summary(ds, "SASRecF", best[ds]["SASRecF"]["cfg"], runs_root)
@@ -297,7 +297,8 @@ def main(argv: list[str] | None = None) -> None:
                 "(SASRecF + text: relative to SASRecF); † significant (Wilcoxon + Holm, p < 0.05).", out)
     write_table(table4(best, _read(args.tables / "latency.csv")), "table4",
                 "Sequence length, parameters, training time (RTX 5090, 2 runs per GPU) and CPU latency "
-                "(score all items + top-10 for one user) on Scientific.", out)
+                "(score all items + top-10 for one user, 1 thread) on Scientific. Latency depends only on the "
+                "architecture; rows whose checkpoint was not kept are timed with freshly initialised weights.", out)
     pop, gates = _read(args.tables / "popularity_groups.csv"), _read(args.tables / "gate_groups.csv")
     if pop is not None:
         fig2(pop, args.figures / "fig2_popularity")

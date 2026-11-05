@@ -97,14 +97,16 @@ def main(argv: list[str] | None = None) -> None:
         base = best[DATASET][model]["cfg"]
         for cfg, seq_len in [(base, 50), (f"{base}{VARIANT_SEP}len10", 10)]:
             run = RUNS_DIR / DATASET / model / cfg / f"seed{SEED}"
-            if not (run / "model.pth").exists():
-                print(f"[bỏ qua] chưa có {run}/model.pth")
+            if not (run / "config.yaml").exists():
+                print(f"[bỏ qua] chưa có {run}")
                 continue
-            net, _, test_data, _ = load_run(run, "cpu")
+            # Latency chỉ phụ thuộc kiến trúc: checkpoint S3 (máy cũ) đã mất thì đo trên model khởi tạo mới
+            has_ckpt = (run / "model.pth").exists()
+            net, _, test_data, _ = load_run(run, "cpu", checkpoint=has_ckpt)
             assert net.max_seq_length == seq_len, (run, net.max_seq_length)
             ms = measure(net, test_data, args.n_users)
             rows.append({"dataset": DATASET, "model": model, "cfg": cfg, "seq_len": seq_len, "seed": SEED,
-                         "n_items": net.n_items, "n_users": len(ms),
+                         "n_items": net.n_items, "n_users": len(ms), "checkpoint": has_ckpt,
                          "p50_ms": float(np.percentile(ms, 50)), "p95_ms": float(np.percentile(ms, 95)),
                          "mean_ms": float(ms.mean()), "threads": args.threads, "cpu": cpu_name(),
                          "torch": torch.__version__})

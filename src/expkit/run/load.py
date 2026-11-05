@@ -15,7 +15,8 @@ import yaml
 from expkit.run import train
 
 
-def load_run(path: Path, device: str = "cpu"):
+def load_run(path: Path, device: str = "cpu", checkpoint: bool = True):
+    """checkpoint=False: model khởi tạo mới (chỉ dùng để đo latency khi checkpoint đã mất)."""
     from recbole.config import Config
     from recbole.data import create_dataset, data_preparation
     from recbole.utils import get_model, init_seed
@@ -34,8 +35,9 @@ def load_run(path: Path, device: str = "cpu"):
     train_data, _, test_data = data_preparation(config, ds)
     cls = ref if not isinstance(ref, str) else get_model(ref)
     net = cls(config, train_data._dataset).to(config["device"])
-    ckpt = torch.load(path / "model.pth", map_location=config["device"], weights_only=False)
-    net.load_state_dict(ckpt["state_dict"])
-    net.load_other_parameter(ckpt.get("other_parameter"))
+    if checkpoint:
+        ckpt = torch.load(path / "model.pth", map_location=config["device"], weights_only=False)
+        net.load_state_dict(ckpt["state_dict"])
+        net.load_other_parameter(ckpt.get("other_parameter"))
     net.eval()
     return net, ds, test_data, info
