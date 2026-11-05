@@ -159,6 +159,26 @@ def main(argv: list[str] | None = None) -> None:
                 f"# Model: {model}; chọn theo validation, xem results/model_selection.md.\n")
         yaml.safe_dump({"model": model, "method": mc}, f, sort_keys=False, allow_unicode=True)
 
+    # export_manifest.json (docs/03): commit SHA, dataset và metric valid dùng để chọn
+    top = table.set_index("model").loc[model]
+    vpath = RESULTS / "handoff" / "verify.json"
+    manifest = {
+        "experiment_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                            cwd=RESULTS.parent).stdout.strip(),
+        "model": model, "method_config": f"configs/handoff/{args.config_out.name}",
+        "files": ["src/expkit/models/agf_core.py", "src/expkit/handoff/trainer.py", "src/expkit/handoff/features.py",
+                  f"configs/handoff/{args.config_out.name}"],
+        "selection": {"metric": "valid ndcg@10, mean of 3 seeds, normalised by SASRec, mean over datasets",
+                      "datasets": DATASETS, "score": float(top["score"]), "score_std": float(top["score_std"]),
+                      "valid_ndcg@10": {ds: float(top[f"valid_{ds}"]) for ds in DATASETS},
+                      "rule_log": log + len_log},
+        "verification": json.loads(vpath.read_text(encoding="utf-8")) if vpath.exists() else None,
+    }
+    if manifest["verification"]:
+        manifest["verification"].pop("env", None)
+    (args.config_out.parent / "export_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+
     lines = ["# Chọn phương pháp bàn giao (S6)", "",
              f"Sinh bởi `python -m expkit.analysis.select_method` (commit `{sha}`). Mọi lựa chọn chỉ dựa trên "
              "NDCG@10 **validation** (trung bình 3 seed); không đọc metric test.", "",
