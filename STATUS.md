@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 2026-11-05 — S4: code + config + plan AGF xong; chờ thuê máy để chạy test wrapper (cần RecBole) rồi `s4_tune`.
+Cập nhật: 2026-11-05 — S4 xong (16 run AGF + 3 run kiểm tra trên RTX 5090 mới); kế tiếp S5.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -8,7 +8,7 @@ Cập nhật: 2026-11-05 — S4: code + config + plan AGF xong; chờ thuê máy
 | S1 | Dữ liệu và thuộc tính | ✅ Chạy trên vast 2026-11-04 (~1 phút cả 2 dataset); kiểm tra trên dữ liệu thật đạt; stats ở `results/data_stats/` |
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
 | S3 | Baseline | ✅ 66 run (34 tune + 32 seed) trên RTX 5090, 09:53–17:49 UTC 2026-11-04, không lỗi; `results/tables/summary.{csv,md}` có mean ± std (3 seed; Pop 1 run) |
-| S4 | AGF | 🟡 Code xong (`agf_core.py`, `recbole_agf.py`, config, `s4_tune`/`s4_seeds`); local chỉ chạy test thuần torch (75 pass, 23 test cần RecBole bị skip); chưa chạy trên server |
+| S4 | AGF | ✅ 98/98 test pass trên server; `s4_tune` 03:19–03:56 UTC, `s4_seeds` 04:00–04:33 UTC 2026-11-05, không lỗi; summary có AGF (3 seed) |
 | S5 | Ablation, phân tích, bảng và hình | ⬜ |
 | S6 | Chọn model và export | ⬜ |
 
@@ -30,12 +30,25 @@ Cập nhật: 2026-11-05 — S4: code + config + plan AGF xong; chờ thuê máy
 
 Kết quả S3 (test N@10, mean ± std 3 seed): scientific FDSA 0,0238 > SASRecF 0,0227 > DIFSR 0,0206 ≈ GRU4RecF 0,0203 > SASRec 0,0195 > GRU4Rec 0,0169 > BPR 0,0131 > BERT4Rec 0,0123 > Pop 0,0081; games FDSA 0,0472 > SASRecF 0,0459 > DIFSR 0,0446 > SASRec 0,0431 > GRU4RecF 0,0426 > GRU4Rec 0,0408 > BERT4Rec 0,0350 > BPR 0,0260 > Pop 0,0107. Model có thuộc tính đều hơn bản chỉ ID; FDSA là baseline mạnh nhất cả 2 dataset → AGF ở S4 cần so trực tiếp với FDSA. BERT4Rec yếu (dưới cả GRU4Rec), std mọi model ≤ 0,0005.
 
-**Việc kế tiếp:** S4 trên máy mới (cần user đồng ý thuê máy):
-1. Dựng server theo mục Server (venv theo lock, `prepare` + so SHA-256, `text_embed`).
-2. `pytest` — toàn bộ, kể cả 23 test wrapper trong `tests/test_agf.py` (căn hàng text 20 item trên dữ liệu giả và thật, id_only khớp SASRec/GRU4Rec khi chép trọng số, overfit 200 user). Chưa từng chạy, có thể phải sửa.
-3. Kiểm tra máy mới: SASRec scientific seed 2023 so với `s3_tune`.
-4. Kiểm tra tương đương bằng GPU (thiết kế 02): `python -m expkit.run.train --dataset scientific --model AGF-SASRec --cfg d0.2 --seed 2023 --set fusion=id_only --out-root results/runs_check/id_only` → valid/test NDCG@10 nằm trong std của SASRec d0.2. Lưu ý: `--set` không đổi tên thư mục run, nên luôn dùng `--out-root` riêng cho biến thể cờ.
-5. `run_plan configs/plans/s4_tune.yaml` (8 run) → `select_best --plan configs/plans/s4_tune.yaml` (gộp vào `best_configs.json`, giữ baseline) → `run_plan configs/plans/s4_seeds.yaml` (8 run) → `summary`. DoD: báo user kết quả **validation**.
+**Đã làm S4 (2026-11-05, vast RTX 5090 Taiwan #48591139, i9-12900K — cùng cấu hình máy S3):**
+1. ✅ Dựng máy: venv theo lock (torch 2.11.0+cu128); `prepare` khớp SHA-256 và toàn bộ stats của S1, edges price giống; `text_embed` 2 dataset.
+2. ✅ `pytest` 98/98 pass (không skip), gồm test wrapper và căn hàng text trên dữ liệu thật.
+3. ✅ Máy mới: SASRec scientific d0.2 seed 2023 khớp `s3_tune` đúng 6 chữ số (valid 0,024620, test 0,019504). Lưu ở `results/runs_check/machine_5090_20261105/`.
+4. ✅ Tương đương `fusion=id_only` (3 seed, `results/runs_check/id_only/`): valid 0,024500 ± 0,000300, test 0,019580 ± 0,000391 so với SASRec 0,024816 ± 0,000172 / 0,019528 ± 0,000194 → trong std.
+5. ✅ `s4_tune` → `select_best` (d0.2 cho cả 4 cặp, cách d0.5 rõ) → `s4_seeds` → `summary`.
+
+Kết quả S4 (mean ± std 3 seed, cấu hình d0.2):
+
+| | valid N@10 sci | test N@10 sci | valid N@10 games | test N@10 games |
+|---|---|---|---|---|
+| AGF-SASRec | 0,03254 ± 0,00035 | 0,02700 ± 0,00026 | 0,05429 ± 0,00025 | 0,04814 ± 0,00028 |
+| AGF-GRU4Rec | 0,03214 ± 0,00034 | 0,02632 ± 0,00011 | 0,05432 ± 0,00050 | 0,04826 ± 0,00023 |
+| FDSA (S3) | 0,03021 ± 0,00048 | 0,02378 ± 0,00015 | 0,05382 ± 0,00023 | 0,04717 ± 0,00032 |
+| SASRec (S3) | 0,02482 ± 0,00017 | 0,01953 ± 0,00019 | 0,04988 ± 0,00014 | 0,04313 ± 0,00017 |
+
+Thời gian: AGF chậm hơn bản F tương ứng ~1,5–2,5 lần (scientific 5–7 phút/run, games 9–15 phút/run khi chạy 2 run song song) do tính lại H cho toàn bộ item mỗi bước.
+
+**Việc kế tiếp:** S5 — ablation (cờ config, `--out-root` riêng cho mỗi biến thể vì `--set` không đổi tên thư mục run; `id_only` đã có 3 seed ở `runs_check/id_only`, dùng lại được cho dòng "− thuộc tính" vì cùng cấu hình d0.2 tốt nhất), độ dài chuỗi 10, `stats.py`, `per_user.py`, latency CPU, `report.py`. Chưa có runner cho ablation (plan hiện không hỗ trợ overrides). Máy vast vẫn đang bật.
 
 Ghi chú S4: AGF tính `H` cho toàn bộ item ở mỗi bước (cả train và eval); thuộc tính, text, π là buffer không lưu vào checkpoint. `gate_table()` trả g của mọi item cho phân tích S5. Item lạnh: e^id = 0, π = 0 (nhật ký 2026-11-05).
 
@@ -90,7 +103,7 @@ hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chấ
 ## Server
 **2026-11-04: instance RTX 5090 dưới đây đã/sẽ bị xoá sau S3** (xem nhật ký thay đổi). Khi thuê máy mới cho S4: clone repo từ local (`git push <remote> main`), tạo venv theo `requirements.lock.txt`, chạy `prepare` cho 2 dataset và so SHA-256 với `results/data_stats/`, chạy lại SASRec scientific seed 2023 so với `s3_tune`, rồi sửa mục `Host vast` trong `~/.ssh/config` và mục này.
 
-- vast.ai **RTX 5090 32 GB**, i9-12900K 12 nhân, 46 GB RAM (từ 2026-11-04;
+- vast.ai **RTX 5090 32 GB**, i9-12900K 12 nhân, 46 GB RAM (instance #48591139 từ 2026-11-05, `ssh9.vast.ai:22075`; máy S3 cùng cấu hình đã xoá; từ 2026-11-04;
   máy cũ RTX 3060 Laptop đã bỏ). `ssh vast` (mục `Host vast` trong
   `~/.ssh/config`, key `id_ed25519_vast`).
 - Repo ở `~/experiment`, venv `~/experiment/.venv` (Python 3.11, torch
