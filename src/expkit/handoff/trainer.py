@@ -8,8 +8,9 @@ của thực nghiệm (thiết kế mục 3.4, 5):
   kế cuối → valid, còn lại → train. Mỗi vị trí t ≥ 1 trong phần train là một mẫu
   (tiền tố → item t), tiền tố giữ tối đa `max_len` item gần nhất, căn trái.
 - Loss CE trên toàn bộ item; Adam lr 1e-3, weight_decay 0; batch 2048.
-- Đánh giá full ranking trên toàn bộ item, che các item đã có trong lịch sử của
-  user (và [PAD]); NDCG/Recall @10, @20; xếp hạng bằng torch.topk.
+- Đánh giá full ranking trên toàn bộ item, chỉ che [PAD] — như RecBole với model
+  tuần tự (không che item đã có trong lịch sử; dữ liệu đã bỏ trùng); NDCG/Recall
+  @10, @20; xếp hạng bằng torch.topk.
 - Early stopping theo NDCG@10 valid: dừng khi 11 lần đánh giá liên tiếp không
   ≥ giá trị tốt nhất (patience 10, như RecBole); giữ trọng số tốt nhất.
 
@@ -106,8 +107,6 @@ class Samples:
     seq_len: np.ndarray
     target: np.ndarray
     user: np.ndarray            # chỉ số user (theo thứ tự xuất hiện)
-    hist_ptr: np.ndarray | None = None   # CSR lịch sử (để che lúc đánh giá)
-    hist_idx: np.ndarray | None = None
 
     def __len__(self) -> int:
         return len(self.target)
@@ -121,7 +120,7 @@ def build_samples(inter: pd.DataFrame, item_index: dict[str, int], max_len: int)
     items = mapped.to_numpy(dtype=np.int64)
     users = inter["user_id"].to_numpy()
     bounds = np.flatnonzero(np.r_[True, users[1:] != users[:-1], True])
-    out = {k: ([], [], [], [], [], []) for k in ("train", "valid", "test")}
+    out = {k: ([], [], [], []) for k in ("train", "valid", "test")}
     for u, (a, b) in enumerate(zip(bounds[:-1], bounds[1:])):
         s = items[a:b].astype(np.int64)
         n = len(s)
@@ -130,24 +129,15 @@ def build_samples(inter: pd.DataFrame, item_index: dict[str, int], max_len: int)
         for t in range(1, n):
             split = "train" if t < n - 2 else ("valid" if t == n - 2 else "test")
             prefix = s[max(0, t - max_len):t]
-            seq, lens, tgt, usr, hist_len, hist = out[split]
+            seq, lens, tgt, usr = out[split]
             row = np.zeros(max_len, dtype=np.int64)
             row[:len(prefix)] = prefix
             seq.append(row)
             lens.append(len(prefix))
             tgt.append(s[t])
             usr.append(u)
-            if split != "train":
-                hist.append(s[:t])
-                hist_len.append(t)
-    result = {}
-    for k, (seq, lens, tgt, usr, hist_len, hist) in out.items():
-        smp = Samples(np.stack(seq), np.asarray(lens), np.asarray(tgt), np.asarray(usr))
-        if k != "train":
-            smp.hist_ptr = np.r_[0, np.cumsum(hist_len)]
-            smp.hist_idx = np.concatenate(hist)
-        result[k] = smp
-    return result
+    return {k: Samples(np.stack(seq), np.asarray(lens), np.asarray(tgt), np.asarray(usr))
+            for k, (seq, lens, tgt, usr) in out.items()}
 
 
 # ---------------------------------------------------------------- đánh giá
@@ -171,10 +161,7 @@ def evaluate(model: AGFSequentialModel, smp: Samples, batch_size: int = 2048,
         lens = torch.as_tensor(smp.seq_len[a:b], device=device)
         tgt = torch.as_tensor(smp.target[a:b], device=device)
         scores = model.score_with_tables(seq, lens, h_in, h_out)
-        rows = np.repeat(np.arange(b - a), np.diff(smp.hist_ptr[a:b + 1]))
-        cols = smp.hist_idx[smp.hist_ptr[a]:smp.hist_ptr[b]]
-        scores[torch.as_tensor(rows, device=device), torch.as_tensor(cols, device=device)] = -np.inf
-        scores[:, 0] = -np.inf
+        scores[:, 0] = -np.inf  # chỉ che [PAD], như RecBole với model tuần tự
         ranks.append(full_ranks(scores, tgt).cpu().numpy())
     r = np.concatenate(ranks).astype(float)
     out = {}

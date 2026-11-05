@@ -112,10 +112,10 @@ def test_build_samples_leave_one_out():
         L = s.seq.shape[1]
         assert ((s.seq != 0).sum(1) == s.seq_len).all()
         assert all((s.seq[i, s.seq_len[i]:] == 0).all() for i in range(len(s)))
-    # user 0: valid đích = item kế cuối, lịch sử = mọi item trước đó
+    # user 0: valid đích = item kế cuối, đầu vào = tối đa 5 item trước đó
     u0 = inter[inter["user_id"] == inter["user_id"].iloc[0]]["item_id"].map(index).to_numpy()
     v = smp["valid"]
-    assert v.target[0] == u0[-2] and list(v.hist_idx[v.hist_ptr[0]:v.hist_ptr[1]]) == list(u0[:-2])
+    assert v.target[0] == u0[-2]
     assert list(v.seq[0, :v.seq_len[0]]) == list(u0[:-2][-5:])
     assert smp["test"].target[0] == u0[-1]
 
