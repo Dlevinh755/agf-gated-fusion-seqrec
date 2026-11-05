@@ -16,3 +16,7 @@ __pycache__/
 # Checkpoint lớn trong runs (metrics.json, config.yaml, per_user.parquet vẫn commit)
 results/runs/**/*.pth
 results/runs/**/*.pt
+
+# Artifact của gói bàn giao (S6): chỉ commit metrics.json / verify.json
+results/handoff/**/*.npy
+results/handoff/**/*.pt

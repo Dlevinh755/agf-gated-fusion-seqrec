@@ -2,8 +2,8 @@
 
     python -m expkit.analysis.latency [--threads 1] [--n-users 500]
 
-Chạy trên checkpoint seed 2023 của các run trong RUNS (scientific): SASRec và
-AGF-SASRec, độ dài chuỗi 50 và 10. Bảng item chỉ phụ thuộc item nên tính trước
+Chạy trên checkpoint seed 2023 (scientific) của SASRec, AGF-SASRec, GRU4Rec,
+AGF-GRU4Rec, độ dài chuỗi 50 và 10 (bỏ qua run chưa có). Bảng item chỉ phụ thuộc item nên tính trước
 một lần như lúc phục vụ (AGF: H = item_tables(); model khác: item_embedding),
 không tính vào latency. Mỗi user đo 1 lần sau warm-up; báo p50/p95 (ms).
 Ghi results/tables/latency.csv (kèm CPU, số luồng, torch).
@@ -24,7 +24,7 @@ from expkit.run.train import RUNS_DIR, VARIANT_SEP
 
 TABLES = RUNS_DIR.parent / "tables"
 DATASET = "scientific"
-MODELS = ["SASRec", "AGF-SASRec"]
+MODELS = ["SASRec", "AGF-SASRec", "GRU4Rec", "AGF-GRU4Rec"]
 SEED = 2023
 
 
@@ -97,6 +97,9 @@ def main(argv: list[str] | None = None) -> None:
         base = best[DATASET][model]["cfg"]
         for cfg, seq_len in [(base, 50), (f"{base}{VARIANT_SEP}len10", 10)]:
             run = RUNS_DIR / DATASET / model / cfg / f"seed{SEED}"
+            if not (run / "model.pth").exists():
+                print(f"[bỏ qua] chưa có {run}/model.pth")
+                continue
             net, _, test_data, _ = load_run(run, "cpu")
             assert net.max_seq_length == seq_len, (run, net.max_seq_length)
             ms = measure(net, test_data, args.n_users)

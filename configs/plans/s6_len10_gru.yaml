@@ -1,0 +1,8 @@
+# S6 — độ dài chuỗi 10 so với 50 cho model được chọn bàn giao (AGF-GRU4Rec, chọn
+# theo validation, results/model_selection.md) và backbone của nó; scientific, 3 seed.
+# Bổ sung cho s5_len10 (thiết kế chỉ chạy cặp SASRec) để chốt độ dài chuỗi cho pipeline.
+datasets: [scientific]
+models: [GRU4Rec, AGF-GRU4Rec]
+configs: best
+variants: [len10]
+seeds: [2023, 2024, 2025]

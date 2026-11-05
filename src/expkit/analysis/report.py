@@ -186,7 +186,7 @@ def table3(best: dict, stats_abl: pd.DataFrame | None, ds: str = "scientific",
 def table4(best: dict, latency: pd.DataFrame | None, ds: str = "scientific",
            runs_root: Path = RUNS_DIR) -> pd.DataFrame:
     rows = []
-    for model in ["SASRec", "AGF-SASRec"]:
+    for model in ["SASRec", "AGF-SASRec", "GRU4Rec", "AGF-GRU4Rec"]:
         base = best[ds][model]["cfg"]
         for cfg, L in [(base, 50), (f"{base}{VARIANT_SEP}len10", 10)]:
             s = run_summary(ds, model, cfg, runs_root)
