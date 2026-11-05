@@ -40,7 +40,11 @@ CUSTOM_MODELS = {
     "DIFSR": "expkit.models.difsr:DIFSR",
     "AGF-SASRec": "expkit.models.recbole_agf:AGFSASRec",
     "AGF-GRU4Rec": "expkit.models.recbole_agf:AGFGRU4Rec",
+    "SASRecF-text": "expkit.models.sasrecf_text:SASRecFText",
 }
+# Biến thể (S5): cfg "d0.2+no_text" = cấu hình lưới d0.2 + overrides của biến thể
+# no_text trong configs/variants.yaml. Thư mục run dùng nguyên tên ghép này.
+VARIANT_SEP = "+"
 
 
 def resolve_model(name: str):
@@ -78,15 +82,30 @@ def grid_names(model: str) -> list[str]:
     return list(model_spec(model)["grid"])
 
 
+def split_cfg(cfg: str) -> tuple[str, str | None]:
+    """"d0.2+no_text" → ("d0.2", "no_text"); "d0.2" → ("d0.2", None)."""
+    base, sep, variant = cfg.partition(VARIANT_SEP)
+    return base, (variant if sep else None)
+
+
+def variant_overrides(name: str) -> dict:
+    variants = load_yaml(CONFIG_DIR / "variants.yaml")
+    if name not in variants:
+        raise KeyError(f"không có biến thể '{name}' trong configs/variants.yaml (có: {list(variants)})")
+    return variants[name]["set"]
+
+
 def build_config(dataset: str, model: str, cfg: str, seed: int, overrides: dict | None = None) -> dict:
-    """base.yaml → params của model → cấu hình lưới `cfg` → overrides → seed."""
+    """base.yaml → params của model → cấu hình lưới → biến thể (nếu cfg có "+") → overrides → seed."""
     spec = model_spec(model)
-    if cfg not in spec["grid"]:
-        raise KeyError(f"{model} không có cấu hình '{cfg}' (có: {list(spec['grid'])})")
+    base, variant = split_cfg(cfg)
+    if base not in spec["grid"]:
+        raise KeyError(f"{model} không có cấu hình '{base}' (có: {list(spec['grid'])})")
     conf = deep_merge(
         load_yaml(CONFIG_DIR / "base.yaml"),
         spec.get("params") or {},
-        spec["grid"][cfg] or {},
+        spec["grid"][base] or {},
+        variant_overrides(variant) if variant else {},
         overrides or {},
     )
     conf["seed"] = int(seed)

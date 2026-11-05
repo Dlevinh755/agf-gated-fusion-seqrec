@@ -1,0 +1,6 @@
+# S5 — độ dài chuỗi 10 so với 50 (thiết kế mục 6, phần triển khai): scientific, 3 seed.
+datasets: [scientific]
+models: [SASRec, AGF-SASRec]
+configs: best
+variants: [len10]
+seeds: [2023, 2024, 2025]

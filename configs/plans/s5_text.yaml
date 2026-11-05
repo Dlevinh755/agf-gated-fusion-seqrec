@@ -1,0 +1,6 @@
+# S5 — ablation "SASRecF + text": cấu hình của SASRecF đã chọn theo validation ở S3
+# (best_configs.json: scientific SASRecF → d0.2; test_s5 kiểm tra khớp).
+datasets: [scientific]
+models: [SASRecF-text]
+configs: [d0.2]
+seeds: [2023, 2024, 2025]

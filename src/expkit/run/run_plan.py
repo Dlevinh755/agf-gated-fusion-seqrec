@@ -2,7 +2,8 @@
 
     python -m expkit.run.run_plan configs/plans/s2.yaml [--max-hours 11] [--gpu 0] [--shard 0/2]
 
-Plan (YAML): datasets, models, seeds, configs (first | all | best | [tên]);
+Plan (YAML): datasets, models, seeds, configs (first | all | best | [tên]),
+variants (tuỳ chọn, tên trong configs/variants.yaml → cfg "<cấu hình>+<biến thể>");
 `best` đọc results/tables/best_configs.json do select_best.py sinh. Mỗi run chạy
 trong một tiến trình con (`python -m expkit.run.train`) để cô lập GPU và trạng
 thái toàn cục của RecBole; run lỗi được ghi lại và runner chạy tiếp.
@@ -17,12 +18,23 @@ import sys
 import time
 from pathlib import Path
 
-from expkit.run.train import RUNS_DIR, ROOT, grid_names, is_done, load_yaml, run_dir
+from expkit.run.train import (RUNS_DIR, ROOT, VARIANT_SEP, grid_names, is_done, load_yaml, run_dir,
+                              variant_overrides)
 
 Run = tuple[str, str, str, int]  # (dataset, model, cfg, seed)
 
 
-def select_configs(model: str, configs, dataset: str | None = None, best: dict | None = None) -> list[str]:
+def select_configs(model: str, configs, dataset: str | None = None, best: dict | None = None,
+                   variants: list[str] | None = None) -> list[str]:
+    base = _select_base(model, configs, dataset, best)
+    if not variants:
+        return base
+    for v in variants:
+        variant_overrides(v)  # báo lỗi sớm nếu tên sai
+    return [f"{c}{VARIANT_SEP}{v}" for c in base for v in variants]
+
+
+def _select_base(model: str, configs, dataset: str | None, best: dict | None) -> list[str]:
     names = grid_names(model)
     if configs in (None, "all"):
         return names
@@ -45,7 +57,7 @@ def expand(plan: dict, best: dict | None = None) -> list[Run]:
         (ds, model, cfg, int(seed))
         for ds in plan["datasets"]
         for model in plan["models"]
-        for cfg in select_configs(model, plan.get("configs", "all"), ds, best)
+        for cfg in select_configs(model, plan.get("configs", "all"), ds, best, plan.get("variants"))
         for seed in plan["seeds"]
     ]
 

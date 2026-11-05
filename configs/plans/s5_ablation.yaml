@@ -1,0 +1,7 @@
+# S5 — ablation (thiết kế mục 6): scientific, AGF-SASRec cấu hình tốt nhất, 3 seed.
+# "AGF đầy đủ" dùng lại run chính; id_only đã chạy ở S4 (chuyển từ runs_check).
+datasets: [scientific]
+models: [AGF-SASRec]
+configs: best
+variants: [no_output_fusion, no_gate, no_popularity, no_text, id_only]
+seeds: [2023, 2024, 2025]

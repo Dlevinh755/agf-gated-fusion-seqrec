@@ -1,0 +1,20 @@
+# Biến thể dùng chung cờ config (S5; thiết kế mục 6). Plan dùng `variants: [tên]`,
+# run nằm ở results/runs/<ds>/<model>/<cấu hình>+<tên>/seed<k>/.
+no_output_fusion:
+  desc: "− output fusion: lớp đầu ra chấm điểm bằng bảng ID như SASRecF"
+  set: {output_fusion: false}
+no_gate:
+  desc: "− gate: h = e_id + f"
+  set: {fusion: sum}
+no_popularity:
+  desc: "− popularity: bỏ π khỏi đầu vào cổng"
+  set: {use_popularity: false}
+no_text:
+  desc: "− text: bỏ text embedding"
+  set: {use_text: false}
+id_only:
+  desc: "− thuộc tính: h = e_id (tương đương SASRec trong wrapper AGF)"
+  set: {fusion: id_only}
+len10:
+  desc: "độ dài chuỗi 10 (pipeline chỉ lưu 10 item gần nhất)"
+  set: {MAX_ITEM_LIST_LENGTH: 10}
