@@ -1,0 +1,40 @@
+{
+  "dataset": "scientific",
+  "model": "AGF-SASRec",
+  "cfg": "d0.2",
+  "seed": 2024,
+  "overrides": {
+    "fusion": "id_only"
+  },
+  "valid": {
+    "recall@10": 0.050485,
+    "recall@20": 0.073178,
+    "ndcg@10": 0.024732,
+    "ndcg@20": 0.030445
+  },
+  "test": {
+    "recall@10": 0.039561,
+    "recall@20": 0.058704,
+    "ndcg@10": 0.019145,
+    "ndcg@20": 0.023958
+  },
+  "best_epoch": 6,
+  "epochs_run": 18,
+  "n_params": 1757632,
+  "n_test_users": 50985,
+  "time_s": {
+    "data": 4.856680870056152,
+    "train": 266.448037147522,
+    "eval": 0.45635128021240234,
+    "total": 271.7610692977905
+  },
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "cuda": "NVIDIA GeForce RTX 5090",
+    "git_sha": "61de5cc"
+  }
+}
