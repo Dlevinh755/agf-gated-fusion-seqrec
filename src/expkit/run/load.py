@@ -24,7 +24,8 @@ def load_run(path: Path, device: str = "cpu"):
     with open(path / "config.yaml", encoding="utf-8") as f:
         info = yaml.safe_load(f)["run"]
     conf = train.build_config(info["dataset"], info["model"], info["cfg"], info["seed"], info.get("overrides"))
-    conf.update(use_gpu=device != "cpu", gpu_id="0" if device == "cpu" else device.split(":")[-1],
+    # RecBole chọn device theo gpu_id (rỗng → CPU), không theo use_gpu
+    conf.update(use_gpu=device != "cpu", gpu_id="" if device == "cpu" else device.split(":")[-1],
                 checkpoint_dir=str(path))
     ref = train.resolve_model(info["model"])
     config = Config(model=ref, dataset=info["dataset"], config_dict=conf)

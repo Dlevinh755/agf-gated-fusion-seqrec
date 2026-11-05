@@ -208,7 +208,8 @@ def _build(root: Path, model: str, overrides: dict | None = None, dataset: str =
     from recbole.utils import get_model, init_seed
 
     conf = train.build_config(dataset, model, "d0.2", 2023, overrides)
-    conf.update(data_path=str(data_root or root), use_gpu=False, checkpoint_dir=str(root / "ckpt"))
+    # RecBole chọn device theo gpu_id (rỗng → CPU), không theo use_gpu
+    conf.update(data_path=str(data_root or root), use_gpu=False, gpu_id="", checkpoint_dir=str(root / "ckpt"))
     ref = train.resolve_model(model)
     config = Config(model=ref, dataset=dataset, config_dict=conf)
     init_seed(config["seed"], config["reproducibility"])
