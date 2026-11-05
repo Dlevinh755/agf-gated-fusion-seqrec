@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Ablation on Scientific (AGF-SASRec, test, 3 seeds). Δ relative to the full model (SASRecF + text: relative to SASRecF); $^\dagger$ significant (Wilcoxon + Holm, p < 0.05).}
+\label{tab:table3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Variant & seeds & N@10 & R@10 & N@20 & R@20 & Δ N@10 \\
+\midrule
+AGF-SASRec (full) & 3 & 0.0270 $\pm$ 0.0003 & 0.0526 $\pm$ 0.0007 & 0.0333 $\pm$ 0.0003 & 0.0777 $\pm$ 0.0006 &  \\
+$-$ output fusion & 3 & 0.0247 $\pm$ 0.0002 & 0.0466 $\pm$ 0.0003 & 0.0302 $\pm$ 0.0002 & 0.0686 $\pm$ 0.0003 & -8.5\%$^\dagger$ \\
+$-$ gate & 3 & 0.0269 $\pm$ 0.0003 & 0.0520 $\pm$ 0.0004 & 0.0334 $\pm$ 0.0005 & 0.0777 $\pm$ 0.0011 & -0.3\% \\
+$-$ popularity & 3 & 0.0272 $\pm$ 0.0003 & 0.0527 $\pm$ 0.0009 & 0.0336 $\pm$ 0.0003 & 0.0780 $\pm$ 0.0009 & +0.7\% \\
+$-$ text & 3 & 0.0267 $\pm$ 0.0004 & 0.0516 $\pm$ 0.0005 & 0.0331 $\pm$ 0.0003 & 0.0770 $\pm$ 0.0005 & -1.0\% \\
+$-$ thuộc tính & 3 & 0.0196 $\pm$ 0.0004 & 0.0395 $\pm$ 0.0003 & 0.0244 $\pm$ 0.0004 & 0.0587 $\pm$ 0.0003 & -27.5\%$^\dagger$ \\
+\midrule
+SASRecF & 3 & 0.0227 $\pm$ 0.0003 & 0.0421 $\pm$ 0.0004 & 0.0280 $\pm$ 0.0003 & 0.0630 $\pm$ 0.0002 &  \\
+SASRecF + text & 3 & 0.0231 $\pm$ 0.0007 & 0.0425 $\pm$ 0.0013 & 0.0283 $\pm$ 0.0008 & 0.0633 $\pm$ 0.0020 & +1.4\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

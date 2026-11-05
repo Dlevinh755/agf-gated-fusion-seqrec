@@ -1,0 +1,106 @@
+scientific
+The number of users: 50986
+Average actions of users: 8.099382171226832
+The number of items: 25849
+Average actions of items: 15.975974930362117
+The number of inters: 412947
+The sparsity of the dataset: 99.96866716965374%
+Remain Fields: ['user_id', 'item_id', 'timestamp', 'categories', 'store', 'price_bucket']
+[Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+[Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'LS': 'valid_and_test'}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+epoch 0 training [time: 4.37s, train loss: 1240.2133]
+epoch 0 evaluating [time: 0.27s, valid_score: 0.012696]
+valid result: 
+recall@10 : 0.024439    recall@20 : 0.037168    ndcg@10 : 0.012696    ndcg@20 : 0.015879
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 1 training [time: 3.97s, train loss: 1181.7547]
+epoch 1 evaluating [time: 0.24s, valid_score: 0.015020]
+valid result: 
+recall@10 : 0.028695    recall@20 : 0.044758    ndcg@10 : 0.01502    ndcg@20 : 0.019055
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 2 training [time: 3.92s, train loss: 1131.4238]
+epoch 2 evaluating [time: 0.25s, valid_score: 0.019398]
+valid result: 
+recall@10 : 0.037501    recall@20 : 0.058566    ndcg@10 : 0.019398    ndcg@20 : 0.024704
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 3 training [time: 3.93s, train loss: 1095.2488]
+epoch 3 evaluating [time: 0.27s, valid_score: 0.022298]
+valid result: 
+recall@10 : 0.042307    recall@20 : 0.066372    ndcg@10 : 0.022298    ndcg@20 : 0.028367
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 4 training [time: 3.94s, train loss: 1062.5876]
+epoch 4 evaluating [time: 0.24s, valid_score: 0.025746]
+valid result: 
+recall@10 : 0.048759    recall@20 : 0.072276    ndcg@10 : 0.025746    ndcg@20 : 0.031671
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 5 training [time: 3.99s, train loss: 1031.5250]
+epoch 5 evaluating [time: 0.25s, valid_score: 0.026866]
+valid result: 
+recall@10 : 0.049877    recall@20 : 0.076179    ndcg@10 : 0.026866    ndcg@20 : 0.033485
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 6 training [time: 3.92s, train loss: 1002.2983]
+epoch 6 evaluating [time: 0.24s, valid_score: 0.027621]
+valid result: 
+recall@10 : 0.051407    recall@20 : 0.07612    ndcg@10 : 0.027621    ndcg@20 : 0.033826
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 7 training [time: 3.92s, train loss: 974.4534]
+epoch 7 evaluating [time: 0.29s, valid_score: 0.028255]
+valid result: 
+recall@10 : 0.052388    recall@20 : 0.076866    ndcg@10 : 0.028255    ndcg@20 : 0.03442
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 8 training [time: 4.06s, train loss: 947.0463]
+epoch 8 evaluating [time: 0.24s, valid_score: 0.028261]
+valid result: 
+recall@10 : 0.05176    recall@20 : 0.075964    ndcg@10 : 0.028261    ndcg@20 : 0.034335
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 9 training [time: 4.09s, train loss: 920.0202]
+epoch 9 evaluating [time: 0.29s, valid_score: 0.028442]
+valid result: 
+recall@10 : 0.051603    recall@20 : 0.074767    ndcg@10 : 0.028442    ndcg@20 : 0.034258
+Saving current: /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth
+epoch 10 training [time: 4.03s, train loss: 894.2879]
+epoch 10 evaluating [time: 0.37s, valid_score: 0.027631]
+valid result: 
+recall@10 : 0.049779    recall@20 : 0.071511    ndcg@10 : 0.027631    ndcg@20 : 0.033101
+epoch 11 training [time: 3.89s, train loss: 869.6831]
+epoch 11 evaluating [time: 0.25s, valid_score: 0.026338]
+valid result: 
+recall@10 : 0.04719    recall@20 : 0.069158    ndcg@10 : 0.026338    ndcg@20 : 0.031864
+epoch 12 training [time: 3.98s, train loss: 846.0359]
+epoch 12 evaluating [time: 0.24s, valid_score: 0.026331]
+valid result: 
+recall@10 : 0.046484    recall@20 : 0.067059    ndcg@10 : 0.026331    ndcg@20 : 0.031506
+epoch 13 training [time: 3.90s, train loss: 824.8458]
+epoch 13 evaluating [time: 0.24s, valid_score: 0.025462]
+valid result: 
+recall@10 : 0.044856    recall@20 : 0.064156    ndcg@10 : 0.025462    ndcg@20 : 0.030313
+epoch 14 training [time: 3.92s, train loss: 805.0990]
+epoch 14 evaluating [time: 0.26s, valid_score: 0.025415]
+valid result: 
+recall@10 : 0.044719    recall@20 : 0.063862    ndcg@10 : 0.025415    ndcg@20 : 0.03022
+epoch 15 training [time: 4.32s, train loss: 788.2105]
+epoch 15 evaluating [time: 0.26s, valid_score: 0.023677]
+valid result: 
+recall@10 : 0.041914    recall@20 : 0.059782    ndcg@10 : 0.023677    ndcg@20 : 0.028165
+epoch 16 training [time: 4.08s, train loss: 772.9205]
+epoch 16 evaluating [time: 0.24s, valid_score: 0.023438]
+valid result: 
+recall@10 : 0.041267    recall@20 : 0.057997    ndcg@10 : 0.023438    ndcg@20 : 0.027634
+epoch 17 training [time: 3.94s, train loss: 758.5964]
+epoch 17 evaluating [time: 0.25s, valid_score: 0.022800]
+valid result: 
+recall@10 : 0.040169    recall@20 : 0.057527    ndcg@10 : 0.0228    ndcg@20 : 0.027172
+epoch 18 training [time: 3.88s, train loss: 747.0021]
+epoch 18 evaluating [time: 0.26s, valid_score: 0.022575]
+valid result: 
+recall@10 : 0.039266    recall@20 : 0.05635    ndcg@10 : 0.022575    ndcg@20 : 0.026875
+epoch 19 training [time: 4.05s, train loss: 736.7697]
+epoch 19 evaluating [time: 0.32s, valid_score: 0.021839]
+valid result: 
+recall@10 : 0.038305    recall@20 : 0.054997    ndcg@10 : 0.021839    ndcg@20 : 0.026034
+epoch 20 training [time: 4.15s, train loss: 726.7326]
+epoch 20 evaluating [time: 0.24s, valid_score: 0.021637]
+valid result: 
+recall@10 : 0.037756    recall@20 : 0.054212    ndcg@10 : 0.021637    ndcg@20 : 0.025772
+Finished training, best eval result in epoch 9
+Loading model structure and parameters from /root/experiment/results/runs/scientific/SASRecF-text/d0.2/seed2025/model.pth

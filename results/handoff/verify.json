@@ -1,0 +1,53 @@
+{
+  "dataset": "scientific",
+  "method_config": "configs/handoff/method_config.yaml",
+  "seeds": [
+    2023,
+    2024,
+    2025
+  ],
+  "handoff_valid_ndcg@10": [
+    0.032667674246826144,
+    0.03238369583130044,
+    0.03190610766405025
+  ],
+  "handoff_mean": 0.03231915924739228,
+  "handoff_std": 0.00038486314840101315,
+  "handoff_test_ndcg@10": [
+    0.026619835316972363,
+    0.026522254111098528,
+    0.02638948850898733
+  ],
+  "recbole_run": "AGF-GRU4Rec/d0.2+len10",
+  "recbole_valid_ndcg@10": [
+    0.031697,
+    0.03242,
+    0.032085
+  ],
+  "recbole_mean": 0.03206733333333334,
+  "recbole_std": 0.00036182362185646665,
+  "band_2std": [
+    0.031343686089620404,
+    0.03279098057704627
+  ],
+  "reproduce_ok": true,
+  "item_table_max_abs_diff": 0.0,
+  "consistency_ok": true,
+  "recbole_installed": false,
+  "train_s": [
+    21.474815368652344,
+    21.152137517929077,
+    22.19755482673645
+  ],
+  "best_epoch": [
+    9,
+    9,
+    10
+  ],
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "cuda": "NVIDIA GeForce RTX 5090"
+  }
+}
