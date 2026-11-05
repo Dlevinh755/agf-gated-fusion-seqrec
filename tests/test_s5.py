@@ -211,3 +211,31 @@ def test_train_then_load_run_gates_latency(fake, tmp_path, monkeypatch, model, c
         assert len(g) == net.n_items - 1 and g["gate_mean"].between(0, 1, inclusive="neither").all()
         assert set(g["item_id"]) == set(ds.field2id_token["item_id"][1:])
     assert m["test"]["ndcg@10"] >= 0
+
+
+# ---------------------------------------------------------------- S6: chọn phương pháp
+def test_select_method_never_reads_test():
+    import re
+
+    from expkit.analysis import select_method
+
+    src = Path(select_method.__file__).read_text(encoding="utf-8")
+    assert not re.search(r"""["']test["']|\["test""", src)
+    assert select_method.within_1std(1.0, 0.006, 0.992, 0.006)  # 0.008 < 0.0085
+    assert not select_method.within_1std(1.0, 0.003, 0.99, 0.003)
+
+
+def test_method_config_loads_into_trainer(tmp_path):
+    import yaml
+
+    from expkit.analysis import select_method
+    from expkit.handoff.trainer import MethodConfig
+
+    best = select_best.load_best()["best"]
+    for model in ["AGF-SASRec", "AGF-GRU4Rec"]:
+        mc = select_method.method_config(best, model, 10)
+        p = tmp_path / f"{model}.yaml"
+        p.write_text(yaml.safe_dump({"model": model, "method": mc}))
+        cfg = MethodConfig.from_yaml(p)
+        assert cfg.max_len == 10 and cfg.d == 64 and cfg.lr == 1e-3 and cfg.patience == 10
+        assert cfg.backbone == select_method.PURE_TORCH[model]
