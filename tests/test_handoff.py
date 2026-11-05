@@ -201,12 +201,20 @@ def test_samples_match_recbole(fake):
 @pytest.mark.parametrize("model, backbone", [("AGF-SASRec", "sasrec"), ("AGF-GRU4Rec", "gru4rec")])
 def test_pure_torch_model_matches_recbole_wrapper(fake, model, backbone):
     """Cùng trọng số + cùng thuộc tính → cùng điểm, cùng loss, cùng metric valid."""
-    from recbole.data import data_preparation
-    from recbole.utils import get_trainer
-    from test_agf import _build
+    from recbole.config import Config
+    from recbole.data import create_dataset, data_preparation
+    from recbole.utils import get_trainer, init_seed
+
+    from expkit.run import train
 
     root, _ = fake
-    ds, train_data, net = _build(root, model)
+    conf = train.build_config("fake", model, "d0.2", 2023)
+    conf.update(data_path=str(root), use_gpu=False, gpu_id="", checkpoint_dir=str(root / "ckpt"))
+    config = Config(model=train.resolve_model(model), dataset="fake", config_dict=conf)
+    init_seed(2023, True)
+    ds = create_dataset(config)
+    train_data, valid_data, _ = data_preparation(config, ds)
+    net = train.resolve_model(model)(config, train_data._dataset)
     pure = T.AGFSequentialModel(net.n_items, ds.num("categories"), ds.num("store"), ds.num("price_bucket"),
                                 backbone=backbone, max_len=50)
     pure.set_item_features(net.attr_categories, net.attr_store, net.attr_price, net.text_table, net.train_counts)
@@ -218,13 +226,6 @@ def test_pure_torch_model_matches_recbole_wrapper(fake, model, backbone):
         torch.testing.assert_close(pure(seq, lens), net.full_sort_predict(batch), atol=1e-5, rtol=1e-5)
         torch.testing.assert_close(pure.loss(seq, lens, batch["item_id"]), net.calculate_loss(batch))
     # metric valid: evaluate() của trainer thuần torch = Trainer.evaluate của RecBole
-    from recbole.config import Config
-    from expkit.run import train
-
-    conf = train.build_config("fake", model, "d0.2", 2023)
-    conf.update(data_path=str(root), use_gpu=False, gpu_id="", checkpoint_dir=str(root / "ckpt"))
-    config = Config(model=type(net), dataset="fake", config_dict=conf)
-    _, valid_data, _ = data_preparation(config, ds)
     rb = get_trainer(config["MODEL_TYPE"], config["model"])(config, net).evaluate(
         valid_data, load_best_model=False, show_progress=False)
     index = {t: i for i, t in enumerate(ds.field2id_token["item_id"]) if i > 0}
