@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 2026-11-05 — S4 xong (16 run AGF + 3 run kiểm tra trên RTX 5090 mới); kế tiếp S5.
+Cập nhật: 2026-11-05 — S5 và S6 xong; đã dừng theo CLAUDE.md (không sửa pipeline khi user chưa yêu cầu). Server vast vẫn bật theo yêu cầu user.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -9,8 +9,8 @@ Cập nhật: 2026-11-05 — S4 xong (16 run AGF + 3 run kiểm tra trên RTX 50
 | S2 | Sanity và đo thời gian | ✅ 4 run trên vast 2026-11-04 (~20 phút thực); SASRec test NDCG@10 = 0,0195 (≥ 0,01; gấp 2,4 lần Pop); thời gian thật đã ghi vào mục 7 thiết kế |
 | S3 | Baseline | ✅ 66 run (34 tune + 32 seed) trên RTX 5090, 09:53–17:49 UTC 2026-11-04, không lỗi; `results/tables/summary.{csv,md}` có mean ± std (3 seed; Pop 1 run) |
 | S4 | AGF | ✅ 98/98 test pass trên server; `s4_tune` 03:19–03:56 UTC, `s4_seeds` 04:00–04:33 UTC 2026-11-05, không lỗi; summary có AGF (3 seed) |
-| S5 | Ablation, phân tích, bảng và hình | ⬜ |
-| S6 | Chọn model và export | ⬜ |
+| S5 | Ablation, phân tích, bảng và hình | ✅ 27 run GPU (ablation 12 + 3 id_only từ S4, SASRecF+text 3, len10 12) 04:58–05:58 UTC 2026-11-05; Table 1–4, Fig. 2–3 ở `results/tables/paper/`, `results/figures/` |
+| S6 | Chọn model và bàn giao | ✅ Chọn AGF-GRU4Rec, L = 10 (`results/model_selection.md`); gói bàn giao thuần torch kiểm chứng trong venv không RecBole: tái tạo đạt, item_table khớp 0,0 |
 
 ## Quyết định đã chốt
 - 2026-11-03: `experiment/` là **git repo riêng**, tách khỏi
@@ -48,7 +48,25 @@ Kết quả S4 (mean ± std 3 seed, cấu hình d0.2):
 
 Thời gian: AGF chậm hơn bản F tương ứng ~1,5–2,5 lần (scientific 5–7 phút/run, games 9–15 phút/run khi chạy 2 run song song) do tính lại H cho toàn bộ item mỗi bước.
 
-**Việc kế tiếp:** S5 — ablation (cờ config, `--out-root` riêng cho mỗi biến thể vì `--set` không đổi tên thư mục run; `id_only` đã có 3 seed ở `runs_check/id_only`, dùng lại được cho dòng "− thuộc tính" vì cùng cấu hình d0.2 tốt nhất), độ dài chuỗi 10, `stats.py`, `per_user.py`, latency CPU, `report.py`. Chưa có runner cho ablation (plan hiện không hỗ trợ overrides). Máy vast vẫn đang bật.
+## S5 (2026-11-05)
+
+Ablation (scientific, AGF-SASRec d0.2, test N@10, 3 seed; † Wilcoxon + Holm p < 0,05): đầy đủ 0,0270; − output fusion 0,0247 (−8,5%†); − gate 0,0269 (−0,3%); − popularity 0,0272 (+0,7%); − text 0,0267 (−1,0%); − thuộc tính (id_only) 0,0196 (−27,5%†); SASRecF 0,0227 → + text 0,0231 (+1,4%, không ý nghĩa). → Đóng góp đến từ **thuộc tính** và **trộn ở đầu ra**; cổng, π và text không có ý nghĩa thống kê (RQ3 chỉ đúng một nửa: output fusion có, text không).
+
+Kiểm định chính (Holm trên 6 so sánh): AGF-X > X ở cả 2 dataset (p ≤ 1e-71); AGF-SASRec > FDSA (baseline mạnh nhất theo valid): scientific +13,5% (p 5e-21), games +2,1% (p 3e-4).
+
+Theo độ phổ biến (Fig. 2): lợi ích tương đối của AGF lớn ở nhóm giữa (G2–G4); nhóm hiếm nhất (G1) mọi model gần 0 và FDSA tốt hơn AGF-SASRec trên scientific. Cổng (Fig. 3): g ≈ 0,76–0,87 nghiêng về ID ở mọi nhóm; AGF-GRU4Rec và games tăng nhẹ theo độ phổ biến, AGF-SASRec scientific giảm nhẹ → RQ4 ("cổng nghiêng về ID khi item phổ biến") chỉ đúng một phần. Lưu ý khi viết: g là trọng số theo chiều, e_id và f có độ lớn khác nhau (f qua LayerNorm) nên g không phải tỉ lệ đóng góp.
+
+Độ dài chuỗi 10 so với 50: không giảm metric với cả 4 model (vd AGF-GRU4Rec valid 0,03207 vs 0,03214), train nhanh hơn ~2 lần. Latency CPU (i9-12900K, 1 luồng, chấm 25,8K item + top-10): mọi model p95 ≤ 0,7 ms.
+
+## S6 (2026-11-05)
+
+- Chọn theo `docs/03` (chỉ valid): AGF-SASRec 1,1998 ± 0,0076, AGF-GRU4Rec 1,1920 ± 0,0086 → chênh < 1 std của hiệu → **AGF-GRU4Rec** (ít tham số hơn; user chọn định nghĩa std). Độ dài chuỗi **L = 10**. Chi tiết: `results/model_selection.md`.
+- Gói bàn giao: `src/expkit/models/agf_core.py` (thêm `AGFSequentialModel` thuần torch), `src/expkit/handoff/{features,trainer}.py`, `configs/handoff/method_config.yaml`, `configs/handoff/export_manifest.json`.
+- Kiểm chứng (`results/handoff/verify.json`, venv `.venv-handoff` không có RecBole): valid N@10 thuần torch 0,03232 ± 0,00038 vs RecBole 0,03207 ± 0,00036 (dải ± 2 std [0,03134; 0,03279]) → đạt; item_table.npy khớp điểm trực tiếp, sai số 0,0 → đạt. Train thuần torch ~21 s/seed (RecBole ~2,5 phút).
+- Test: bản thuần torch nạp được state_dict của wrapper RecBole, cho cùng điểm, loss và metric valid; tạo mẫu train trùng RecBole; features.py tái tạo đúng `.item`, `item_popularity.json` và chuỗi text của S1 trên dữ liệu thật.
+- **Dừng tại đây** (CLAUDE.md S6): phần pipeline (ADR 0008, chép vào `libs/`, gold.item_features, độ dài chuỗi) chỉ làm khi user yêu cầu.
+
+Việc treo: viết paper; Fig. 1 (kiến trúc AGF) vẽ tay; latency SASRec/GRU4Rec L = 50 đo trên model khởi tạo mới vì checkpoint S3 đã mất (ghi trong caption Table 4).
 
 Ghi chú S4: AGF tính `H` cho toàn bộ item ở mỗi bước (cả train và eval); thuộc tính, text, π là buffer không lưu vào checkpoint. `gate_table()` trả g của mọi item cho phân tích S5. Item lạnh: e^id = 0, π = 0 (nhật ký 2026-11-05).
 
