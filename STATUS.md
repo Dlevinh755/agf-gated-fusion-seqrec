@@ -1,6 +1,13 @@
 # Trạng thái
 
-Cập nhật: 2026-11-05 — S5 và S6 xong; đã dừng theo CLAUDE.md (không sửa pipeline khi user chưa yêu cầu). Server vast vẫn bật theo yêu cầu user.
+Cập nhật: 2026-11-14 — S0–S6 xong; paper đã viết xong (6 trang), chờ TS. Bùi Thanh Hùng duyệt bản cuối rồi nộp SSRC-II'2026 (hạn 15/11/2026). Pipeline chưa sửa (chỉ làm khi user yêu cầu).
+
+## Paper (2026-11-14)
+- Hội nghị: **SSRC-II'2026** (Student Scientific Research Communication, Volume II), template IEEEtran, viết tiếng Việt; tác giả Đỗ Lê Vinh (liên hệ), TS. Bùi Thanh Hùng.
+- File: `paper/main.tex` (6 trang); Fig. 1 đã vẽ (`paper/fig1_agf.{pdf,png}`), Fig. 2–3 bản tiếng Việt sinh bởi `paper/make_figs_vi.py`; bản cũ ở `paper/backup/`.
+- Đã làm theo góp ý của thầy: rút còn 6 trang, sắp lại Kết quả/Hạn chế, rút gọn Kết luận (thầy đồng ý 14/11).
+- 14/11: rà toàn bộ số liệu với `results/tables/` (khớp); sửa Holm `p ≥ 0.39` → `0.38` (min thực tế 0,3857); TASIF cập nhật thành WSDM 2026; thêm số trang DIF-SR, RecBole. Cần biên dịch lại trên máy local (VM không có `IEEEtran.cls`, `vietnam.sty`).
+- Việc tiếp: biên dịch → gửi thầy duyệt → nộp hệ thống trước 15/11.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -22,7 +29,7 @@ Cập nhật: 2026-11-05 — S5 và S6 xong; đã dừng theo CLAUDE.md (không 
   tự train lại (GPU, dataset nhỏ) và serve; S6 viết trainer thuần torch. Chi
   tiết ở `docs/05-nhat-ky-thay-doi.md`.
 
-**Việc kế tiếp:** S3 — chạy theo thứ tự:
+**Lịch sử S3** (đã xong) — chạy theo thứ tự:
 1. ✅ `s3_tune` (34 run, seed 2023): xong 14:56 UTC, không lỗi.
 2. ✅ `select_best` → `results/tables/best_configs.json`. Chọn: scientific BPR lr5e-4, GRU4Rec d0.5, SASRec d0.2, BERT4Rec d0.2, GRU4RecF d0.2, SASRecF d0.2, FDSA d0.5, DIFSR d0.5; games giống vậy trừ SASRec d0.5, SASRecF d0.5. Nhiều cặp sát nhau (games DIFSR 0,05080 / 0,05084).
 3. ✅ `run_plan configs/plans/s3_seeds.yaml` (32 run, seed 2024/2025) — xong 17:49 UTC: `--shard 0/2` (BERT4Rec + 4 run games, 8 run) và `--shard 1/2` (24 run). Log `~/experiment/logs/s3_seeds_shard{0,1}.log`, PID ở `.pid`. Kiểm tra: `ssh vast 'grep -hE "^\[|→" ~/experiment/logs/s3_seeds_shard*.log'`. Khi xong: commit `results/` trên server, `git pull vast main`.
@@ -68,7 +75,7 @@ Theo độ phổ biến (Fig. 2): lợi ích tương đối của AGF lớn ở 
 
 **Viết paper:** đọc `docs/06-ban-giao-paper.md` trước (phạm vi phần deep learning, nguồn số liệu, thiết lập, kết luận được phép viết, điểm phải nêu, hạn chế).
 
-Việc treo: viết paper; Fig. 1 (kiến trúc AGF) vẽ tay; latency SASRec/GRU4Rec L = 50 đo trên model khởi tạo mới vì checkpoint S3 đã mất (ghi trong caption Table 4).
+Ghi chú: latency SASRec/GRU4Rec L = 50 đo trên model khởi tạo mới vì checkpoint S3 đã mất (ghi trong caption Table 4). Paper và Fig. 1 đã xong (xem mục Paper ở đầu file).
 
 Ghi chú S4: AGF tính `H` cho toàn bộ item ở mỗi bước (cả train và eval); thuộc tính, text, π là buffer không lưu vào checkpoint. `gate_table()` trả g của mọi item cho phân tích S5. Item lạnh: e^id = 0, π = 0 (nhật ký 2026-11-05).
 
@@ -151,4 +158,10 @@ hằng (`Industrial_&_Scientific` 99,9%, `Video_Games` 99,96%) nên thực chấ
   - `configurator.compatibility_settings` dùng `np.float_` → bắt buộc
     `numpy<2`.
 
-Câu hỏi còn mở: hội nghị mục tiêu và deadline.
+Hội nghị và deadline: đã chốt — SSRC-II'2026, nộp trước 15/11/2026.
+
+## Sửa theo phản biện (2026-12-02)
+- Hạn gửi bản sửa: 03/12/2026. Bản gốc `paper/main.tex` lưu ở `paper/backup/main_before_review_20261202.tex`; cần biên dịch lại trên máy local (VM không có `IEEEtran.cls`, `vietnam.sty`).
+- Đã sửa văn bản: tiêu đề/tóm tắt/kết luận, "chín mô hình đối chứng và hai biến thể AGF", chú thích mức 2,1% (giá trị chưa làm tròn), việt hóa thuật ngữ, thời gian huấn luyện khi chạy song song, "Tài liệu tham khảo".
+- Phân tích mới từ `per_user.parquet` có sẵn (không train thêm): `results/tables/stats_extra.csv` (AGF-SASRec vs SASRecF: +18,7% Scientific, p_Holm 7,8e-36; +5,0% Games, p_Holm 1,2e-13) và `results/tables/cold_start_n0.csv` (nhóm n_i=0: R@10 = 0 ở mọi mô hình; hạng trung vị AGF-SASRec ≈ 5.000/3.900 so với FDSA ≈ 21.600/23.400). Script ở `tools_review/` (đọc parquet bằng `miniparquet.py` vì môi trường thiếu pyarrow).
+- Chưa làm (cần thực nghiệm hoặc xác nhận): ablation `−output fusion`/`−attributes` trên Games, ví dụ người dùng thực, chia theo mốc thời gian toàn cục, số trang/tập/số cho tài liệu tham khảo, link mã nguồn, bảng đối chiếu với công trình liên quan, định dạng số theo template.

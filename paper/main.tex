@@ -1,0 +1,277 @@
+\documentclass{IEEEtran}
+\usepackage[utf8]{vietnam}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp,nicefrac}
+\usepackage{booktabs}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\markboth{STUDENT SCIENTIFIC RESEARCH COMMUNICATION, Volume II, 2026}
+{Đỗ Lê Vinh: Thuộc tính sản phẩm trong khuyến nghị tuần tự và mô-đun hợp nhất có cổng AGF}
+\begin{document}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\title{AGF: Mô-đun hợp nhất có cổng kết hợp thuộc tính sản phẩm cho khuyến nghị tuần tự}
+\author{Đỗ Lê Vinh, TS. Bùi Thanh Hùng\\
+\textit{Bộ môn Khoa học dữ liệu, Khoa Công nghệ thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh}\\
+vinhdl.l2023@gmail.com; buithanhhung@iuh.edu.vn}
+
+\maketitle
+
+\begin{abstract}
+Các mô hình khuyến nghị tuần tự chỉ dùng mã sản phẩm (item ID) có rất ít thông tin về sản phẩm hiếm và sản phẩm mới. Bài báo có hai đóng góp. Thứ nhất, chúng tôi so sánh có kiểm soát chín mô hình đối chứng và hai biến thể AGF trên hai tập dữ liệu Amazon Reviews 2023 với cùng giao thức, cùng lưới siêu tham số (tuning grid), ba hạt giống ngẫu nhiên (seed) và kiểm định thống kê theo từng người dùng. Thứ hai, chúng tôi đề xuất AGF (Adaptive Gated Fusion), mô-đun hợp nhất embedding item ID với vector thuộc tính qua một cổng nhận tín hiệu độ phổ biến, và dùng biểu diễn hợp nhất ở cả đầu vào lẫn lớp tính điểm (scoring layer) đầu ra. Khi gắn vào mô hình nền (mô hình nền) self-attention, AGF cải thiện NDCG@10 so với mô hình đối chứng có thuộc tính mạnh nhất 13.5\% trên Scientific và 2.1\% trên Games (tính từ giá trị chưa làm tròn), đều có ý nghĩa thống kê sau hiệu chỉnh Holm. Phân tích loại bỏ thành phần (ablation) cho thấy lợi ích chủ yếu đến từ việc dùng thuộc tính và hợp nhất chúng ở lớp tính điểm đầu ra; cổng, tín hiệu độ phổ biến và đặc trưng văn bản chưa cho thấy cải thiện có ý nghĩa thống kê. AGF thêm khoảng 0.13 triệu tham số và giữ độ trễ trên CPU dưới một mili giây.
+\end{abstract}
+
+\begin{IEEEkeywords}
+đánh giá có kiểm soát, hợp nhất có cổng (gated fusion), khuyến nghị tuần tự, thuộc tính sản phẩm
+\end{IEEEkeywords}
+
+\section{Giới thiệu}
+\label{sec:introduction}
+\IEEEPARstart{K}{huyến} nghị tuần tự (sequential recommendation) là bài toán dự đoán sản phẩm tiếp theo mà người dùng sẽ tương tác, dựa trên chuỗi các tương tác trước đó được sắp theo thời gian. Các mô hình tiêu biểu như GRU4Rec \cite{hidasi2016}, SASRec \cite{kang2018} và BERT4Rec \cite{sun2019} học một vector embedding cho mỗi item ID, rồi dùng vector này ở cả chuỗi đầu vào lẫn bước tính score cho sản phẩm ứng viên.
+
+Cách biểu diễn chỉ dựa trên item ID có hai hạn chế: embedding của sản phẩm ít tương tác (đuôi dài, long-tail) kém tin cậy, và sản phẩm chưa xuất hiện trong tập huấn luyện (khởi động lạnh, cold-start) không có tương tác nào để học. Trong khi đó, dữ liệu thương mại điện tử thường có sẵn thuộc tính như danh mục, cửa hàng, giá và tiêu đề. Các thuộc tính này được chia sẻ giữa nhiều sản phẩm, nên một sản phẩm hiếm có thể ``mượn'' thông tin từ những sản phẩm phổ biến cùng danh mục hoặc cùng cửa hàng.
+
+Nhiều mô hình đã đưa thuộc tính vào khuyến nghị tuần tự, như FDSA \cite{zhang2019}, DIF-SR \cite{xie2022}, GRU4RecF và SASRecF trong RecBole \cite{zhao2021}. Tuy vậy vẫn còn hai vấn đề. Thứ nhất, kết quả giữa các bài báo khó so sánh vì khác nhau về tiền xử lý, kích thước embedding, hàm mất mát, ngân sách tinh chỉnh và số hạt giống ngẫu nhiên; chỉ riêng việc huấn luyện SASRec bằng cross-entropy trên toàn bộ sản phẩm đã có thể làm SASRec ngang hoặc vượt BERT4Rec \cite{klenitskiy2023,betello2024}. Thứ hai, SASRecF và FDSA chỉ kết hợp thuộc tính vào \emph{đầu vào} của chuỗi, còn khi tính điểm cho ứng viên vẫn dùng bảng embedding item ID (chúng tôi đã kiểm tra trong mã nguồn RecBole); do đó thuộc tính của chính ứng viên hiếm không được dùng đến.
+
+Bài báo này giải quyết cả hai vấn đề. Về đánh giá, chúng tôi xây dựng một benchmark có kiểm soát: mọi mô hình dùng chung dữ liệu, kích thước embedding 64, độ dài chuỗi tối đa 50, hàm mất mát cross-entropy (trừ BPR), lưới siêu tham số, ba hạt giống ngẫu nhiên, và được so sánh bằng kiểm định thống kê theo từng người dùng. Về phương pháp, chúng tôi đề xuất mô-đun hợp nhất có cổng thích ứng (Adaptive Gated Fusion, AGF), tạo cho mỗi sản phẩm một biểu diễn hợp nhất (fused representation) từ embedding item ID và vector thuộc tính thông qua một cổng (gate) có nhận tín hiệu độ phổ biến, rồi dùng nó thay embedding ID ở \emph{cả} đầu vào lẫn lớp tính điểm (scoring layer) đầu ra. AGF là mô-đun gắn thêm (plug-in), dùng được với cả SASRec lẫn GRU4Rec.
+
+Bài báo trả lời bốn câu hỏi nghiên cứu (RQ): \textbf{RQ1}, các mô hình xếp hạng thế nào dưới một giao thức thống nhất; \textbf{RQ2}, AGF có vượt mô hình nền và các mô hình đối chứng có thuộc tính không; \textbf{RQ3}, thành phần nào của AGF thực sự quan trọng; \textbf{RQ4}, lợi ích đến từ nhóm sản phẩm nào và cổng hoạt động ra sao theo độ phổ biến. Chúng tôi báo cáo trung thực cả những giả thuyết ban đầu \emph{không} được thực nghiệm ủng hộ. Kết quả cho thấy đóng góp được thực nghiệm ủng hộ là việc dùng biểu diễn có thuộc tính ở cả đầu vào lẫn lớp tính điểm; vai trò riêng của cổng và tín hiệu độ phổ biến chưa được khẳng định (Mục~\ref{sec:results}).
+
+\section{Các công trình liên quan}
+\label{sec:related}
+\textbf{Khuyến nghị tuần tự chỉ dùng item ID.} GRU4Rec \cite{hidasi2016} đưa chuỗi sản phẩm qua mạng GRU; SASRec \cite{kang2018} thay GRU bằng self-attention một chiều; BERT4Rec \cite{sun2019} dùng self-attention hai chiều với mục tiêu masked item prediction. Klenitskiy và Vasilev \cite{klenitskiy2023} cho thấy SASRec huấn luyện với cross-entropy trên toàn bộ sản phẩm có thể ngang hoặc vượt BERT4Rec, còn Betello \emph{et al.} \cite{betello2024} chỉ ra các mô hình này khá nhạy với thiết lập huấn luyện. Đây là động lực trực tiếp cho benchmark có kiểm soát của chúng tôi.
+
+\textbf{Khuyến nghị tuần tự có thông tin phụ.} GRU4RecF và SASRecF trong RecBole kết hợp embedding thuộc tính với embedding ID ở đầu vào. FDSA \cite{zhang2019} cho chuỗi item ID và chuỗi thuộc tính đi qua hai nhánh self-attention riêng rồi kết hợp đầu ra. DIF-SR \cite{xie2022} tách việc hợp nhất (fusion) ra khỏi embedding, tính attention riêng cho item ID và từng thuộc tính, kèm một loss phụ dự đoán thuộc tính. UniSRec \cite{hou2022} học biểu diễn có thể chuyển giao giữa các domain từ văn bản mô tả, còn TASIF \cite{luo2025} dùng time interval và một cổng lọc nhiễu để thuộc tính dẫn dắt attention. So với các công trình này, AGF khác ở ba điểm: (1) cổng được tính trên từng sản phẩm và nhận thêm tín hiệu độ phổ biến; (2) thuộc tính được \emph{kết hợp vào} biểu diễn sản phẩm thay vì chỉ điều khiển attention; (3) biểu diễn hợp nhất được dùng chung cho cả đầu vào lẫn lớp tính điểm đầu ra.
+
+\textbf{Đánh giá.} Các độ đo lấy mẫu (sampled metrics) có thể cho thứ hạng mô hình khác với xếp hạng trên toàn bộ sản phẩm \cite{krichene2020}, nên chúng tôi dùng full ranking. Cách chia leave-one-out phổ biến có rò rỉ dữ liệu theo dòng thời gian toàn cục (global timeline) \cite{ji2023}; chúng tôi vẫn dùng cách chia này để so sánh được với các công trình trước và nêu rõ đây là một hạn chế ở Mục~\ref{sec:limit}.
+
+\section{Phương pháp: AGF}
+\label{sec:method}
+Hình~\ref{fig:arch} tóm tắt kiến trúc AGF. Với mỗi sản phẩm, AGF tạo hai biểu diễn: $\mathbf{e}_i$ học từ item ID và $\mathbf{f}_i$ xây dựng từ thuộc tính. Một cổng $\mathbf{g}_i$ quyết định theo từng chiều nên lấy bao nhiêu từ mỗi nguồn, và biểu diễn hợp nhất $\mathbf{h}_i$ được dùng thay cho $\mathbf{e}_i$ ở mọi chỗ mà mô hình nền cần biểu diễn sản phẩm.
+
+\textbf{Ký hiệu.} Cho tập $\mathcal{I}$ gồm $N$ sản phẩm và số chiều $d=64$. Mỗi sản phẩm $i$ có embedding item ID $\mathbf{e}_i\in\mathbb{R}^d$ và các thuộc tính: danh mục (tối đa 3 cấp), cửa hàng, nhóm giá, và vector văn bản $\mathbf{t}_i\in\mathbb{R}^{384}$ mã hóa từ tiêu đề và danh mục bằng Sentence-BERT \cite{reimers2019} (\texttt{all-MiniLM-L6-v2}, frozen, chuẩn hóa L2, tính trước một lần).
+
+\textbf{Biểu diễn thuộc tính.} Mỗi thuộc tính rời rạc có một bảng embedding riêng kích thước $d$ (với danh mục, lấy trung bình embedding các cấp); vector văn bản được chiếu về $d$ chiều bằng $\mathbf{W}_t\in\mathbb{R}^{d\times 384}$. Bốn thành phần được nối lại, rồi qua linear projection $\mathbf{W}_f$ và layer normalization (LN) \cite{ba2016}:
+\begin{equation}
+\mathbf{f}_i=\mathrm{LN}\big(\mathbf{W}_f[\,\overline{\mathbf{E}_{\text{cat}}(i)};\ \mathbf{E}_{\text{store}}(i);\ \mathbf{E}_{\text{price}}(i);\ \mathbf{W}_t\mathbf{t}_i\,]\big).
+\label{eq:f}
+\end{equation}
+Vector $\mathbf{f}_i$ không phụ thuộc vào số lần sản phẩm xuất hiện trong dữ liệu: hai sản phẩm cùng danh mục, cùng cửa hàng có $\mathbf{f}_i$ gần nhau ngay cả khi một trong hai rất hiếm.
+
+\textbf{Tín hiệu độ phổ biến.} Với $n_i$ là số lần $i$ xuất hiện trong tập \emph{huấn luyện},
+\begin{equation}
+\pi_i=\frac{\log(1+n_i)}{\log(1+\max_j n_j)}\in[0,1].
+\label{eq:pi}
+\end{equation}
+Hàm $\log$ nén chênh lệch giữa sản phẩm phổ biến và sản phẩm hiếm; sản phẩm không có trong tập huấn luyện có $\pi_i=0$. Việc chỉ đếm trên tập huấn luyện đảm bảo tín hiệu này không làm rò rỉ thông tin từ tập validation hay tập kiểm tra.
+
+\textbf{Cổng và biểu diễn hợp nhất.}
+\begin{align}
+\mathbf{g}_i&=\sigma\big(\mathbf{W}_g[\,\mathbf{e}_i;\ \mathbf{f}_i;\ \pi_i\,]+\mathbf{b}_g\big)\in(0,1)^d,\label{eq:g}\\
+\mathbf{h}_i&=\mathbf{g}_i\odot\mathbf{e}_i+(\mathbf{1}-\mathbf{g}_i)\odot\mathbf{f}_i.\label{eq:h}
+\end{align}
+Trong đó $\sigma$ là hàm sigmoid, $[\cdot;\cdot]$ là phép nối vector và $\odot$ là phép nhân từng phần tử. Giá trị cổng gần 1 nghĩa là chiều đó của $\mathbf{h}_i$ lấy chủ yếu từ embedding ID, gần 0 nghĩa là lấy chủ yếu từ thuộc tính. Giả thuyết ban đầu là sản phẩm phổ biến có embedding ID đáng tin nên cổng nghiêng về $\mathbf{e}_i$, còn sản phẩm hiếm nghiêng về $\mathbf{f}_i$; tín hiệu $\pi_i$ được đưa vào cổng để mô hình học quy tắc này trực tiếp. Mục~\ref{sec:results} cho thấy giả thuyết này không được ủng hộ đầy đủ.
+
+\textbf{Dùng ở đầu vào và đầu ra.} Mô hình nền (SASRec hoặc GRU4Rec) nhận chuỗi $\mathbf{h}_{i_1},\dots,\mathbf{h}_{i_L}$ thay cho chuỗi embedding ID và trả về biểu diễn người dùng $\mathbf{s}_u\in\mathbb{R}^d$. Điểm của ứng viên $i$ là
+\begin{equation}
+\mathrm{score}(u,i)=\mathbf{s}_u^{\top}\mathbf{h}_i,
+\label{eq:score}
+\end{equation}
+và mô hình được huấn luyện bằng cross-entropy trên điểm của toàn bộ $N$ sản phẩm. Khác với SASRecF và FDSA chỉ kết hợp thuộc tính ở đầu vào và tính điểm bằng bảng embedding ID, AGF dùng $\mathbf{h}_i$ ở cả đầu vào lẫn \eqref{eq:score}: hai sản phẩm có thuộc tính giống nhau sẽ có điểm gần nhau, nên một ứng viên ít dữ liệu vẫn có thể được xếp hạng hợp lý nhờ thuộc tính.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_agf.pdf}
+\caption{Kiến trúc AGF. Biểu diễn hợp nhất $\mathbf{h}_i$ của sản phẩm được dùng cả ở đầu vào của mô hình nền lẫn ở lớp tính điểm đầu ra.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Sản phẩm khởi động lạnh (cold-start).} Có 94 sản phẩm ở Scientific và 85 sản phẩm ở Games chỉ xuất hiện trong tập validation hoặc tập kiểm tra. Với những sản phẩm này, chúng tôi đặt $\mathbf{e}_i=\mathbf{0}$ và $\pi_i=0$ cả khi huấn luyện lẫn khi đánh giá, nên $\mathbf{h}_i$ chỉ đến từ thuộc tính; hàng đệm (padding) của bảng $\mathbf{H}$ luôn bằng 0. Các sản phẩm này vẫn nằm trong bảng sản phẩm: khi huấn luyện chúng chỉ đóng vai ứng viên âm trong cross-entropy, và khi đánh giá chúng được xếp hạng cùng mọi sản phẩm khác. Đây là tình huống sản phẩm đã có trong danh mục nhưng chưa có tương tác, không phải sản phẩm được thêm sau khi huấn luyện.
+
+\textbf{Chi phí.} Vì $\mathbf{h}_i$ chỉ phụ thuộc vào sản phẩm, khi phục vụ (serving) ta tính trước bảng $\mathbf{H}=[\mathbf{h}_1,\dots,\mathbf{h}_N]$ một lần, nên chi phí khuyến nghị trực tuyến giống hệt mô hình nền. Khi huấn luyện, $\mathbf{H}$ thay đổi sau mỗi lần cập nhật tham số và phải được tính lại cho toàn bộ sản phẩm ở mỗi bước, nên AGF huấn luyện lâu hơn mô hình nền (Bảng~\ref{tab:table4}). Mã nguồn lõi của AGF viết bằng PyTorch thuần, kèm một lớp bao (wrapper) để chạy trong RecBole.
+
+\section{Thiết lập thực nghiệm}
+\label{sec:setup}
+\textbf{Dữ liệu.} Chúng tôi dùng bộ Amazon Reviews 2023 \cite{hou2024}, phiên bản 5-core, với hai danh mục Industrial\_and\_Scientific (Scientific) và Video\_Games (Games). Hai tập có số sản phẩm gần bằng nhau (khoảng 25 nghìn) nhưng số tương tác trung bình trên mỗi sản phẩm của Games gần gấp đôi Scientific (khoảng 32 so với 16, Bảng~\ref{tab:table1}), nên cho phép quan sát ảnh hưởng của độ thưa dữ liệu. Tiền xử lý gồm: bỏ các cặp (người dùng, sản phẩm) trùng lặp và giữ lần tương tác sớm nhất; lọc 5-core lặp lại (thực tế không có dòng nào bị loại); sắp xếp tương tác theo thời gian; coi mọi review là phản hồi ngầm (implicit feedback). Thuộc tính gồm danh mục, cửa hàng, nhóm giá (10 quantile bin) và văn bản. Chúng tôi \emph{không} dùng các trường \texttt{average\_rating}, \texttt{rating\_number} và \texttt{bought\_together} vì chúng được tính trên toàn bộ lịch sử, gồm cả tương tác thuộc tập kiểm tra, nên gây rò rỉ dữ liệu; vì lý do tương tự, độ phổ biến chỉ được đếm trên tập huấn luyện.
+
+\begin{table}[t]
+\centering
+\caption{Thống kê tập dữ liệu sau tiền xử lý (5-core). Tỉ lệ thiếu của categories và title không đáng kể (dưới 0.01\%).}
+\label{tab:table1}
+\small
+\begin{tabular}{lrr}
+\toprule
+Thống kê & Scientific & Games \\
+\midrule
+Số người dùng & 50,985 & 94,762 \\
+Số sản phẩm & 25,848 & 25,612 \\
+Số tương tác & 412,947 & 814,586 \\
+Mật độ & 0.031\% & 0.034\% \\
+Độ dài chuỗi TB & 8.10 & 8.60 \\
+Thiếu store & 0.10\% & 0.47\% \\
+Thiếu price & 25.3\% & 33.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Chia dữ liệu và đánh giá.} Chúng tôi chia dữ liệu theo leave-one-out theo thời gian: với mỗi người dùng, tương tác cuối cùng vào tập kiểm tra, tương tác kế cuối vào tập validation, phần còn lại để huấn luyện; độ dài chuỗi tối đa là 50. Khi đánh giá, mô hình xếp hạng sản phẩm đúng trên toàn bộ sản phẩm (full ranking). Chúng tôi báo cáo Recall@$K$ và NDCG@$K$ với $K\in\{10,20\}$, lấy trung bình trên toàn bộ người dùng. Vì mỗi người dùng chỉ có một sản phẩm đúng, Recall@$K$ bằng 1 nếu sản phẩm đó nằm trong top-$K$, còn NDCG@$K$ bằng $1/\log_2(r+1)$ nếu thứ hạng $r\le K$; cả hai bằng 0 trong trường hợp còn lại. Metric chính là NDCG@10, viết tắt là N@10.
+
+\textbf{Mô hình.} Chúng tôi so sánh chín mô hình đối chứng và hai biến thể AGF, thuộc bốn nhóm: (1) không tuần tự: Pop (khuyến nghị các sản phẩm phổ biến nhất trong tập huấn luyện) và BPR \cite{rendle2009}; (2) tuần tự chỉ dùng item ID: GRU4Rec, SASRec và BERT4Rec; (3) tuần tự có thuộc tính: GRU4RecF, SASRecF, FDSA và DIF-SR; (4) phương pháp đề xuất: AGF-GRU4Rec và AGF-SASRec. Tất cả chạy trên RecBole 1.2.1 \cite{zhao2021}; riêng DIF-SR được chuyển từ mã nguồn của tác giả vì RecBole không có sẵn.
+
+\textbf{Giao thức chung.} Mọi mô hình dùng chung: kích thước embedding và kích thước ẩn 64; Transformer 2 lớp, 2 đầu attention; GRU 1 lớp; bộ tối ưu Adam với tốc độ học (learning rate) $10^{-3}$ và kích thước batch 2048; hàm mất mát cross-entropy trên toàn bộ sản phẩm (BPR dùng hàm mất mát BPR); dừng sớm (early stopping) theo N@10 validation (patience 10, tối đa 200 epoch; BERT4Rec dùng patience 20 và tối đa 300 epoch). Mỗi mô hình được thử đúng hai cấu hình: dropout $\in\{0.2,0.5\}$ (BPR không có dropout nên thay bằng learning rate $\in\{10^{-3},5\cdot10^{-4}\}$), chọn theo N@10 validation với seed 2023. AGF dùng đúng lưới siêu tham số này; dropout 0.2 được chọn cho cả bốn cặp (mô hình, tập dữ liệu) của AGF. Cấu hình được chọn chạy thêm seed 2024 và 2025, và chúng tôi báo cáo trung bình qua ba seed (Pop là tất định nên chỉ chạy một lần). Mọi lựa chọn đều chỉ dựa trên tập validation; tập kiểm tra chỉ dùng để báo cáo kết quả cuối cùng.
+
+\textbf{Kiểm định.} Với mỗi người dùng, chúng tôi lấy N@10 trung bình qua ba seed, rồi so sánh hai mô hình bằng kiểm định Wilcoxon signed-rank hai phía trên các cặp giá trị theo từng người dùng, vì dữ liệu ghép cặp và N@10 theo người dùng có phân phối rất lệch (đa số bằng 0). Chúng tôi dùng hiệu chỉnh Holm trong từng họ so sánh với $\alpha=0.05$. Các so sánh chính là AGF-X với mô hình nền X tương ứng, và AGF-SASRec với mô hình đối chứng mạnh nhất theo validation (FDSA ở cả hai tập). Ngoài ra, AGF-SASRec được so riêng với SASRecF trong một họ bổ sung gồm hai phép so sánh, hiệu chỉnh Holm riêng.
+
+\textbf{Môi trường.} GPU RTX 5090 32 GB (hai lần chạy song song), Python 3.11, PyTorch 2.11.0, RecBole 1.2.1. Độ trễ đo trên CPU i9-12900K, một luồng (single thread), cho một người dùng: tính điểm toàn bộ sản phẩm và lấy top-10 với bảng sản phẩm tính trước; lấy p50 và p95 trên 500 người dùng kiểm tra.
+
+\section{Kết quả và thảo luận}
+\label{sec:results}
+Mục này lần lượt trả lời bốn câu hỏi nghiên cứu, sau đó trình bày chi phí tính toán và các hạn chế. Trừ khi ghi chú khác, mọi số liệu là trên tập kiểm tra, lấy trung bình qua ba hạt giống; cấu hình của mọi mô hình được chọn hoàn toàn theo tập validation.
+
+\begin{table*}[t]
+\centering
+\caption{Kết quả trên tập kiểm tra (trung bình $\pm$ độ lệch chuẩn qua 3 seed). In đậm: tốt nhất theo cột. $^\dagger$: AGF-X tốt hơn X; $^\ddagger$: tốt hơn mô hình đối chứng mạnh nhất (Wilcoxon theo người dùng, Holm, $p<0.05$). Dòng cuối tính trên giá trị chưa làm tròn nên có thể lệch nhẹ so với các số làm tròn trong bảng.}
+\label{tab:table2}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Scientific} & \multicolumn{4}{c}{Games} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Mô hình & N@10 & R@10 & N@20 & R@20 & N@10 & R@10 & N@20 & R@20 \\
+\midrule
+Pop & 0.0081 & 0.0152 & 0.0107 & 0.0251 & 0.0107 & 0.0231 & 0.0145 & 0.0380 \\
+BPR & 0.0131{\scriptsize$\pm$0.0005} & 0.0243{\scriptsize$\pm$0.0014} & 0.0164{\scriptsize$\pm$0.0006} & 0.0375{\scriptsize$\pm$0.0017} & 0.0260{\scriptsize$\pm$0.0005} & 0.0487{\scriptsize$\pm$0.0009} & 0.0321{\scriptsize$\pm$0.0005} & 0.0730{\scriptsize$\pm$0.0010} \\
+GRU4Rec & 0.0169{\scriptsize$\pm$0.0002} & 0.0333{\scriptsize$\pm$0.0004} & 0.0216{\scriptsize$\pm$0.0003} & 0.0519{\scriptsize$\pm$0.0006} & 0.0408{\scriptsize$\pm$0.0002} & 0.0790{\scriptsize$\pm$0.0004} & 0.0512{\scriptsize$\pm$0.0003} & 0.1205{\scriptsize$\pm$0.0009} \\
+SASRec & 0.0195{\scriptsize$\pm$0.0002} & 0.0389{\scriptsize$\pm$0.0008} & 0.0243{\scriptsize$\pm$0.0001} & 0.0578{\scriptsize$\pm$0.0020} & 0.0431{\scriptsize$\pm$0.0002} & 0.0885{\scriptsize$\pm$0.0026} & 0.0543{\scriptsize$\pm$0.0002} & 0.1329{\scriptsize$\pm$0.0028} \\
+BERT4Rec & 0.0123{\scriptsize$\pm$0.0005} & 0.0239{\scriptsize$\pm$0.0012} & 0.0159{\scriptsize$\pm$0.0006} & 0.0382{\scriptsize$\pm$0.0016} & 0.0350{\scriptsize$\pm$0.0001} & 0.0675{\scriptsize$\pm$0.0003} & 0.0440{\scriptsize$\pm$0.0003} & 0.1035{\scriptsize$\pm$0.0006} \\
+GRU4RecF & 0.0203{\scriptsize$\pm$0.0002} & 0.0389{\scriptsize$\pm$0.0006} & 0.0255{\scriptsize$\pm$0.0003} & 0.0597{\scriptsize$\pm$0.0011} & 0.0426{\scriptsize$\pm$0.0003} & 0.0812{\scriptsize$\pm$0.0009} & 0.0532{\scriptsize$\pm$0.0003} & 0.1235{\scriptsize$\pm$0.0006} \\
+SASRecF & 0.0227{\scriptsize$\pm$0.0003} & 0.0421{\scriptsize$\pm$0.0004} & 0.0280{\scriptsize$\pm$0.0003} & 0.0630{\scriptsize$\pm$0.0002} & 0.0459{\scriptsize$\pm$0.0003} & 0.0867{\scriptsize$\pm$0.0004} & 0.0564{\scriptsize$\pm$0.0003} & 0.1285{\scriptsize$\pm$0.0005} \\
+FDSA & 0.0238{\scriptsize$\pm$0.0001} & 0.0440{\scriptsize$\pm$0.0004} & 0.0292{\scriptsize$\pm$0.0002} & 0.0655{\scriptsize$\pm$0.0007} & 0.0472{\scriptsize$\pm$0.0003} & 0.0897{\scriptsize$\pm$0.0007} & 0.0585{\scriptsize$\pm$0.0005} & 0.1347{\scriptsize$\pm$0.0014} \\
+DIF-SR & 0.0206{\scriptsize$\pm$0.0004} & 0.0404{\scriptsize$\pm$0.0002} & 0.0255{\scriptsize$\pm$0.0003} & 0.0598{\scriptsize$\pm$0.0008} & 0.0446{\scriptsize$\pm$0.0001} & 0.0903{\scriptsize$\pm$0.0012} & 0.0559{\scriptsize$\pm$0.0002} & 0.1351{\scriptsize$\pm$0.0020} \\
+AGF-GRU4Rec & 0.0263{\scriptsize$\pm$0.0001}$^\dagger$ & 0.0511{\scriptsize$\pm$0.0005} & 0.0329{\scriptsize$\pm$0.0002} & 0.0774{\scriptsize$\pm$0.0006} & \textbf{0.0483}{\scriptsize$\pm$0.0002}$^\dagger$ & 0.0929{\scriptsize$\pm$0.0005} & \textbf{0.0603}{\scriptsize$\pm$0.0004} & 0.1406{\scriptsize$\pm$0.0009} \\
+AGF-SASRec & \textbf{0.0270}{\scriptsize$\pm$0.0003}$^\dagger$$^\ddagger$ & \textbf{0.0526}{\scriptsize$\pm$0.0007} & \textbf{0.0333}{\scriptsize$\pm$0.0003} & \textbf{0.0777}{\scriptsize$\pm$0.0006} & 0.0481{\scriptsize$\pm$0.0003}$^\dagger$$^\ddagger$ & \textbf{0.0953}{\scriptsize$\pm$0.0007} & 0.0601{\scriptsize$\pm$0.0002} & \textbf{0.1430}{\scriptsize$\pm$0.0010} \\
+\midrule
+Cải thiện so với FDSA & +13.5\% & +19.3\% & +14.3\% & +18.7\% & +2.1\% & +6.3\% & +2.8\% & +6.2\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_popularity_vi.pdf}
+\caption{N@10 theo nhóm tần suất của sản phẩm đúng trong tập huấn luyện (quintile; mỗi nhóm khoảng 20\% người dùng kiểm tra). Cột gạch chéo là các biến thể AGF.}
+\label{fig:pop}
+\end{figure*}
+
+\subsection{RQ1: Xếp hạng các mô hình đối chứng}
+Bảng~\ref{tab:table2} cho thấy ba quan sát chính. \emph{Thứ nhất, thuộc tính giúp ích:} trên cả hai tập, các mô hình có thuộc tính nhìn chung tốt hơn bản chỉ dùng item ID tương ứng; chẳng hạn N@10 của SASRecF cao hơn SASRec 16.4\% trên Scientific và 6.5\% trên Games. FDSA là mô hình đối chứng mạnh nhất ở cả hai tập (N@10 bằng 0.0238 và 0.0472), nên được dùng làm mốc so sánh chính. \emph{Thứ hai}, trong nhóm chỉ dùng item ID, SASRec mạnh nhất, phù hợp với nhận định của \cite{klenitskiy2023}; Pop yếu nhất, và BPR (không khai thác thứ tự) thấp hơn mọi mô hình tuần tự, ngoại trừ BERT4Rec trên Scientific. \emph{Thứ ba, DIF-SR và BERT4Rec thấp hơn kỳ vọng.} DIF-SR thấp hơn SASRecF và FDSA, có thể vì chúng tôi dùng cùng hệ số $\lambda=10$ cho cả ba thuộc tính trong khi tác giả gốc chỉ công bố thiết lập cho một thuộc tính; BERT4Rec thấp hơn cả GRU4Rec. Chúng tôi giữ đúng giao thức chung, không tinh chỉnh riêng cho hai mô hình này, và coi đây là quan sát phù hợp với độ nhạy của BERT4Rec \cite{klenitskiy2023,betello2024}.
+
+\subsection{RQ2: AGF so với mô hình nền và mô hình đối chứng}
+\emph{So với mô hình nền}, AGF cải thiện rõ rệt ở cả hai tập và cả hai mô hình nền, với ý nghĩa thống kê rất mạnh (Holm $p\le 10^{-71}$). Với SASRec, N@10 tăng từ 0.0195 lên 0.0270 trên Scientific (+38.3\%) và từ 0.0431 lên 0.0481 trên Games (+11.6\%); với GRU4Rec, N@10 tăng từ 0.0169 lên 0.0263 (+55.6\%) và từ 0.0408 lên 0.0483 (+18.4\%). Trên Games hai biến thể AGF gần như bằng nhau (0.0483 và 0.0481), nên sau khi có AGF, lựa chọn mô hình nền trở nên ít quan trọng hơn. \emph{So với mô hình đối chứng mạnh nhất}, AGF-SASRec cao hơn FDSA 13.5\% trên Scientific ($p_{\text{Holm}}=5.0\times10^{-21}$) và 2.1\% trên Games ($p_{\text{Holm}}=3.2\times10^{-4}$), đồng thời cao hơn ở R@10, N@20 và R@20 (dòng cuối của Bảng~\ref{tab:table2}). Mức chênh lớn trên Scientific (thưa hơn) và nhỏ trên Games (dày hơn); đây mới là quan sát trên hai tập dữ liệu, chúng tôi chưa kiểm chứng quan hệ nhân quả giữa độ thưa và mức cải thiện. Với SASRecF, mô hình chỉ dùng thuộc tính ở đầu vào và tính điểm bằng bảng embedding ID, AGF-SASRec cao hơn 18.7\% trên Scientific ($p_{\text{Holm}}=7.8\times10^{-36}$) và 5.0\% trên Games ($p_{\text{Holm}}=1.2\times10^{-13}$).
+
+\begin{table*}[!t]
+\centering
+\caption{Độ dài chuỗi $L$, số tham số, thời gian huấn luyện (RTX 5090, 2 lần chạy trên một GPU) và độ trễ CPU (tính điểm toàn bộ sản phẩm + top-10 cho một người dùng, 1 luồng) trên Scientific. Thời gian huấn luyện bị ảnh hưởng bởi việc hai lần chạy dùng chung GPU. Độ trễ chỉ phụ thuộc kiến trúc; dòng không còn checkpoint được đo với trọng số khởi tạo mới.}
+\label{tab:table4}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Mô hình & L & N@10 & R@10 & \#Params & Huấn luyện (phút) & Epoch tốt nhất & CPU p50 / p95 (ms) \\
+\midrule
+SASRec & 50 & 0.0195 $\pm$ 0.0002 & 0.0389 $\pm$ 0.0008 & 1.76M & 2.8 $\pm$ 0.1 & 5.0 $\pm$ 1.0 & 0.61 / 0.64 \\
+SASRec & 10 & 0.0199 $\pm$ 0.0003 & 0.0395 $\pm$ 0.0011 & 1.76M & 2.2 $\pm$ 0.1 & 5.0 $\pm$ 0.0 & 0.46 / 0.49 \\
+AGF-SASRec & 50 & 0.0270 $\pm$ 0.0003 & 0.0526 $\pm$ 0.0007 & 1.89M & 4.9 $\pm$ 0.3 & 6.0 $\pm$ 1.0 & 0.59 / 0.63 \\
+AGF-SASRec & 10 & 0.0272 $\pm$ 0.0002 & 0.0524 $\pm$ 0.0002 & 1.89M & 2.9 $\pm$ 0.2 & 5.7 $\pm$ 0.6 & 0.49 / 0.51 \\
+GRU4Rec & 50 & 0.0169 $\pm$ 0.0002 & 0.0333 $\pm$ 0.0004 & 1.68M & 2.2 $\pm$ 0.1 & 20.7 $\pm$ 1.2 & 0.64 / 0.68 \\
+GRU4Rec & 10 & 0.0167 $\pm$ 0.0003 & 0.0327 $\pm$ 0.0007 & 1.68M & 2.2 $\pm$ 0.1 & 20.3 $\pm$ 0.6 & 0.32 / 0.34 \\
+AGF-GRU4Rec & 50 & 0.0263 $\pm$ 0.0001 & 0.0511 $\pm$ 0.0005 & 1.82M & 5.5 $\pm$ 0.6 & 9.3 $\pm$ 1.5 & 0.64 / 0.66 \\
+AGF-GRU4Rec & 10 & 0.0264 $\pm$ 0.0002 & 0.0511 $\pm$ 0.0006 & 1.82M & 2.5 $\pm$ 0.5 & 10.0 $\pm$ 1.0 & 0.30 / 0.32 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Phân tích loại bỏ thành phần trên Scientific (AGF-SASRec, tập kiểm tra, 3 hạt giống). $\Delta$ tính so với mô hình đầy đủ (SASRecF + văn bản: so với SASRecF); $^\dagger$ có ý nghĩa (Wilcoxon + Holm, $p<0.05$).}
+\label{tab:table3}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Biến thể & N@10 & R@10 & $\Delta$ N@10 \\
+\midrule
+AGF-SASRec (đầy đủ) & 0.0270 $\pm$ 0.0003 & 0.0526 $\pm$ 0.0007 &  \\
+$-$ hợp nhất đầu ra & 0.0247 $\pm$ 0.0002 & 0.0466 $\pm$ 0.0003 & -8.5\%$^\dagger$ \\
+$-$ cổng & 0.0269 $\pm$ 0.0003 & 0.0520 $\pm$ 0.0004 & -0.3\% \\
+$-$ độ phổ biến & 0.0272 $\pm$ 0.0003 & 0.0527 $\pm$ 0.0009 & +0.7\% \\
+$-$ văn bản & 0.0267 $\pm$ 0.0004 & 0.0516 $\pm$ 0.0005 & -1.0\% \\
+$-$ thuộc tính & 0.0196 $\pm$ 0.0004 & 0.0395 $\pm$ 0.0003 & -27.5\%$^\dagger$ \\
+\midrule
+SASRecF & 0.0227 $\pm$ 0.0003 & 0.0421 $\pm$ 0.0004 &  \\
+SASRecF + văn bản & 0.0231 $\pm$ 0.0007 & 0.0425 $\pm$ 0.0013 & +1.4\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{RQ3: Phân tích loại bỏ thành phần (ablation)}
+Chúng tôi lần lượt bỏ từng thành phần khỏi AGF-SASRec trên Scientific (Bảng~\ref{tab:table3}): \emph{$-$ hợp nhất đầu ra} (đầu vào vẫn dùng $\mathbf{h}_i$ nhưng điểm tính bằng bảng embedding ID, giống SASRecF); \emph{$-$ cổng} (thay phép trộn có cổng bằng phép cộng $\mathbf{e}_i+\mathbf{f}_i$); \emph{$-$ độ phổ biến} (bỏ $\pi_i$ khỏi cổng); \emph{$-$ văn bản} (bỏ văn bản khỏi $\mathbf{f}_i$); và \emph{$-$ thuộc tính} (bỏ toàn bộ thuộc tính, $\mathbf{h}=\mathbf{e}$). Chúng tôi cũng thử thêm văn bản vào SASRecF.
+
+Chỉ hai thành phần có ý nghĩa thống kê: bỏ toàn bộ thuộc tính làm N@10 giảm 27.5\%, đưa mô hình về gần mức của SASRec, và bỏ hợp nhất ở đầu ra làm N@10 giảm 8.5\%. Ngược lại, thay cổng bằng phép cộng ($-0.3\%$), bỏ tín hiệu độ phổ biến ($+0.7\%$) và bỏ đặc trưng văn bản ($-1.0\%$) đều không có ý nghĩa thống kê (Holm $p\ge 0.38$); thêm đặc trưng văn bản vào SASRecF cũng không (+1.4\%, $p_{\text{Holm}}=0.42$). Như vậy, giả thuyết ban đầu ``hợp nhất ở đầu ra và đặc trưng văn bản đóng góp nhiều nhất'' chỉ đúng một nửa, và chúng tôi không thể khẳng định cổng hay tín hiệu độ phổ biến là thành phần then chốt: phần lớn lợi ích của AGF đến từ việc dùng thuộc tính và dùng chúng ở lớp tính điểm.
+
+\subsection{RQ4: Phân tích theo độ phổ biến}
+Hình~\ref{fig:pop} chia người dùng kiểm tra thành năm nhóm (quintile) theo số lần sản phẩm đúng của họ xuất hiện trong tập huấn luyện, từ hiếm nhất (bên trái) đến phổ biến nhất (bên phải). Ở nhóm hiếm nhất, N@10 của mọi mô hình đều gần bằng 0, và AGF không thấp hơn mô hình nền của nó ở bất kỳ nhóm nào. Trên Scientific, mức cải thiện tương đối của AGF-SASRec so với SASRec là $+13\%$ ở nhóm hiếm nhất, $+56\%$, $+93\%$ và $+64\%$ ở ba nhóm kế tiếp, và $+28\%$ ở nhóm phổ biến nhất; trên Games, mức tăng nằm trong khoảng 9.5\% đến 24\%, lớn nhất ở nhóm thứ hai. AGF cũng không vượt FDSA ở mọi nhóm: ở nhóm hiếm nhất của Scientific, FDSA (0.0023) tốt hơn AGF-SASRec (0.0011), và ở nhóm phổ biến nhất của Games, AGF-SASRec (0.1347) thấp hơn FDSA (0.1421). Do đó, giả thuyết ``lợi ích tập trung ở sản phẩm hiếm'' \emph{không} được ủng hộ theo nghĩa hẹp: lợi ích trải trên nhiều nhóm và lớn nhất ở nhóm có độ phổ biến trung bình, tức những sản phẩm đã có một ít dữ liệu nhưng chưa đủ để embedding ID được học tốt.
+
+\emph{Sản phẩm chưa có tương tác huấn luyện ($n_i=0$).} Nhóm hiếm nhất ở Hình~\ref{fig:pop} gộp các sản phẩm này với sản phẩm hiếm, nên chúng tôi tách riêng. Có 332 người dùng kiểm tra (0.65\%) ở Scientific và 345 (0.36\%) ở Games có sản phẩm đúng thuộc nhóm này. Không mô hình nào đưa được sản phẩm đó vào top-10 (R@10 bằng 0 ở mọi mô hình), nhưng AGF-SASRec đẩy thứ hạng lên rõ rệt: thứ hạng trung vị khoảng 5,000 (Scientific, trên 25,848 sản phẩm) và 3,900 (Games, trên 25,612), so với khoảng 21,600 và 23,400 của FDSA; tỉ lệ người dùng có sản phẩm đúng nằm trong top-1000 là 8.4\% và 8.8\%, trong khi mọi mô hình đối chứng không quá 2.0\%. Thuộc tính vì vậy giúp sản phẩm chưa có tương tác tiến gần top đầu hơn, nhưng chưa đủ để đưa chúng vào danh sách khuyến nghị; nhóm này nhỏ (dưới 1\% người dùng) nên kết luận chỉ mang tính tham khảo.
+
+Về cổng (Hình~\ref{fig:gate}), giá trị trung bình theo nhóm nằm trong khoảng 0.76 đến 0.87, nghiêng về item ID ở mọi nhóm, kể cả sản phẩm khởi động lạnh (0.79 đến 0.84) dù những sản phẩm này có $\mathbf{e}_i=\mathbf{0}$. Cổng tăng nhẹ theo độ phổ biến trên Games và với AGF-GRU4Rec trên Scientific, nhưng giảm nhẹ với AGF-SASRec trên Scientific (từ 0.822 xuống 0.808); vì vậy giả thuyết ``cổng nghiêng về embedding ID khi sản phẩm càng phổ biến'' chỉ đúng một phần. Cần thận trọng khi diễn giải: $\mathbf{e}_i$ và $\mathbf{f}_i$ có độ lớn khác nhau ($\mathbf{f}_i$ đã qua layer normalization), nên $g\approx0.8$ \emph{không} có nghĩa là 80\% biểu diễn đến từ item ID.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_gate_vi.pdf}
+\caption{Giá trị cổng $g$ trung bình theo nhóm tần suất của sản phẩm; thanh sai số là độ lệch chuẩn giữa các sản phẩm. Ký hiệu rỗng là sản phẩm khởi động lạnh; đường đứt ở 0.5 là giá trị khởi tạo.}
+\label{fig:gate}
+\end{figure}
+
+\subsection{Chi phí và độ dài chuỗi}
+Bảng~\ref{tab:table4} tổng hợp chi phí của AGF với độ dài chuỗi $L=50$ và $L=10$. AGF chỉ thêm khoảng 0.13 triệu tham số (khoảng 7--8\%) vì dùng lại bảng embedding ID của mô hình nền; phần mới chủ yếu là các bảng embedding thuộc tính, ma trận chiếu và cổng. AGF huấn luyện lâu hơn mô hình nền (ví dụ 4.9 so với 2.8 phút cho SASRec) vì bảng $\mathbf{H}$ phải được tính lại ở mỗi bước, nhưng độ trễ CPU p95 dưới 1 ms cho mọi mô hình và gần bằng mô hình nền nhờ $\mathbf{H}$ được tính trước. Độ trễ của SASRec và GRU4Rec được đo trên mô hình khởi tạo mới vì checkpoint không còn (độ trễ chỉ phụ thuộc kiến trúc). Vì hai lần chạy dùng chung một GPU, thời gian huấn luyện chỉ nên được so sánh tương đối giữa các mô hình. Giảm độ dài chuỗi tối đa từ 50 xuống 10 không làm giảm metric đáng kể ở cả bốn mô hình (ví dụ N@10 của AGF-SASRec là 0.0270 so với 0.0272, nằm trong khoảng độ lệch chuẩn) trong khi thời gian huấn luyện giảm (AGF-SASRec từ 4.9 xuống 2.9 phút). Điều này hợp lý vì độ dài chuỗi trung bình chỉ khoảng 8 sản phẩm (Bảng~\ref{tab:table1}).
+
+\subsection{Hạn chế}
+\label{sec:limit}
+Nghiên cứu có ba nhóm hạn chế chính cần lưu ý khi diễn giải kết quả:
+\begin{enumerate}
+\item \emph{Dữ liệu và cách đánh giá.} Hai tập dữ liệu cùng đến từ Amazon và có cùng cỡ danh mục (khoảng 25 nghìn sản phẩm); chúng tôi chưa kiểm tra trên dữ liệu dày hơn hay ở lĩnh vực khác như tin tức, âm nhạc. Cách chia leave-one-out có rò rỉ dữ liệu theo dòng thời gian toàn cục \cite{ji2023} nên kết quả có thể lạc quan hơn, và ba hạt giống chưa đủ để ước lượng khoảng tin cậy chặt cho từng mô hình.
+\item \emph{Ngân sách tinh chỉnh và bộ mã hóa văn bản.} Lưới siêu tham số chỉ có hai cấu hình cho mỗi mô hình; cách làm này công bằng nhưng không phản ánh hiệu năng tốt nhất của từng mô hình, và kết quả thấp của BERT4Rec và DIF-SR có thể một phần do điều này. Bộ mã hóa văn bản được giữ cố định (frozen) và chỉ thử một mô hình, nên kết luận về vai trò của văn bản có thể thay đổi với bộ mã hóa lớn hơn hoặc được tinh chỉnh.
+\item \emph{Phạm vi phân tích.} Phân tích loại bỏ thành phần chỉ chạy trên Scientific với mô hình nền SASRec; phân tích cổng mới dừng ở giá trị trung bình theo chiều, chưa đo đóng góp theo độ lớn của mỗi nguồn biểu diễn; và phần Công trình liên quan chưa rà soát đầy đủ các nghiên cứu hợp nhất thông tin phụ giai đoạn 2024--2026.
+\end{enumerate}
+
+\section{Kết luận}
+\label{sec:conclusion}
+Bài báo so sánh có kiểm soát chín mô hình đối chứng và hai biến thể AGF trên hai tập dữ liệu Amazon Reviews 2023 dưới cùng một giao thức đánh giá, và đề xuất AGF, mô-đun hợp nhất embedding item ID với thuộc tính sản phẩm qua một cổng nhận tín hiệu độ phổ biến, dùng biểu diễn hợp nhất ở cả đầu vào lẫn lớp tính điểm đầu ra. Các kết quả chính như sau. Thứ nhất, AGF-SASRec cao hơn mô hình đối chứng mạnh nhất (FDSA) 13.5\% và 2.1\% N@10 trên Scientific và Games, và cao hơn SASRecF 18.7\% và 5.0\%, tất cả đều có ý nghĩa thống kê. Thứ hai, phân tích loại bỏ thành phần cho thấy lợi ích đến từ việc dùng thuộc tính (giảm 27.5\% khi bỏ) và hợp nhất chúng ở lớp tính điểm đầu ra (giảm 8.5\%); cổng, tín hiệu độ phổ biến và đặc trưng văn bản chưa cho thấy đóng góp có ý nghĩa, nên đóng góp được ủng hộ của AGF là cách dùng biểu diễn có thuộc tính ở hai vị trí, chưa phải cơ chế cổng. Thứ ba, lợi ích trải trên nhiều nhóm độ phổ biến và lớn nhất ở nhóm trung bình; với sản phẩm chưa có tương tác huấn luyện, AGF cải thiện thứ hạng nhưng chưa đưa được chúng vào top-10. AGF thêm khoảng 0.13 triệu tham số, giữ độ trễ dưới một mili giây, và đã được cài đặt lại bằng PyTorch thuần để tích hợp vào pipeline khuyến nghị thực tế. Hướng phát triển gồm kiểm chứng trên dữ liệu dày hơn và lĩnh vực khác, chạy phân tích loại bỏ thành phần trên Games, đo đóng góp theo độ lớn của cổng, thử các bộ mã hóa văn bản khác và đánh giá với cách chia theo mốc thời gian toàn cục.
+
+\section*{Lời cảm ơn}
+Công trình này được thực hiện trong khuôn khổ đồ án tốt nghiệp tại Bộ môn Khoa học dữ liệu, Khoa Công nghệ thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh. Tác giả xin chân thành cảm ơn TS. Bùi Thanh Hùng đã tận tình hướng dẫn, góp ý và hỗ trợ trong suốt quá trình thực hiện đề tài.
+
+\begin{thebibliography}{00}
+\bibitem{hidasi2016} B. Hidasi, A. Karatzoglou, L. Baltrunas, and D. Tikk, ``Session-based recommendations with recurrent neural networks,'' in \textit{Proc. ICLR}, 2016.
+\bibitem{kang2018} W.-C. Kang and J. McAuley, ``Self-attentive sequential recommendation,'' in \textit{Proc. IEEE ICDM}, 2018, pp. 197--206.
+\bibitem{sun2019} F. Sun \textit{et al.}, ``BERT4Rec: Sequential recommendation with bidirectional encoder representations from transformer,'' in \textit{Proc. ACM CIKM}, 2019, pp. 1441--1450.
+\bibitem{zhang2019} T. Zhang \textit{et al.}, ``Feature-level deeper self-attention network for sequential recommendation,'' in \textit{Proc. IJCAI}, 2019, pp. 4320--4326.
+\bibitem{xie2022} Y. Xie, P. Zhou, and S. Kim, ``Decoupled side information fusion for sequential recommendation,'' in \textit{Proc. ACM SIGIR}, 2022, pp. 1611--1621.
+\bibitem{luo2025} J. Luo, W. Zhang, X. Zhang, and Y. Fang, ``Time-aware adaptive side information fusion for sequential recommendation,'' in \textit{Proc. ACM WSDM}, 2026, arXiv:2512.24246.
+\bibitem{hou2022} Y. Hou, S. Mu, W. X. Zhao, Y. Li, B. Ding, and J.-R. Wen, ``Towards universal sequence representation learning for recommender systems,'' in \textit{Proc. ACM KDD}, 2022.
+\bibitem{zhao2021} W. X. Zhao \textit{et al.}, ``RecBole: Towards a unified, comprehensive and efficient framework for recommendation algorithms,'' in \textit{Proc. ACM CIKM}, 2021, pp. 4653--4664.
+\bibitem{hou2024} Y. Hou \textit{et al.}, ``Bridging language and items for retrieval and recommendation,'' arXiv:2403.03952, 2024.
+\bibitem{klenitskiy2023} A. Klenitskiy and A. Vasilev, ``Turning dross into gold loss: Is BERT4Rec really better than SASRec?'' in \textit{Proc. ACM RecSys}, 2023, arXiv:2309.07602.
+\bibitem{betello2024} F. Betello \textit{et al.}, ``A reproducible analysis of sequential recommender systems,'' \textit{IEEE Access}, vol. 13, pp. 5762--5772, 2025, doi: 10.1109/ACCESS.2024.3522049.
+\bibitem{krichene2020} W. Krichene and S. Rendle, ``On sampled metrics for item recommendation,'' in \textit{Proc. ACM KDD}, 2020.
+\bibitem{ji2023} Y. Ji, A. Sun, J. Zhang, and C. Li, ``A critical study on data leakage in recommender system offline evaluation,'' \textit{ACM Trans. Inf. Syst.}, 2023, arXiv:2010.11060.
+\bibitem{rendle2009} S. Rendle, C. Freudenthaler, Z. Gantner, and L. Schmidt-Thieme, ``BPR: Bayesian personalized ranking from implicit feedback,'' in \textit{Proc. UAI}, 2009.
+\bibitem{reimers2019} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \textit{Proc. EMNLP-IJCNLP}, 2019.
+\bibitem{ba2016} J. L. Ba, J. R. Kiros, and G. E. Hinton, ``Layer normalization,'' arXiv:1607.06450, 2016.
+\end{thebibliography}
+
+\end{document}

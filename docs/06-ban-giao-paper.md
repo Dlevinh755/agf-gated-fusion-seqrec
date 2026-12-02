@@ -196,11 +196,15 @@ Từ `docs/05-nhat-ky-thay-doi.md`, các điểm ảnh hưởng tới cách đ�
 - Encoder text đóng băng, một model (MiniLM); chưa thử fine-tune hay encoder khác.
 - Phân tích cổng là trung bình theo chiều; chưa có phân tích đóng góp theo độ lớn.
 
-## 8. Còn thiếu cho paper
+## 8. Trạng thái paper (cập nhật 2026-11-14)
 
-- **Fig. 1 (kiến trúc AGF)**: chưa có. Nội dung: bảng ID + nhánh thuộc tính
-  (categories/store/price/text → `f`) + π → cổng `g` → `h`; `h` vào backbone
-  và vào lớp chấm điểm đầu ra (nhấn mạnh điểm khác SASRecF/FDSA).
-- **Related Work**: phải phân biệt rõ với TASIF (2025), ghi chú ở `docs/04`.
-- Trích dẫn trong `docs/04` cần kiểm tra lại (năm, venue, arXiv id).
-- Hội nghị mục tiêu và giới hạn trang: chưa chốt (câu hỏi mở trong `STATUS.md`).
+- **Fig. 1 (kiến trúc AGF)**: đã vẽ — `paper/fig1_agf.{pdf,png}`. Fig. 2–3 bản
+  tiếng Việt sinh bởi `paper/make_figs_vi.py`.
+- **Related Work**: đã phân biệt AGF với TASIF (TASIF dùng thuộc tính để dẫn
+  dắt attention, "guide-not-mix"; AGF trộn thuộc tính vào biểu diễn item và
+  dùng ở cả đầu vào lẫn lớp scoring). Còn ghi trong Hạn chế: chưa rà soát đầy
+  đủ side-information fusion 2024–2026.
+- **Trích dẫn**: đã kiểm tra lại 2026-11-14 — TASIF đã được WSDM 2026 nhận;
+  Betello et al. là IEEE Access vol. 13 (2025); thêm số trang DIF-SR, RecBole.
+- **Hội nghị**: SSRC-II'2026, template IEEEtran, tiếng Việt, tối đa 6 trang
+  (bản hiện tại 6 trang). Hạn nộp 15/11/2026, sau khi TS. Bùi Thanh Hùng duyệt.

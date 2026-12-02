@@ -20,3 +20,18 @@ results/runs/**/*.pt
 # Artifact của gói bàn giao (S6): chỉ commit metrics.json / verify.json
 results/handoff/**/*.npy
 results/handoff/**/*.pt
+
+# Checkpoint trong runs_check (nằm ngoài results/runs nên cần chặn riêng)
+results/runs_check/**/*.pth
+results/runs_check/**/*.pt
+
+# Paper: chỉ commit main.tex, hình và script vẽ hình
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.pdf
+!paper/fig*.pdf
+paper/backup/
+SSRC_template/
+SSRC_template.zip
